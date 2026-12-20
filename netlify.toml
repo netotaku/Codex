@@ -1,12 +1,11 @@
 [build]
-  command = "mkdir -p dist && cp index.html app.js recipes.js theme.css theme.js LUCIDE-LICENSE.txt dist/ && curl --fail --silent --show-error --location https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css -o dist/pure-min.css"
+  command = "mkdir -p dist/cookbook && cp cookbook/* dist/cookbook/ && curl --fail --silent --show-error --location https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css -o dist/cookbook/pure-min.css"
   publish = "dist"
-
+[[redirects]]
+  from = "/"
+  to = "/cookbook/"
+  status = 302
 [[headers]]
-  for = "/*.js"
-  [headers.values]
-    Cache-Control = "no-cache"
-[[headers]]
-  for = "/*.css"
+  for = "/cookbook/*"
   [headers.values]
     Cache-Control = "no-cache"
