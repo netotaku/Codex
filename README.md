@@ -1,3 +1,3 @@
-# Clarky's Kitchen
+# Recipes
 
-Static adaptive cookbook. Serve with `python3 -m http.server` locally. Deploy via Netlify. Original Easy Listening app preserved on `easylistening` branch. Recipe questions live in recipes.js; adaptation rules in app.js. Printer output is 384px wide and has not been hardware tested.
+Static adaptive cookbook. Pure.css 3.0.0 is fetched at build time and served locally. Solarized-inspired light/dark theme uses local CSS variables and remembers preference. Recipe times and food profiles are approximate, not nutrition ratings. Original Easy Listening app is preserved on the easylistening branch. Thermal output is 384px wide and has not been hardware tested.
