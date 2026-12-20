@@ -1,3 +1,12 @@
 [build]
-  command = "mkdir -p dist && cp index.html app.js recipes.js theme.css dist/ && curl --fail --silent --show-error --location https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css -o dist/pure-min.css"
+  command = "mkdir -p dist && cp index.html app.js recipes.js theme.css theme.js LUCIDE-LICENSE.txt dist/ && curl --fail --silent --show-error --location https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css -o dist/pure-min.css"
   publish = "dist"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "no-cache"
