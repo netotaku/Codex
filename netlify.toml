@@ -1,10 +1,6 @@
 [build]
   command = "mkdir -p dist/cookbook && cp cookbook/* dist/cookbook/ && curl --fail --silent --show-error --location https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css -o dist/cookbook/pure-min.css"
   publish = "dist"
-[[redirects]]
-  from = "/"
-  to = "/cookbook/"
-  status = 302
 [[headers]]
   for = "/cookbook/*"
   [headers.values]
