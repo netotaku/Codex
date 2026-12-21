@@ -1,4 +1,4 @@
-import data from './recipes.js?v=4';
+import data from './recipes.js?v=5';
 const app=document.querySelector('#app');let key,a;
 const info={banana:{prep:'15 min',cook:'45–60 min',total:'60–75 min',difficulty:'Easy',profile:'Sweet treat',effort:'Low',cost:'Low',keeping:'Freezes well'},curry:{prep:'10 min',cook:'25 min',total:'35 min',difficulty:'Easy',profile:'Protein-rich; rich sauce',effort:'Low',cost:'Moderate',keeping:'Freezes well'}};
 for(const [id,d] of Object.entries(data)){if(d.ingredients)info[id]={prep:d.prep+' min',cook:d.cook+' min',total:(d.prep+d.cook)+' min',difficulty:'Easy',profile:d.profile};}

@@ -75,8 +75,7 @@ export default {
         ]
       ]
     ]
-  }
-  ,...{
+  },
   "muffins": {
     "title": "Banana and chocolate-caramel muffins",
     "defaults": {
@@ -908,9 +907,7 @@ export default {
       "Stir in {2} until wilted."
     ],
     "source": "New recommendation"
-  }
-}
-,...{
+  },
   "healthy-1": {
     "title": "Apple porridge",
     "prep": 5,
@@ -2935,8 +2932,8 @@ export default {
         "g chicken breast"
       ],
       [
-        1,
-        "egg"
+        50,
+        "ml milk"
       ],
       [
         60,
@@ -2948,7 +2945,7 @@ export default {
       ]
     ],
     "steps": [
-      "Cut {0} into even strips; dip in beaten {1}, then {2}.",
+      "Cut {0} into even strips; dip in {1}, then {2}.",
       "Brush with {3} and bake at 200°C fan until centre reaches 75°C."
     ]
   },
@@ -2958,7 +2955,7 @@ export default {
     "cook": 20,
     "profile": "Familiar ingredients; predictable preparation",
     "healthy": false,
-    "arfid": true,
+    "arfid": false,
     "servings": 2,
     "defaults": {
       "amount": 2,
@@ -3005,7 +3002,7 @@ export default {
     "cook": 25,
     "profile": "Familiar ingredients; predictable preparation",
     "healthy": false,
-    "arfid": true,
+    "arfid": false,
     "servings": 2,
     "defaults": {
       "amount": 2,
@@ -3147,7 +3144,7 @@ export default {
     "cook": 35,
     "profile": "Familiar ingredients; predictable preparation",
     "healthy": false,
-    "arfid": true,
+    "arfid": false,
     "servings": 2,
     "defaults": {
       "amount": 2,
@@ -3190,7 +3187,7 @@ export default {
     "cook": 5,
     "profile": "Familiar ingredients; predictable preparation",
     "healthy": false,
-    "arfid": true,
+    "arfid": false,
     "servings": 2,
     "defaults": {
       "amount": 2,
@@ -3230,6 +3227,626 @@ export default {
       "Beat {0} with {2}.",
       "Melt {1} over low heat, stir in eggs and cook gently until set."
     ]
+  },
+  "arfid-bread-pasta-1": {
+    "title": "Chicken and buttered pasta",
+    "prep": 5,
+    "cook": 20,
+    "profile": "Familiar foods; optional separate serving",
+    "healthy": true,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g pasta"
+      ],
+      [
+        250,
+        "g chicken breast"
+      ],
+      [
+        20,
+        "g butter"
+      ]
+    ],
+    "steps": [
+      "Cook {0} according to packet.",
+      "Dice {1} evenly and fry in half of {2} until centre reaches 75°C.",
+      "Toss pasta with remaining butter; serve chicken separately if preferred."
+    ]
+  },
+  "arfid-bread-pasta-2": {
+    "title": "Mild macaroni cheese",
+    "prep": 5,
+    "cook": 20,
+    "profile": "Familiar foods; optional separate serving",
+    "healthy": true,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g macaroni"
+      ],
+      [
+        200,
+        "ml milk"
+      ],
+      [
+        60,
+        "g cheddar"
+      ],
+      [
+        15,
+        "g plain flour"
+      ],
+      [
+        15,
+        "g butter"
+      ]
+    ],
+    "steps": [
+      "Cook {0} according to packet.",
+      "Melt {4}, stir in {3}, then gradually whisk in {1}; simmer until smooth and thick.",
+      "Stir in grated {2} off the heat; serve with pasta."
+    ]
+  },
+  "arfid-bread-pasta-3": {
+    "title": "Smooth tomato and beef pasta",
+    "prep": 5,
+    "cook": 25,
+    "profile": "Familiar foods; optional separate serving",
+    "healthy": true,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g pasta"
+      ],
+      [
+        250,
+        "g lean beef mince"
+      ],
+      [
+        300,
+        "g passata"
+      ],
+      [
+        1,
+        "tsp oil"
+      ]
+    ],
+    "steps": [
+      "Cook {0} according to packet.",
+      "Brown {1} in {3} thoroughly, breaking up lumps; add {2} and simmer 15 minutes until cooked through.",
+      "Serve sauce separately if preferred."
+    ]
+  },
+  "arfid-bread-pasta-4": {
+    "title": "Mini pizza toasts",
+    "prep": 5,
+    "cook": 8,
+    "profile": "Familiar foods; optional separate serving",
+    "healthy": true,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        4,
+        "slices bread"
+      ],
+      [
+        80,
+        "g passata"
+      ],
+      [
+        80,
+        "g mozzarella"
+      ]
+    ],
+    "steps": [
+      "Lightly toast {0}.",
+      "Spread with {1} and top with grated {2}; grill until melted and golden."
+    ]
+  },
+  "arfid-bread-pasta-5": {
+    "title": "Chicken goujon sandwiches",
+    "prep": 10,
+    "cook": 20,
+    "profile": "Familiar foods; optional separate serving",
+    "healthy": true,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        250,
+        "g chicken breast"
+      ],
+      [
+        60,
+        "g breadcrumbs"
+      ],
+      [
+        50,
+        "ml milk"
+      ],
+      [
+        1,
+        "tbsp oil"
+      ],
+      [
+        4,
+        "slices bread"
+      ]
+    ],
+    "steps": [
+      "Cut {0} into even strips; dip in {2}, then {1}.",
+      "Brush with {3} and bake at 200°C fan until centre reaches 75°C, about 20 minutes.",
+      "Serve with {4}, separately if preferred."
+    ]
+  },
+  "arfid-bread-pasta-6": {
+    "title": "Mild turkey burgers",
+    "prep": 10,
+    "cook": 15,
+    "profile": "Familiar foods; optional separate serving",
+    "healthy": true,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        250,
+        "g turkey mince"
+      ],
+      [
+        2,
+        "bread rolls"
+      ],
+      [
+        40,
+        "g cheddar"
+      ],
+      [
+        1,
+        "tsp oil"
+      ]
+    ],
+    "steps": [
+      "Shape {0} into two even patties per two portions.",
+      "Fry in {3} until centre reaches 75°C; top with {2} if wanted.",
+      "Serve with {1}."
+    ]
+  },
+  "arfid-bread-pasta-7": {
+    "title": "Tuna pasta",
+    "prep": 5,
+    "cook": 12,
+    "profile": "Familiar foods; optional separate serving",
+    "healthy": true,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g pasta"
+      ],
+      [
+        120,
+        "g drained tuna"
+      ],
+      [
+        30,
+        "g plain yoghurt"
+      ]
+    ],
+    "steps": [
+      "Cook {0} according to packet and drain.",
+      "Flake {1} and offer {2} as an optional dressing; serve components separately if preferred."
+    ]
+  },
+  "arfid-bread-pasta-8": {
+    "title": "Chicken and cheese toastie",
+    "prep": 5,
+    "cook": 10,
+    "profile": "Familiar foods; optional separate serving",
+    "healthy": true,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        4,
+        "slices bread"
+      ],
+      [
+        120,
+        "g cooked chicken"
+      ],
+      [
+        60,
+        "g cheddar"
+      ],
+      [
+        15,
+        "g butter"
+      ]
+    ],
+    "steps": [
+      "Fill {0} with {1} and sliced {2}.",
+      "Spread outside with {3}; fry over medium heat until golden and piping hot throughout."
+    ]
+  },
+  "arfid-bread-pasta-9": {
+    "title": "Smooth tomato and lentil sauce",
+    "prep": 5,
+    "cook": 30,
+    "profile": "Familiar foods; optional separate serving",
+    "healthy": true,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g pasta"
+      ],
+      [
+        80,
+        "g red lentils"
+      ],
+      [
+        300,
+        "g passata"
+      ],
+      [
+        250,
+        "ml water"
+      ]
+    ],
+    "steps": [
+      "Rinse {1} and simmer with {2} and {3} until completely tender, about 25 minutes; blend carefully until smooth.",
+      "Cook {0} according to packet; offer sauce separately and explain its ingredients."
+    ]
+  },
+  "arfid-bread-pasta-10": {
+    "title": "Mild chicken pasta bake",
+    "prep": 10,
+    "cook": 30,
+    "profile": "Familiar foods; optional separate serving",
+    "healthy": true,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g pasta"
+      ],
+      [
+        250,
+        "g chicken breast"
+      ],
+      [
+        200,
+        "ml milk"
+      ],
+      [
+        60,
+        "g cheddar"
+      ],
+      [
+        15,
+        "g flour"
+      ],
+      [
+        15,
+        "g butter"
+      ]
+    ],
+    "steps": [
+      "Cook {0} according to packet.",
+      "Dice {1} and cook in half of {5} until centre reaches 75°C.",
+      "Melt remaining butter, stir in {4}, whisk in {2} and simmer until thick; add grated {3}.",
+      "Combine only if preferred; bake at 180°C fan for 10 minutes until bubbling, or serve separately."
+    ]
+  },
+  "arfid-bread-pasta-11": {
+    "title": "Beef burger in a bun",
+    "prep": 5,
+    "cook": 15,
+    "profile": "Familiar foods; optional separate serving",
+    "healthy": true,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        250,
+        "g lean beef mince"
+      ],
+      [
+        2,
+        "bread rolls"
+      ],
+      [
+        1,
+        "tsp oil"
+      ]
+    ],
+    "steps": [
+      "Shape {0} into even patties.",
+      "Fry in {2} until centre reaches 75°C.",
+      "Serve with {1}, keeping components separate if preferred."
+    ]
+  },
+  "arfid-bread-pasta-12": {
+    "title": "Scrambled eggs on toast",
+    "prep": 5,
+    "cook": 5,
+    "profile": "Familiar foods; optional separate serving",
+    "healthy": true,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        4,
+        "eggs"
+      ],
+      [
+        20,
+        "g butter"
+      ],
+      [
+        2,
+        "tbsp milk"
+      ],
+      [
+        4,
+        "slices bread"
+      ]
+    ],
+    "steps": [
+      "Beat {0} with {2}.",
+      "Melt {1} over low heat and stir in eggs until set.",
+      "Toast {3}; serve separately if preferred."
+    ]
   }
-}
 };
