@@ -18,7 +18,7 @@ function route(){release();key=location.hash.slice(1);if(!Object.prototype.hasOw
 function questions(){release();let d=data[key];app.innerHTML='<h2 class="recipe-title">'+d.title+'</h2>'+hero()+facts()+(d.source?'<p class="note">'+d.source+'</p>':'')+'<form class="pure-form pure-form-stacked">'+d.fields.map(([id,label,options,max])=>'<fieldset><legend>'+label+'</legend>'+(Array.isArray(options)?options.map(v=>'<label><input type="radio" name="'+id+'" value="'+v+'" '+(a[id]===v?'checked':'')+'> '+(v==='self'?'Self-raising flour':v==='plain'?'Plain flour':v)+'</label>').join(''):'<input type="number" aria-label="'+label+'" name="'+id+'" min="'+options+'" max="'+max+'" required value="'+a[id]+'">')+'</fieldset>').join('')+'<button class="pure-button pure-button-primary">Adapt recipe</button> <button class="pure-button" type="button" id="defaults">Use default recipe</button></form>';loadHero();app.querySelector('form').onsubmit=e=>{e.preventDefault();a=Object.fromEntries(new FormData(e.target));show()};document.querySelector('#defaults').onclick=()=>{a={...d.defaults};show()}}
 function highlightMeasurements(step,ingredients){
 const escapeHTML=value=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const escapeRegex=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\function show(){');
+const escapeRegex=value=>Array.from(value,c=>('^$.*+?()[]{}|'+String.fromCharCode(92)).includes(c)?String.fromCharCode(92)+c:c).join('');
 const quantities=ingredients.filter(Boolean).sort((a,b)=>b.length-a.length).map(escapeRegex);
 const units='(?:kg|g|ml|l|tbsp|tsp|minutes?|mins?|hours?|°C|cm|seconds?)';
 const pattern=new RegExp(quantities.concat(['\\d+(?:[.,]\\d+)?(?:[–-]\\d+(?:[.,]\\d+)?)?\\s*'+units+'(?![a-z])']).join('|'),'gi');
