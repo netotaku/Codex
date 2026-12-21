@@ -910,4 +910,2326 @@ export default {
     "source": "New recommendation"
   }
 }
+,...{
+  "healthy-1": {
+    "title": "Apple porridge",
+    "prep": 5,
+    "cook": 8,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "ml milk"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "ml milk",
+          "ml unsweetened fortified soya drink"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        80,
+        "g oats"
+      ],
+      [
+        400,
+        "ml milk"
+      ],
+      [
+        1,
+        "apple"
+      ],
+      [
+        0.5,
+        "tsp cinnamon"
+      ]
+    ],
+    "steps": [
+      "Simmer {0} with {1} for 5–8 minutes, stirring.",
+      "Grate {2} and stir in with {3}."
+    ],
+    "swapIndex": 1
+  },
+  "healthy-2": {
+    "title": "Berry overnight oats",
+    "prep": 5,
+    "cook": 480,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "ml milk"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "ml milk",
+          "ml unsweetened fortified soya drink"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        80,
+        "g oats"
+      ],
+      [
+        200,
+        "ml milk"
+      ],
+      [
+        100,
+        "g plain yoghurt"
+      ],
+      [
+        100,
+        "g berries"
+      ]
+    ],
+    "steps": [
+      "Mix {0}, {1} and {2}; refrigerate overnight.",
+      "Top with {3}."
+    ],
+    "swapIndex": 1
+  },
+  "healthy-3": {
+    "title": "Banana oat pancakes",
+    "prep": 5,
+    "cook": 12,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        1,
+        "banana"
+      ],
+      [
+        2,
+        "eggs"
+      ],
+      [
+        60,
+        "g oats"
+      ],
+      [
+        1,
+        "tsp oil"
+      ]
+    ],
+    "steps": [
+      "Blend {0}, {1} and {2}.",
+      "Heat {3} and fry small pancakes on both sides until set."
+    ]
+  },
+  "healthy-4": {
+    "title": "Mushroom omelette",
+    "prep": 5,
+    "cook": 10,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        4,
+        "eggs"
+      ],
+      [
+        150,
+        "g mushrooms"
+      ],
+      [
+        1,
+        "tsp oil"
+      ],
+      [
+        40,
+        "g spinach"
+      ]
+    ],
+    "steps": [
+      "Slice {1} and fry in {2}; add {3}.",
+      "Beat {0}, pour over and cook until set."
+    ]
+  },
+  "healthy-5": {
+    "title": "Avocado and egg toast",
+    "prep": 5,
+    "cook": 10,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        2,
+        "eggs"
+      ],
+      [
+        1,
+        "avocado"
+      ],
+      [
+        2,
+        "slices wholemeal bread"
+      ]
+    ],
+    "steps": [
+      "Boil {0} until set to preference.",
+      "Toast {2}, mash {1} and serve with peeled eggs."
+    ]
+  },
+  "healthy-6": {
+    "title": "Greek yoghurt fruit bowl",
+    "prep": 5,
+    "cook": 0,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g plain Greek yoghurt"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g plain Greek yoghurt",
+          "g plain soya yoghurt"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        300,
+        "g plain Greek yoghurt"
+      ],
+      [
+        150,
+        "g berries"
+      ],
+      [
+        30,
+        "g walnuts"
+      ]
+    ],
+    "steps": [
+      "Divide {0} between bowls.",
+      "Top with {1} and chopped {2}."
+    ],
+    "swapIndex": 0
+  },
+  "healthy-7": {
+    "title": "Tomato scrambled eggs",
+    "prep": 5,
+    "cook": 8,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        4,
+        "eggs"
+      ],
+      [
+        150,
+        "g tomatoes"
+      ],
+      [
+        1,
+        "tsp oil"
+      ],
+      [
+        2,
+        "slices wholemeal bread"
+      ]
+    ],
+    "steps": [
+      "Chop {1} and soften in {2}.",
+      "Add beaten {0} and stir until set; serve on toasted {3}."
+    ]
+  },
+  "healthy-8": {
+    "title": "Peanut butter banana toast",
+    "prep": 5,
+    "cook": 3,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        2,
+        "slices wholemeal bread"
+      ],
+      [
+        2,
+        "tbsp peanut butter"
+      ],
+      [
+        1,
+        "banana"
+      ]
+    ],
+    "steps": [
+      "Toast {0}, spread with {1} and top with sliced {2}."
+    ]
+  },
+  "healthy-9": {
+    "title": "Carrot and ginger soup",
+    "prep": 10,
+    "cook": 25,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        400,
+        "g carrots"
+      ],
+      [
+        1,
+        "onion"
+      ],
+      [
+        1,
+        "tsp grated ginger"
+      ],
+      [
+        500,
+        "ml reduced-salt stock"
+      ],
+      [
+        1,
+        "tsp oil"
+      ]
+    ],
+    "steps": [
+      "Soften chopped {1} in {4}, add {2}, chopped {0} and {3}.",
+      "Simmer until tender, then blend carefully."
+    ]
+  },
+  "healthy-10": {
+    "title": "Pea and mint soup",
+    "prep": 5,
+    "cook": 15,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g plain yoghurt"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g plain yoghurt",
+          "g plain soya yoghurt"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        300,
+        "g frozen peas"
+      ],
+      [
+        400,
+        "ml reduced-salt stock"
+      ],
+      [
+        1,
+        "tbsp mint"
+      ],
+      [
+        80,
+        "g plain yoghurt"
+      ]
+    ],
+    "steps": [
+      "Simmer {0} in {1} for 10 minutes.",
+      "Add {2}, blend carefully and stir in {3}."
+    ],
+    "swapIndex": 3
+  },
+  "healthy-11": {
+    "title": "White bean tomato soup",
+    "prep": 10,
+    "cook": 20,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g chopped tomatoes"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g chopped tomatoes",
+          "g passata"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        240,
+        "g drained cannellini beans"
+      ],
+      [
+        400,
+        "g chopped tomatoes"
+      ],
+      [
+        1,
+        "onion"
+      ],
+      [
+        300,
+        "ml reduced-salt stock"
+      ],
+      [
+        1,
+        "tsp oil"
+      ]
+    ],
+    "steps": [
+      "Soften chopped {2} in {4}.",
+      "Add {0}, {1} and {3}; simmer 15 minutes."
+    ],
+    "swapIndex": 1
+  },
+  "healthy-12": {
+    "title": "Broccoli and potato soup",
+    "prep": 10,
+    "cook": 25,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        300,
+        "g broccoli"
+      ],
+      [
+        250,
+        "g potatoes"
+      ],
+      [
+        500,
+        "ml reduced-salt stock"
+      ],
+      [
+        1,
+        "onion"
+      ],
+      [
+        1,
+        "tsp oil"
+      ]
+    ],
+    "steps": [
+      "Soften chopped {3} in {4}.",
+      "Add diced {1} and {2}; simmer 15 minutes, add {0} and cook until tender; blend."
+    ]
+  },
+  "healthy-13": {
+    "title": "Tuna and bean salad",
+    "prep": 10,
+    "cook": 0,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        120,
+        "g drained tuna"
+      ],
+      [
+        240,
+        "g drained cannellini beans"
+      ],
+      [
+        150,
+        "g tomatoes"
+      ],
+      [
+        1,
+        "tbsp olive oil"
+      ],
+      [
+        1,
+        "tbsp lemon juice"
+      ]
+    ],
+    "steps": [
+      "Combine {0}, {1} and chopped {2}.",
+      "Dress with {3} and {4}."
+    ]
+  },
+  "healthy-14": {
+    "title": "Chickpea cucumber salad",
+    "prep": 10,
+    "cook": 0,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        240,
+        "g drained chickpeas"
+      ],
+      [
+        150,
+        "g cucumber"
+      ],
+      [
+        150,
+        "g tomatoes"
+      ],
+      [
+        1,
+        "tbsp olive oil"
+      ],
+      [
+        1,
+        "tbsp lemon juice"
+      ]
+    ],
+    "steps": [
+      "Dice {1} and {2}; combine with {0}.",
+      "Dress with {3} and {4}."
+    ]
+  },
+  "healthy-15": {
+    "title": "Chicken hummus wraps",
+    "prep": 10,
+    "cook": 0,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        2,
+        "wholemeal wraps"
+      ],
+      [
+        160,
+        "g cooked chicken"
+      ],
+      [
+        60,
+        "g hummus"
+      ],
+      [
+        80,
+        "g lettuce"
+      ],
+      [
+        100,
+        "g cucumber"
+      ]
+    ],
+    "steps": [
+      "Spread {0} with {2}.",
+      "Fill with {1}, shredded {3} and sliced {4}; roll."
+    ]
+  },
+  "healthy-16": {
+    "title": "Egg and cress sandwiches",
+    "prep": 5,
+    "cook": 10,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g plain yoghurt"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g plain yoghurt",
+          "g plain soya yoghurt"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        4,
+        "slices wholemeal bread"
+      ],
+      [
+        2,
+        "eggs"
+      ],
+      [
+        30,
+        "g plain yoghurt"
+      ],
+      [
+        20,
+        "g cress"
+      ]
+    ],
+    "steps": [
+      "Hard-boil {1}, cool and peel.",
+      "Mash with {2}, fill {0} and add {3}."
+    ],
+    "swapIndex": 2
+  },
+  "healthy-17": {
+    "title": "Jacket potato with beans",
+    "prep": 5,
+    "cook": 60,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        2,
+        "baking potatoes"
+      ],
+      [
+        400,
+        "g reduced-salt baked beans"
+      ],
+      [
+        40,
+        "g cheddar"
+      ]
+    ],
+    "steps": [
+      "Prick {0} and bake at 200°C fan until tender.",
+      "Heat {1}, split potatoes and top with beans and grated {2}."
+    ]
+  },
+  "healthy-18": {
+    "title": "Cottage cheese jacket potato",
+    "prep": 5,
+    "cook": 60,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        2,
+        "baking potatoes"
+      ],
+      [
+        200,
+        "g cottage cheese"
+      ],
+      [
+        100,
+        "g cucumber"
+      ]
+    ],
+    "steps": [
+      "Prick {0} and bake at 200°C fan until tender.",
+      "Split and fill with {1}; serve with sliced {2}."
+    ]
+  },
+  "healthy-19": {
+    "title": "Lemon chicken traybake",
+    "prep": 10,
+    "cook": 35,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        300,
+        "g chicken breast"
+      ],
+      [
+        350,
+        "g potatoes"
+      ],
+      [
+        200,
+        "g courgette"
+      ],
+      [
+        1,
+        "tbsp olive oil"
+      ],
+      [
+        1,
+        "lemon"
+      ]
+    ],
+    "steps": [
+      "Dice {1}, toss in half of {3} and roast at 200°C fan for 15 minutes.",
+      "Add {0}, sliced {2}, remaining oil and juice of {4}; roast until chicken reaches 75°C and potatoes are tender."
+    ]
+  },
+  "healthy-20": {
+    "title": "Turkey meatballs and pasta",
+    "prep": 15,
+    "cook": 25,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g wholewheat pasta"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g wholewheat pasta",
+          "g pasta"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        250,
+        "g turkey mince"
+      ],
+      [
+        150,
+        "g wholewheat pasta"
+      ],
+      [
+        400,
+        "g passata"
+      ],
+      [
+        1,
+        "tsp dried oregano"
+      ],
+      [
+        1,
+        "tsp oil"
+      ]
+    ],
+    "steps": [
+      "Shape {0} into small balls; brown in {4}.",
+      "Add {2} and {3}, simmer until meatballs reach 75°C.",
+      "Cook {1} according to packet and serve."
+    ],
+    "swapIndex": 1
+  },
+  "healthy-21": {
+    "title": "Lentil bolognese",
+    "prep": 10,
+    "cook": 30,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g chopped tomatoes"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g chopped tomatoes",
+          "g passata"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g red lentils"
+      ],
+      [
+        400,
+        "g chopped tomatoes"
+      ],
+      [
+        1,
+        "carrot"
+      ],
+      [
+        1,
+        "onion"
+      ],
+      [
+        150,
+        "g wholewheat spaghetti"
+      ],
+      [
+        300,
+        "ml water"
+      ],
+      [
+        1,
+        "tsp oil"
+      ]
+    ],
+    "steps": [
+      "Soften chopped {2} and {3} in {6}.",
+      "Add rinsed {0}, {1} and {5}; simmer until lentils soften.",
+      "Cook {4} according to packet and serve."
+    ],
+    "swapIndex": 1
+  },
+  "healthy-22": {
+    "title": "Baked cod with peas",
+    "prep": 5,
+    "cook": 25,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        2,
+        "cod fillets"
+      ],
+      [
+        300,
+        "g potatoes"
+      ],
+      [
+        150,
+        "g peas"
+      ],
+      [
+        1,
+        "tbsp olive oil"
+      ]
+    ],
+    "steps": [
+      "Boil chopped {1} until tender.",
+      "Brush {0} with {3} and bake at 180°C fan for 12–18 minutes until cooked through; check for bones.",
+      "Cook {2} according to packet and serve."
+    ]
+  },
+  "healthy-23": {
+    "title": "Mackerel and potato salad",
+    "prep": 10,
+    "cook": 20,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g plain yoghurt"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g plain yoghurt",
+          "g plain soya yoghurt"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        200,
+        "g ready-to-eat smoked mackerel"
+      ],
+      [
+        350,
+        "g potatoes"
+      ],
+      [
+        100,
+        "g green beans"
+      ],
+      [
+        60,
+        "g plain yoghurt"
+      ],
+      [
+        1,
+        "tbsp lemon juice"
+      ]
+    ],
+    "steps": [
+      "Boil chopped {1} until tender; add {2} for final 5 minutes.",
+      "Check {0} for bones and flake.",
+      "Mix {3} and {4} and serve with fish and vegetables."
+    ],
+    "swapIndex": 3
+  },
+  "healthy-24": {
+    "title": "Tofu vegetable stir-fry",
+    "prep": 10,
+    "cook": 15,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g brown rice"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g brown rice",
+          "g white rice"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        250,
+        "g firm tofu"
+      ],
+      [
+        250,
+        "g mixed stir-fry vegetables"
+      ],
+      [
+        150,
+        "g brown rice"
+      ],
+      [
+        1,
+        "tbsp oil"
+      ],
+      [
+        1,
+        "tbsp reduced-salt soy sauce"
+      ]
+    ],
+    "steps": [
+      "Cook {2} according to packet.",
+      "Pat dry and cube {0}; fry in {3} until golden.",
+      "Add {1} and {4}, stir-fry until tender-crisp and serve with rice."
+    ],
+    "swapIndex": 2
+  },
+  "healthy-25": {
+    "title": "Chicken and broccoli rice",
+    "prep": 10,
+    "cook": 25,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g brown rice"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g brown rice",
+          "g white rice"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        250,
+        "g chicken breast"
+      ],
+      [
+        150,
+        "g brown rice"
+      ],
+      [
+        200,
+        "g broccoli"
+      ],
+      [
+        1,
+        "tbsp oil"
+      ],
+      [
+        1,
+        "tbsp reduced-salt soy sauce"
+      ]
+    ],
+    "steps": [
+      "Cook {1} according to packet.",
+      "Dice {0}, fry in {3} until centre reaches 75°C.",
+      "Steam {2} until tender and serve with chicken, rice and {4}."
+    ],
+    "swapIndex": 1
+  },
+  "healthy-26": {
+    "title": "Black bean chilli",
+    "prep": 10,
+    "cook": 25,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g chopped tomatoes"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g chopped tomatoes",
+          "g passata"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        240,
+        "g drained black beans"
+      ],
+      [
+        400,
+        "g chopped tomatoes"
+      ],
+      [
+        1,
+        "pepper"
+      ],
+      [
+        1,
+        "onion"
+      ],
+      [
+        1,
+        "tsp cumin"
+      ],
+      [
+        1,
+        "tsp oil"
+      ]
+    ],
+    "steps": [
+      "Soften chopped {2} and {3} in {5}.",
+      "Add {0}, {1} and {4}; simmer 20 minutes."
+    ],
+    "swapIndex": 1
+  },
+  "healthy-27": {
+    "title": "Sweet potato chickpea traybake",
+    "prep": 10,
+    "cook": 35,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        400,
+        "g sweet potatoes"
+      ],
+      [
+        240,
+        "g drained chickpeas"
+      ],
+      [
+        1,
+        "pepper"
+      ],
+      [
+        1,
+        "tbsp olive oil"
+      ],
+      [
+        1,
+        "tsp paprika"
+      ]
+    ],
+    "steps": [
+      "Dice {0} and {2}; toss with {3} and {4}.",
+      "Roast at 200°C fan for 20 minutes; add {1} and roast until tender."
+    ]
+  },
+  "healthy-28": {
+    "title": "Spinach and ricotta pasta",
+    "prep": 5,
+    "cook": 15,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g wholewheat pasta"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g wholewheat pasta",
+          "g pasta"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g wholewheat pasta"
+      ],
+      [
+        150,
+        "g spinach"
+      ],
+      [
+        120,
+        "g ricotta"
+      ],
+      [
+        1,
+        "tsp olive oil"
+      ]
+    ],
+    "steps": [
+      "Cook {0} according to packet, reserving some cooking water.",
+      "Wilt {1} in {3}; stir in {2} and pasta, loosening with reserved water."
+    ],
+    "swapIndex": 0
+  },
+  "healthy-29": {
+    "title": "Roasted vegetable couscous",
+    "prep": 10,
+    "cook": 25,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g wholewheat couscous"
+      ],
+      [
+        1,
+        "courgette"
+      ],
+      [
+        1,
+        "pepper"
+      ],
+      [
+        1,
+        "red onion"
+      ],
+      [
+        1,
+        "tbsp olive oil"
+      ],
+      [
+        120,
+        "g drained chickpeas"
+      ]
+    ],
+    "steps": [
+      "Chop {1}, {2}, {3}; toss in {4} and roast at 200°C fan until tender.",
+      "Prepare {0} according to packet; stir in {5} and roasted vegetables."
+    ]
+  },
+  "healthy-30": {
+    "title": "Beef and pepper stir-fry",
+    "prep": 10,
+    "cook": 15,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        250,
+        "g lean beef strips"
+      ],
+      [
+        2,
+        "peppers"
+      ],
+      [
+        150,
+        "g wholewheat noodles"
+      ],
+      [
+        1,
+        "tbsp oil"
+      ],
+      [
+        1,
+        "tbsp reduced-salt soy sauce"
+      ]
+    ],
+    "steps": [
+      "Cook {2} according to packet.",
+      "Fry {0} in {3} until cooked through; add sliced {1} and {4}, cook until tender-crisp.",
+      "Toss with noodles."
+    ]
+  },
+  "healthy-31": {
+    "title": "Baked falafel bowls",
+    "prep": 15,
+    "cook": 25,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g plain yoghurt"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g plain yoghurt",
+          "g plain soya yoghurt"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        240,
+        "g drained chickpeas"
+      ],
+      [
+        30,
+        "g oats"
+      ],
+      [
+        1,
+        "tsp cumin"
+      ],
+      [
+        1,
+        "tbsp olive oil"
+      ],
+      [
+        150,
+        "g cucumber"
+      ],
+      [
+        100,
+        "g plain yoghurt"
+      ]
+    ],
+    "steps": [
+      "Mash {0} with {1} and {2}; shape into small patties and brush with {3}.",
+      "Bake at 190°C fan for 20–25 minutes, turning once.",
+      "Serve with sliced {4} and {5}."
+    ],
+    "swapIndex": 5
+  },
+  "healthy-32": {
+    "title": "Prawn tomato pasta",
+    "prep": 5,
+    "cook": 15,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g wholewheat pasta"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g wholewheat pasta",
+          "g pasta"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g wholewheat pasta"
+      ],
+      [
+        200,
+        "g raw peeled prawns"
+      ],
+      [
+        300,
+        "g passata"
+      ],
+      [
+        1,
+        "tsp olive oil"
+      ],
+      [
+        1,
+        "garlic clove"
+      ]
+    ],
+    "steps": [
+      "Cook {0} according to packet.",
+      "Soften chopped {4} in {3}, add {2} and simmer 5 minutes.",
+      "Add {1} and cook until opaque and cooked through; toss with pasta."
+    ],
+    "swapIndex": 0
+  },
+  "healthy-33": {
+    "title": "Vegetable frittata",
+    "prep": 10,
+    "cook": 20,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        4,
+        "eggs"
+      ],
+      [
+        150,
+        "g courgette"
+      ],
+      [
+        100,
+        "g peas"
+      ],
+      [
+        40,
+        "g cheddar"
+      ],
+      [
+        1,
+        "tsp oil"
+      ]
+    ],
+    "steps": [
+      "Soften diced {1} and {2} in {4} in an ovenproof pan.",
+      "Beat {0} with grated {3}, pour in and bake at 180°C fan until set."
+    ]
+  },
+  "healthy-34": {
+    "title": "Mushroom barley risotto",
+    "prep": 10,
+    "cook": 40,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g pearl barley"
+      ],
+      [
+        200,
+        "g mushrooms"
+      ],
+      [
+        1,
+        "onion"
+      ],
+      [
+        600,
+        "ml reduced-salt stock"
+      ],
+      [
+        1,
+        "tbsp olive oil"
+      ]
+    ],
+    "steps": [
+      "Soften chopped {2} and sliced {1} in {4}.",
+      "Add rinsed {0} and {3} gradually; simmer until barley is tender, adding water if needed."
+    ]
+  },
+  "healthy-35": {
+    "title": "Sardines on toast",
+    "prep": 5,
+    "cook": 3,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        2,
+        "slices wholemeal bread"
+      ],
+      [
+        120,
+        "g tinned sardines"
+      ],
+      [
+        100,
+        "g tomatoes"
+      ],
+      [
+        1,
+        "tbsp lemon juice"
+      ]
+    ],
+    "steps": [
+      "Toast {0}.",
+      "Check {1} for any hard bones, serve on toast with sliced {2} and {3}."
+    ]
+  },
+  "healthy-36": {
+    "title": "Hummus and carrot sticks",
+    "prep": 10,
+    "cook": 0,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        240,
+        "g drained chickpeas"
+      ],
+      [
+        1,
+        "tbsp tahini"
+      ],
+      [
+        1,
+        "tbsp lemon juice"
+      ],
+      [
+        1,
+        "tbsp olive oil"
+      ],
+      [
+        200,
+        "g carrots"
+      ]
+    ],
+    "steps": [
+      "Blend {0}, {1}, {2} and {3}, adding water to loosen.",
+      "Peel and cut {4} into sticks; serve separately."
+    ]
+  },
+  "healthy-37": {
+    "title": "Apple and yoghurt dip",
+    "prep": 5,
+    "cook": 0,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g plain yoghurt"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g plain yoghurt",
+          "g plain soya yoghurt"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        2,
+        "apples"
+      ],
+      [
+        150,
+        "g plain yoghurt"
+      ],
+      [
+        0.5,
+        "tsp cinnamon"
+      ]
+    ],
+    "steps": [
+      "Slice {0}.",
+      "Mix {1} with {2} and serve as a dip."
+    ],
+    "swapIndex": 1
+  },
+  "healthy-38": {
+    "title": "Roasted chickpea snack",
+    "prep": 5,
+    "cook": 30,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ]
+    ],
+    "ingredients": [
+      [
+        240,
+        "g drained chickpeas"
+      ],
+      [
+        1,
+        "tsp olive oil"
+      ],
+      [
+        1,
+        "tsp paprika"
+      ]
+    ],
+    "steps": [
+      "Dry {0} well and toss with {1} and {2}.",
+      "Roast at 190°C fan for 25–30 minutes, shaking occasionally."
+    ]
+  },
+  "healthy-39": {
+    "title": "Berry banana smoothie",
+    "prep": 5,
+    "cook": 0,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g berries"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g berries",
+          "g chopped fruit"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        1,
+        "banana"
+      ],
+      [
+        150,
+        "g berries"
+      ],
+      [
+        250,
+        "ml milk"
+      ],
+      [
+        30,
+        "g oats"
+      ]
+    ],
+    "steps": [
+      "Blend {0}, {1}, {2} and {3} until smooth; serve immediately."
+    ],
+    "swapIndex": 1
+  },
+  "healthy-40": {
+    "title": "Edamame and rice bowl",
+    "prep": 5,
+    "cook": 25,
+    "profile": "Everyday balanced eating",
+    "healthy": true,
+    "arfid": false,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "swap": "g brown rice"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "swap",
+        "Which ingredient?",
+        [
+          "g brown rice",
+          "g white rice"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g brown rice"
+      ],
+      [
+        200,
+        "g frozen shelled edamame"
+      ],
+      [
+        100,
+        "g cucumber"
+      ],
+      [
+        1,
+        "tbsp reduced-salt soy sauce"
+      ]
+    ],
+    "steps": [
+      "Cook {0} and {1} separately according to packets.",
+      "Serve with sliced {2} and {3}."
+    ],
+    "swapIndex": 0
+  },
+  "arfid-1": {
+    "title": "Plain buttered pasta",
+    "prep": 5,
+    "cook": 12,
+    "profile": "Familiar ingredients; predictable preparation",
+    "healthy": false,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g pasta"
+      ],
+      [
+        20,
+        "g butter"
+      ],
+      [
+        30,
+        "g grated cheddar"
+      ]
+    ],
+    "steps": [
+      "Cook {0} according to packet and drain.",
+      "Serve with {1} and {2}."
+    ]
+  },
+  "arfid-2": {
+    "title": "Crispy chicken strips",
+    "prep": 10,
+    "cook": 20,
+    "profile": "Familiar ingredients; predictable preparation",
+    "healthy": false,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        250,
+        "g chicken breast"
+      ],
+      [
+        1,
+        "egg"
+      ],
+      [
+        60,
+        "g breadcrumbs"
+      ],
+      [
+        1,
+        "tbsp oil"
+      ]
+    ],
+    "steps": [
+      "Cut {0} into even strips; dip in beaten {1}, then {2}.",
+      "Brush with {3} and bake at 200°C fan until centre reaches 75°C."
+    ]
+  },
+  "arfid-3": {
+    "title": "Smooth mashed potato",
+    "prep": 5,
+    "cook": 20,
+    "profile": "Familiar ingredients; predictable preparation",
+    "healthy": false,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        400,
+        "g peeled potatoes"
+      ],
+      [
+        30,
+        "g butter"
+      ],
+      [
+        60,
+        "ml milk"
+      ]
+    ],
+    "steps": [
+      "Boil chopped {0} until tender and drain.",
+      "Mash with {1} and warmed {2}; pass through a sieve if desired."
+    ]
+  },
+  "arfid-4": {
+    "title": "Plain rice and chicken",
+    "prep": 5,
+    "cook": 25,
+    "profile": "Familiar ingredients; predictable preparation",
+    "healthy": false,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        150,
+        "g rice"
+      ],
+      [
+        250,
+        "g chicken breast"
+      ],
+      [
+        1,
+        "tsp oil"
+      ]
+    ],
+    "steps": [
+      "Cook {0} according to packet.",
+      "Cut {1} into even pieces and cook in {2} until centre reaches 75°C.",
+      "Serve separately."
+    ]
+  },
+  "arfid-5": {
+    "title": "Cheese toastie",
+    "prep": 5,
+    "cook": 8,
+    "profile": "Familiar ingredients; predictable preparation",
+    "healthy": false,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        4,
+        "slices bread"
+      ],
+      [
+        80,
+        "g cheddar"
+      ],
+      [
+        20,
+        "g butter"
+      ]
+    ],
+    "steps": [
+      "Fill {0} with sliced {1}; spread outside with {2}.",
+      "Fry on medium heat until golden and cheese melts."
+    ]
+  },
+  "arfid-6": {
+    "title": "Smooth tomato pasta sauce",
+    "prep": 5,
+    "cook": 15,
+    "profile": "Familiar ingredients; predictable preparation",
+    "healthy": false,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        300,
+        "g passata"
+      ],
+      [
+        1,
+        "tsp olive oil"
+      ],
+      [
+        150,
+        "g pasta"
+      ]
+    ],
+    "steps": [
+      "Simmer {0} with {1} for 10 minutes.",
+      "Cook {2} according to packet; serve sauce separately if preferred."
+    ]
+  },
+  "arfid-7": {
+    "title": "Oven potato wedges",
+    "prep": 5,
+    "cook": 35,
+    "profile": "Familiar ingredients; predictable preparation",
+    "healthy": false,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        400,
+        "g potatoes"
+      ],
+      [
+        1,
+        "tbsp oil"
+      ]
+    ],
+    "steps": [
+      "Cut {0} into even wedges, toss with {1}.",
+      "Bake at 200°C fan until golden and tender, turning halfway."
+    ]
+  },
+  "arfid-8": {
+    "title": "Plain scrambled eggs",
+    "prep": 5,
+    "cook": 5,
+    "profile": "Familiar ingredients; predictable preparation",
+    "healthy": false,
+    "arfid": true,
+    "servings": 2,
+    "defaults": {
+      "amount": 2,
+      "presentation": "Separate components"
+    },
+    "fields": [
+      [
+        "amount",
+        "How many portions?",
+        1,
+        24
+      ],
+      [
+        "presentation",
+        "How should it be served?",
+        [
+          "Separate components",
+          "As described"
+        ]
+      ]
+    ],
+    "ingredients": [
+      [
+        4,
+        "eggs"
+      ],
+      [
+        20,
+        "g butter"
+      ],
+      [
+        2,
+        "tbsp milk"
+      ]
+    ],
+    "steps": [
+      "Beat {0} with {2}.",
+      "Melt {1} over low heat, stir in eggs and cook gently until set."
+    ]
+  }
+}
 };
