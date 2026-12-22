@@ -9,7 +9,7 @@ a{text-decoration:underline}button,input,select,textarea{font-size:1rem}button{m
 
 input[type=text],input[type=number]{width:100%;max-width:100%;min-height:44px;box-sizing:border-box}.tabs button{border-radius:8px;min-width:0}.home{display:inline-flex;align-items:center;gap:.3em;text-decoration:none}.home span{text-decoration:underline}.nav-actions{display:flex;align-items:center;gap:.35em}nav{gap:.4em}#export-options[hidden]{display:none}
 
-:root{--link-color:#2c0b60;--icon-bg:whitesmoke}:root[data-theme=dark]{--link-color:#bba0ef;--icon-bg:#292929}a,a:visited,a:active{color:var(--link-color)}#app .note,#app #status{font-family:inherit}.facts th{text-align:left}.facts td{text-align:right}.facts th,.facts td{padding:.25em .4em}#wake-toggle .eye-open,#wake-toggle[aria-pressed=true] .eye-closed{display:none}#wake-toggle[aria-pressed=true] .eye-open{display:block}
+:root{--link-color:#f50070;--icon-bg:whitesmoke}:root[data-theme=dark]{--link-color:#ff529d;--icon-bg:#292929}a,a:visited,a:active{color:var(--link-color)}#app .note,#app #status{font-family:inherit}.facts th{text-align:left}.facts td{text-align:right}.facts th,.facts td{padding:.25em .4em}#wake-toggle .eye-open,#wake-toggle[aria-pressed=true] .eye-closed{display:none}#wake-toggle[aria-pressed=true] .eye-open{display:block}
 
 /* Shared control system */
 :root{--active-foreground:#fff}:root[data-theme=dark]{--active-foreground:#000}
@@ -33,8 +33,14 @@ button,.tabs button,.nav-actions button,#export-toggle[aria-expanded=true]{min-h
 @media screen{header{padding-bottom:var(--space-section)}.image-credits summary{list-style:none}.image-credits summary::-webkit-details-marker{display:none}.catalogue th:last-child,.catalogue td:last-child{text-align:right}.recipe-panels>section[hidden]{display:none}.recipe-panels>section>h3{display:none}.recipe-tabs button{max-width:none}.recipe-panels{margin-top:var(--space)}}
 @media print{.recipe-tabs{display:none!important}.recipe-panels>section[hidden]{display:block!important}.recipe-panels>section>h3{display:block}}
 
-:root{--primary-color:#2c0b60}
+:root{--primary-color:#f50070}
 .home svg{color:inherit;color:var(--base-foreground)}:root{--base-foreground:#000}:root[data-theme=dark]{--base-foreground:#fff}
 button[aria-pressed=true],button[aria-expanded=true]{background:var(--primary-color);color:#fff}
 :root[data-theme=dark] button[aria-pressed=true],:root[data-theme=dark] button[aria-expanded=true],:root[data-theme=dark] button[type=submit]{box-shadow:inset 0 0 0 1px var(--link-color)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Logo fuchsia; accessible link and control contrast */
+:root{--link-color:#c90059;--primary-color:#f50070}:root[data-theme=dark]{--link-color:#ff529d}
+button[aria-pressed=true],button[aria-expanded=true],button[type=submit]{color:#000}
+button[type=submit]:hover,button[type=submit]:active{color:#fff}
+button[type=submit]:disabled{color:#888}
