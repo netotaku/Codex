@@ -7,7 +7,7 @@ a{text-decoration:underline}button,input,select,textarea{font-size:1rem}button{m
 @media(max-width:650px){.grid>section{width:100%;padding-right:0}.facts{font-size:.85em}}
 @media print{:root,:root[data-theme=dark]{color-scheme:light;background:#fff;color:#000}header,nav,footer,.controls,.note,.recipe-hero,.tabs{display:none!important}body{font-size:10pt}main{padding:0;max-width:none}.grid{display:block}.grid>section{width:100%;padding:0}.table-wrap{overflow:visible}.pure-table{border:0}.pure-table td,.pure-table th{border:0;border-bottom:1px solid;padding:3px}tr,.ingredients li,.method li{break-inside:avoid}.ingredients .done label{text-decoration:none}body.thermal main{width:48mm;margin:0}body.thermal .facts{font-size:8pt}}
 
-input[type=text],input[type=number]{width:100%;max-width:100%;min-height:44px;box-sizing:border-box}.tabs button{border-radius:8px;min-width:0}.home{display:inline-flex;align-items:center;gap:.3em;text-decoration:none}.home span{text-decoration:underline}.nav-actions{display:flex;align-items:center;gap:.35em}nav{gap:.4em}#export-options[hidden]{display:none}
+input[type=text],input[type=number]{width:100%;max-width:100%;min-height:44px;box-sizing:border-box}.tabs button{border-radius:8px;min-width:0}.home{display:inline-flex;align-items:center;gap:.3em;text-decoration:none}.home span{text-decoration:none}.nav-actions{display:flex;align-items:center;gap:.35em}nav{gap:.4em}#export-options[hidden]{display:none}
 
 :root{--link-color:#f50070;--icon-bg:whitesmoke}:root[data-theme=dark]{--link-color:#ff529d;--icon-bg:#292929}a,a:visited,a:active{color:var(--link-color)}#app .note,#app #status{font-family:inherit}.facts th{text-align:left}.facts td{text-align:right}.facts th,.facts td{padding:.25em .4em}#wake-toggle .eye-open,#wake-toggle[aria-pressed=true] .eye-closed{display:none}#wake-toggle[aria-pressed=true] .eye-open{display:block}
 
@@ -49,3 +49,9 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 p,blockquote,.ingredients li,.method li{text-wrap:pretty}
 h1,h2,h3,h4,h5,h6{text-wrap:balance}
 footer p{font-size:1rem}
+
+/* Text link treatment */
+a{text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+a.home{font-weight:normal}
+.home:hover span,.home:focus-visible span{text-decoration:underline}
