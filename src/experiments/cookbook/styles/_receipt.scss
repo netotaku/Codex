@@ -1,0 +1,9 @@
+@media print {
+  .receipt .container {
+    width: 48mm;
+    margin: 0;
+  }
+  .receipt .facts {
+    font-size: 8pt;
+  }
+}

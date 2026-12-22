@@ -1,0 +1,22 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: inherit;
+  text-align: left;
+  th,
+  td {
+    border-bottom: var(--keyline);
+    vertical-align: top;
+    padding: var(--space-small) 0;
+  }
+  td {
+    padding-left: var(--space-small);
+  }
+  @media print {
+    th,
+    td {
+      padding: var(--print-cell-padding, 3px);
+    }
+  }
+}

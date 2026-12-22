@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/BaseLayout.astro";
+const experiments = Object.values(
+  import.meta.glob("../experiments/*/experiment.json", {
+    eager: true,
+    import: "default",
+  }),
+).sort((a, b) => b.created.localeCompare(a.created));
+---
+
+<Base title="Easy Listening">
+  <p>Creative and technical experiments.</p>
+  {experiments.map(
+    ({ title, description, category, route, status, created, thumbnail }) => (
+      <article class="experiment">
+        {thumbnail && <img src={thumbnail} alt="" />}
+        <h2>
+          <a href={route}>{title}</a>
+        </h2>
+        <p>{description}</p>
+        <small>
+          {category} · {status} · <time datetime={created}>{created}</time>
+        </small>
+      </article>
+    ),
+  )}
+</Base>

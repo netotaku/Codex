@@ -1,0 +1,22 @@
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    background: white;
+    color: black;
+    --link-color: black;
+  }
+  header,
+  nav,
+  footer,
+  .tabs {
+    display: none !important;
+  }
+  body {
+    font-size: 10pt;
+  }
+  tr,
+  li {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/BaseLayout.astro";
+import Cookbook from "../../experiments/cookbook/Cookbook.vue";
+import "../../experiments/cookbook/styles/index.scss";
+---
+
+<Base title="Cookbook" cookbook index>
+  <Cookbook client:load />
+</Base>
+<script>
+  import "../../experiments/cookbook/lib/quote.js";
+  import "../../experiments/cookbook/lib/wake.js";
+</script>

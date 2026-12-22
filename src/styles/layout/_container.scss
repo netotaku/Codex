@@ -1,0 +1,9 @@
+.container {
+  max-width: 960px;
+  margin: auto;
+  padding: var(--space);
+  @media print {
+    padding: 0;
+    max-width: none;
+  }
+}

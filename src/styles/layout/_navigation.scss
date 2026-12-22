@@ -1,0 +1,17 @@
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: var(--keyline);
+  padding-bottom: var(--space-small);
+  gap: var(--space-small);
+  &__home,
+  &__actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-small);
+  }
+  &__home svg {
+    color: var(--foreground);
+  }
+}

@@ -1,0 +1,12 @@
+.footer {
+  border-top: var(--keyline);
+  margin-top: var(--space-section);
+  padding-top: var(--space);
+  blockquote {
+    margin: 0;
+    font:
+      italic 1.2em/1.35 "Times New Roman",
+      Times,
+      serif;
+  }
+}

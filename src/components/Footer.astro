@@ -1,0 +1,23 @@
+---
+import { commit } from "../lib/version.js";
+const { cookbook } = Astro.props;
+---
+
+<footer class="footer">
+  {cookbook && <blockquote id="daily-quote"></blockquote>}
+  <p>
+    {!cookbook && (
+      <>
+        <a href="/patterns/">Patterns</a> ·{" "}
+      </>
+    )}
+    <a href="/cookbook/cookies.html">Cookie policy</a> ·{" "}
+    {commit ? (
+      <a href={"https://github.com/netotaku/Codex/commit/" + commit}>
+        {commit.slice(0, 7)}
+      </a>
+    ) : (
+      "Local"
+    )}
+  </p>
+</footer>

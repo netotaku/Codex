@@ -1,0 +1,101 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+const { cookbook, index } = Astro.props;
+---
+
+<nav class="navigation">
+  {cookbook ? (
+    <a class="navigation__home" href={index ? "#" : "/cookbook/"}>
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z" />
+      </svg>
+      <span>Index</span>
+    </a>
+  ) : (
+    <a href="/">Easy Listening</a>
+  )}
+  <div class="navigation__actions">
+    {index && (
+      <>
+        <button
+          class="button button--icon"
+          type="button"
+          id="random-recipe"
+          aria-label="Random recipe"
+          title="Random recipe"
+        >
+          <svg
+            class="button__dice"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path
+              d="M7 7h.01M17 7h.01M12 12h.01M7 17h.01M17 17h.01"
+              stroke-width="3"
+            />
+          </svg>
+        </button>
+        <button
+          class="button button--icon"
+          type="button"
+          id="wake-toggle"
+          aria-label="Keep screen awake"
+          aria-pressed="false"
+        >
+          <svg
+            class="button__eye-closed"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 4h8l-8 8h8m3 1h7l-7 7h7" />
+          </svg>
+          <svg
+            class="button__eye-open"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 4h8l-8 8h8m3 1h7l-7 7h7" />
+            <path
+              d="M3 21 21 3"
+              stroke="var(--primary-color)"
+              stroke-width="5"
+            />
+            <path d="M3 21 21 3" />
+          </svg>
+        </button>
+      </>
+    )}
+    <ThemeToggle />
+  </div>
+</nav>

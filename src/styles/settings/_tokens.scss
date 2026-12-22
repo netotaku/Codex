@@ -1,0 +1,10 @@
+:root {
+  --space-small: 8px;
+  --space: 16px;
+  --space-section: 24px;
+  --keyline: 1px solid currentColor;
+  --primary-color: #f50070;
+  --active-foreground: white;
+  --button-height: 44px;
+  --button-radius: calc(var(--button-height)/2);
+}

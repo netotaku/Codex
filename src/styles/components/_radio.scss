@@ -1,0 +1,9 @@
+.radio {
+  display: block;
+  padding: 0.25em 0;
+  &__input {
+    width: 22px;
+    height: 22px;
+    vertical-align: middle;
+  }
+}

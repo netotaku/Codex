@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/BaseLayout.astro";
+import PatternTabs from "../components/PatternTabs.vue";
+const tokens = [
+  ["--primary-color", "#f50070", "#f50070"],
+  ["--foreground", "#000", "#fff"],
+  ["--background", "#fff", "#000"],
+  ["--link-color", "#c90059", "#ff529d"],
+  ["--icon-bg", "whitesmoke", "#292929"],
+  ["--active-foreground", "#fff", "#fff"],
+];
+---
+
+<Base title="Patterns">
+  <p>
+    The header, navigation, theme button and footer on this page are shared
+    across Easy Listening. Switch themes above to compare them.
+  </p>
+  <h2>Colour and themes</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Token</th>
+          <th scope="col">Light</th>
+          <th scope="col">Dark</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tokens.map(([name, light, dark]) => (
+          <tr>
+            <th scope="row">{name}</th>
+            <td>{light}</td>
+            <td>{dark}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <h2>Typography</h2>
+  <p>
+    System sans-serif at 137.5% (usually 22px), with 1.6 line height and pretty
+    wrapping. The page title is a level one heading. Headings balance across
+    lines.
+  </p>
+  <h3>Level three</h3>
+  <h4>Level four</h4>
+  <h5>Level five</h5>
+  <h6>Level six</h6>
+  <h2>Spacing and layout</h2>
+  <p>
+    The container is up to 960px wide. Use --space-small (8px) between controls,
+    --space (16px) for gutters and --space-section (24px) between sections.
+    Tables use --keyline below each row.
+  </p>
+  <h2>Links and buttons</h2>
+  <p>
+    Hover or use Tab to focus the <a href="/cookbook/">Cookbook link</a>. Links
+    gain an underline. Controls show a focus outline. The theme icon in the
+    navigation uses the same 44px minimum as these pills.
+  </p>
+  <form onsubmit="return false">
+    <fieldset>
+      <legend>Form controls</legend>
+      <label>
+        Recipe name
+        <input class="field" type="text" />
+      </label>
+      <label>
+        Portions
+        <input class="field" type="number" min="1" value="2" />
+      </label>
+      <label class="checkbox">
+        <input type="checkbox" class="checkbox__input" checked />
+        <span class="checkbox__label">Flour</span>
+      </label>
+      {["Butter", "Oil"].map((name, i) => (
+        <label class="radio">
+          <input
+            class="radio__input"
+            type="radio"
+            name="fat"
+            checked={i === 0}
+          />{" "}
+          {name}
+        </label>
+      ))}
+    </fieldset>
+    <button type="reset" class="button">
+      Reset
+    </button>{" "}
+    <button type="submit" class="button button--primary">
+      Continue
+    </button>{" "}
+    <button class="button" disabled>
+      Disabled
+    </button>
+  </form>
+  <h2>Tabs</h2>
+  <p>
+    Use Tab and Space to select a section. The pressed button identifies the
+    visible panel.
+  </p>
+  <PatternTabs client:load />
+</Base>

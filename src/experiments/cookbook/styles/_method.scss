@@ -1,0 +1,20 @@
+.method {
+  padding-left: var(--space-section);
+  margin: var(--space-small) 0;
+  li {
+    margin: var(--space-small) 0;
+    overflow-wrap: anywhere;
+  }
+  li::marker {
+    font-weight: bold;
+  }
+}
+@media print {
+  .method {
+    padding-left: 1.7em;
+    margin: 1em 0;
+    li {
+      margin: 0.85em 0;
+    }
+  }
+}

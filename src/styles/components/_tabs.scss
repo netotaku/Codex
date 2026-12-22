@@ -1,0 +1,13 @@
+.tabs {
+  display: flex;
+  gap: var(--space-small);
+  margin-top: var(--space);
+  &__item {
+    flex: 1;
+    min-width: 0;
+    max-width: 12rem;
+  }
+  &--wide &__item {
+    max-width: none;
+  }
+}

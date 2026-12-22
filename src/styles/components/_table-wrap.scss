@@ -1,0 +1,8 @@
+.table-wrap {
+  overflow-x: auto;
+  margin: var(--space) 0;
+  @media print {
+    overflow: visible;
+    margin: 1em 0;
+  }
+}

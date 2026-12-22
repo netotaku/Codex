@@ -1,0 +1,6 @@
+$compact: 650px;
+@mixin compact {
+  @media (max-width: $compact) {
+    @content;
+  }
+}

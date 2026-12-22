@@ -1,0 +1,46 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Navigation from "../components/Navigation.astro";
+import "../styles/main.scss";
+const { title, cookbook = false, index = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <script is:inline>
+      const preference = document.cookie.match(
+        /(?:^|;\s*)easy-theme=(light|dark)(?:;|$)/,
+      )?.[1];
+      const legacy = document.cookie.match(
+        /(?:^|;\s*)recipe-theme=(light|dark)(?:;|$)/,
+      )?.[1];
+      if (legacy) {
+        if (!preference)
+          document.cookie =
+            "easy-theme=" +
+            legacy +
+            "; Max-Age=31536000; Path=/; SameSite=Lax" +
+            (location.protocol === "https:" ? "; Secure" : "");
+        document.cookie =
+          "recipe-theme=; Max-Age=0; Path=/cookbook/; SameSite=Lax";
+      }
+      document.documentElement.dataset.theme =
+        preference ||
+        legacy ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+  </head>
+  <body>
+    <main class="container">
+      <Header {title} {cookbook} />
+      <Navigation {cookbook} {index} />
+      <slot />
+      <Footer {cookbook} />
+    </main>
+  </body>
+</html>

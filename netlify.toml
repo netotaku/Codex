@@ -1,5 +1,5 @@
 [build]
-  command = "mkdir -p dist/cookbook && cp cookbook/* dist/cookbook/ && curl --fail --silent --show-error --location https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css -o dist/cookbook/pure-min.css && sh cookbook/build-version.sh"
+  command = "npm run build"
   publish = "dist"
 [[headers]]
   for = "/cookbook/*"

@@ -1,0 +1,46 @@
+html {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: inherit;
+  color: inherit;
+}
+svg {
+  overflow: hidden;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  margin: 0;
+  color: inherit;
+  line-height: 1.15;
+}
+button {
+  cursor: pointer;
+}
+fieldset {
+  margin: var(--space) 0;
+  padding: 0.35em 0.75em 0.625em;
+  min-width: 0;
+}
+legend {
+  padding: 0;
+  display: table;
+  max-width: 100%;
+  white-space: normal;
+  box-sizing: border-box;
+  color: inherit;
+}
+@media print {
+  input,
+  button,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+}

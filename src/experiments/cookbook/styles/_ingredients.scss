@@ -1,0 +1,19 @@
+.ingredients {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  li {
+    margin: var(--space-small) 0;
+  }
+}
+@media print {
+  .ingredients li {
+    margin: 0.85em 0;
+  }
+  .ingredients .checkbox {
+    gap: 0.65em;
+  }
+  .ingredients .checkbox__label {
+    text-decoration: none;
+  }
+}

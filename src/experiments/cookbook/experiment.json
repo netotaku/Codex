@@ -1,0 +1,8 @@
+{
+  "title": "Cookbook",
+  "description": "Recipes that adapt to your ingredients and portions.",
+  "category": "Food",
+  "route": "/cookbook/",
+  "status": "Active",
+  "created": "2026-12-20"
+}

@@ -1,0 +1,44 @@
+.recipe {
+  &__panels {
+    margin-top: var(--space);
+  }
+  &__controls {
+    margin: var(--space) 0;
+    button {
+      margin: 0 var(--space-small) var(--space-small) 0;
+    }
+  }
+  &__close {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  &__status:empty {
+    display: none;
+  }
+  @media screen {
+    &__panels h3 {
+      display: none;
+    }
+  }
+  @media print {
+    &__controls {
+      display: none;
+    }
+    &__panels section[hidden] {
+      display: block !important;
+    }
+  }
+}
+@media print {
+  .recipe {
+    & > h2 {
+      margin: 0.83em 0 0.5em;
+    }
+    &__panels {
+      margin-top: 0;
+    }
+    h3 {
+      margin: 1em 0;
+    }
+  }
+}
