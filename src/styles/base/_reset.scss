@@ -1,5 +1,6 @@
 html {
   background: var(--background);
+  accent-color: var(--primary-color);
   color: var(--foreground);
   -webkit-text-size-adjust: 100%;
 }
@@ -25,8 +26,13 @@ button {
 }
 fieldset {
   margin: var(--space) 0;
+  border-color: var(--foreground);
   padding: 0.35em 0.75em 0.625em;
   min-width: 0;
+}
+legend,
+label:has(.field) {
+  font-weight: bold;
 }
 legend {
   padding: 0;
@@ -42,5 +48,11 @@ legend {
   select,
   textarea {
     font-size: 1rem;
+  }
+}
+
+@media screen {
+  html {
+    background: var(--icon-bg);
   }
 }

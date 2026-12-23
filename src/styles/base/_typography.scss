@@ -1,6 +1,17 @@
+@each $style in normal, italic {
+  @font-face {
+    font-family: "Roboto";
+    font-style: $style;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/roboto/roboto-latin-wght-#{$style}.woff2") format("woff2");
+  }
+}
+
 html {
   font:
-    137.5%/1.6 system-ui,
+    137.5%/1.6 "Roboto",
+    system-ui,
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
@@ -14,6 +25,7 @@ h3,
 h4,
 h5,
 h6 {
+  color: var(--heading-color);
   line-height: 1.15;
   text-wrap: balance;
   margin: var(--space-section) 0 var(--space-small);

@@ -11,7 +11,7 @@ Fetch upstream with `git fetch --all`, then inspect `git status -sb` and diverge
 - Astro owns static routes in `src/pages`, shared document structure in `src/layouts`, and build-time data discovery. Keep output deployable from `dist` without a server.
 - Use `src/components` for shared Astro markup and Vue interactions. Hydrate only where reactive state benefits the interface. Small behaviours like theme switching can use native scripts.
 - Keep experiment data, calculations, components and styles under `src/experiments/<slug>`. Prefer independently testable functions. Place original static assets and licences in `public/<slug>`.
-- The cookbook uses a single Vue island. Preserve hash URLs, filter context, defaults, substitution and scaling rules, checklists, attribution, screen wake behaviour, printing and exports. Keep receipt output 384px wide and narrow print content 48mm wide. Preserve the 3:1 logo area and right-centred chef image.
+- The cookbook uses a single Vue island. Preserve hash URLs, filter context, defaults, substitution and scaling rules, checklists, attribution, screen wake behaviour, printing and exports. Keep receipt output 384px wide and narrow print content 48mm wide. Keep the shared kitchen hero at 1200:573 with theme-specific chef overlays.
 - The policy page uses a legacy filename. Run the full npm build so the path compatibility step runs.
 
 ## Registering an experiment
@@ -22,7 +22,7 @@ Create `src/experiments/<slug>/experiment.json` following the cookbook example. 
 
 - Import shared SCSS via `src/styles/main.scss`. Keep settings, base, layout, components, themes and utilities separate. Use @use and @forward. Sass variables and mixins serve compile-time concerns. CSS custom properties own runtime tokens.
 - Use one partial per BEM block. Keep block__element, block--modifier, responsive rules and states together. Use low specificity, native attributes and semantic HTML. Avoid inline styles, styling IDs, deep nesting, framework-scoped shared styles and duplicated CSS.
-- Keep the system sans stack at 137.5%, 8/16/24px spacing, horizontal keylines, 44px pill controls, fuchsia #f50070 with white active text, and theme-specific links. Retain Lucide attribution. Use the existing component markup and styles.
+- Keep locally hosted Roboto with system sans fallbacks at 137.5%, 8/16/24px spacing, horizontal keylines, 44px pill controls, Solarized light and dark palettes, Solarized orange #cb4b16 with white active text, and theme-specific links. Retain Lucide attribution. Use the existing component markup and styles.
 - BaseLayout resolves the easy-theme cookie before paint and migrates the legacy cookbook preference. Default to system appearance. Keep the policy accurate when changing storage or third-party requests.
 - Demonstrate every new shared pattern on /patterns/ using production components or their native BEM markup. Show applicable default, selected, disabled, hover and keyboard focus behaviour. Verify keyboard operation, visible focus, labels, accessible names, contrast, reduced motion and both themes. Preserve print access to both recipe panels.
 

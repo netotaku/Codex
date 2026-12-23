@@ -1,3 +1,25 @@
+@mixin choice {
+  display: flex;
+  gap: var(--space-small);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+
+  &__input {
+    flex: none;
+    width: var(--choice-size);
+    height: var(--choice-size);
+    cursor: inherit;
+  }
+
+  @media screen {
+    min-height: var(--control-height);
+    box-sizing: border-box;
+    padding-block: var(--space-small);
+    line-height: var(--control-line-height);
+    align-items: center;
+  }
+}
+
 $compact: 650px;
 @mixin compact {
   @media (max-width: $compact) {

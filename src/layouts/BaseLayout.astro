@@ -36,11 +36,15 @@ const { title, cookbook = false, index = false } = Astro.props;
     </script>
   </head>
   <body>
-    <main class="container">
-      <Header {title} {cookbook} />
-      <Navigation {cookbook} {index} />
-      <slot />
-      <Footer {cookbook} />
-    </main>
+    <Header />
+    <div class="container">
+      <div class="hero" aria-hidden="true"></div>
+      <main class="container__content">
+        <Navigation {cookbook} {index} />
+        {!cookbook && <h1>{title}</h1>}
+        <slot />
+      </main>
+      <Footer />
+    </div>
   </body>
 </html>

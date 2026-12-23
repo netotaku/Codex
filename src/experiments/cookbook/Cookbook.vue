@@ -2,12 +2,12 @@
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import data from "./data/recipes.js";
 import { info, build } from "./lib/calculations.js";
-import { photo } from "./lib/photography.js";
+import RecipeFacts from "./components/RecipeFacts.vue";
+import RecipeQuestions from "./components/RecipeQuestions.vue";
 import RecipeIndex from "./components/RecipeIndex.vue";
 import RecipeView from "./components/RecipeView.vue";
 const key = ref(""),
   filter = ref("all"),
-  answers = ref({}),
   result = ref(null);
 const recipe = computed(() => data[key.value]);
 const entries = computed(() =>
@@ -35,25 +35,28 @@ function top() {
 }
 function route() {
   const hash = location.hash.slice(1);
+  const wasChoosing = key.value && !result.value;
   result.value = null;
   if (Object.hasOwn(data, hash)) {
     key.value = hash;
-    answers.value = { ...recipe.value.defaults };
+    return;
   } else {
     key.value = "";
     filter.value = ["healthy", "arfid"].includes(hash) ? hash : "all";
   }
-  top();
+  if (!wasChoosing) top();
+}
+function dismiss() {
+  const hash = filter.value === "all" ? "" : "#" + filter.value;
+  history.replaceState(null, "", location.pathname + location.search + hash);
+  route();
 }
 function random() {
   const ids = entries.value.map(([id]) => id).filter((id) => id !== key.value);
   if (ids.length) location.hash = ids[Math.floor(Math.random() * ids.length)];
 }
-function submit(event) {
-  result.value = build(
-    key.value,
-    Object.fromEntries(new FormData(event.target)),
-  );
+function submit(answers) {
+  result.value = build(key.value, answers);
   top();
 }
 onMounted(() => {
@@ -69,67 +72,24 @@ onUnmounted(() => {
 });
 </script>
 <template>
-  <RecipeIndex v-if="!recipe" :filter="filter" :entries="entries" />
-  <section v-else :key="key" class="recipe">
-    <h2>{{ recipe.title }}</h2>
-    <figure class="recipe-hero" hidden>
-      <div
-        class="recipe-hero__photo"
-        :data-photo="key"
-        @vue:mounted="({ el }) => photo(el)"
-      ></div>
-    </figure>
-    <div class="table-wrap">
-      <table class="table facts">
-        <tbody>
-          <tr v-for="(value, label) in facts" :key="label">
-            <th scope="row">{{ label }}</th>
-            <td>{{ value }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <form v-if="!result" @submit.prevent="submit">
-      <fieldset v-for="[id, label, options, max] in recipe.fields" :key="id">
-        <legend>{{ label }}</legend>
-        <template v-if="Array.isArray(options)"
-          ><label class="radio" v-for="option in options" :key="option"
-            ><input
-              type="radio"
-              class="radio__input"
-              :name="id"
-              :value="option"
-              v-model="answers[id]"
-            />
-            {{
-              option === "self"
-                ? "Self-raising flour"
-                : option === "plain"
-                  ? "Plain flour"
-                  : option
-            }}</label
-          ></template
-        >
-        <input
-          v-else
-          class="field"
-          type="number"
-          :aria-label="label"
-          :name="id"
-          :min="options"
-          :max="max"
-          required
-          v-model="answers[id]"
-        />
-      </fieldset>
-      <button type="submit" class="button button--primary">Continue</button>
-      <a href="#">Cancel</a>
-    </form>
-    <RecipeView
-      v-else
-      :recipe-id="key"
-      :title="recipe.title"
-      :result="result"
-    />
+  <RecipeIndex v-if="!result" :filter="filter" :entries="entries" />
+  <RecipeQuestions
+    v-if="recipe && !result"
+    :key="key"
+    :recipe="recipe"
+    @dismiss="dismiss"
+    @continue="submit"
+  >
+    <RecipeFacts :facts="facts" />
+  </RecipeQuestions>
+  <section v-if="result" class="recipe">
+    <h2
+      tabindex="-1"
+      @vue:mounted="({ el }) => el.focus({ preventScroll: true })"
+    >
+      {{ recipe.title }}
+    </h2>
+    <RecipeFacts :recipe-id="key" :facts="facts" />
+    <RecipeView :recipe-id="key" :title="recipe.title" :result="result" />
   </section>
 </template>

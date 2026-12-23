@@ -1,13 +1,12 @@
+@use "../settings/mixins";
+
 .checkbox {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-small);
-  cursor: pointer;
-  &__input {
-    flex: none;
-    width: 22px;
-    height: 22px;
-    margin: 0.25em 0 0;
+  @include mixins.choice;
+
+  @media print {
+    &__input {
+      margin: 0.25em 0 0;
+    }
   }
   @media screen {
     &__input:checked + &__label {

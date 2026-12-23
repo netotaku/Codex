@@ -1,13 +1,21 @@
 .header {
-  border-bottom: var(--keyline);
-  padding-bottom: var(--space-section);
-  margin-bottom: var(--space-small);
-  &__logo {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3/1;
-    height: auto;
-    object-fit: contain;
-    object-position: right center;
+  background: var(--background);
+
+  &__home {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    aspect-ratio: 1;
+    background: var(--primary-color);
+    color: var(--active-foreground);
+
+    &:hover {
+      background: var(--primary-hover);
+    }
+
+    &:focus-visible {
+      outline-color: currentColor;
+      outline-offset: -5px;
+    }
   }
 }

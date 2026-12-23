@@ -4,6 +4,9 @@
   border-spacing: 0;
   color: inherit;
   text-align: left;
+  th[scope="col"] {
+    color: var(--heading-color);
+  }
   th,
   td {
     border-bottom: var(--keyline);

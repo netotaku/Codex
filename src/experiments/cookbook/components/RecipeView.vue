@@ -1,11 +1,11 @@
 <script setup>
+import RecipeDisclosure from "./RecipeDisclosure.vue";
 import { ref, nextTick } from "vue";
 import Tabs from "../../../components/Tabs.vue";
 import { receipt, download } from "../lib/export.js";
 import { highlightMeasurements } from "../lib/calculations.js";
 const props = defineProps({ recipeId: String, title: String, result: Object });
 const tab = ref("ingredients"),
-  open = ref(false),
   status = ref(""),
   fallback = ref(null),
   manual = ref(false);
@@ -80,23 +80,17 @@ function printRecipe(narrow) {
     </section>
   </div>
   <div class="recipe__controls">
-    <button
-      class="button"
-      :class="{ 'button--icon recipe__close': open }"
-      :aria-label="open ? 'Close export options' : 'Print & export'"
-      :aria-expanded="open"
-      aria-controls="export-options"
-      @click="open = !open"
+    <RecipeDisclosure
+      panel-id="export-options"
+      label="Print &amp; export"
+      close-label="Close export options"
     >
-      {{ open ? "×" : "Print & export" }}
-    </button>
-    <div id="export-options" :hidden="!open">
       <button class="button" @click="printRecipe(false)">Print A4</button>
       <button class="button" @click="printRecipe(true)">Print narrow</button>
       <button class="button" @click="copy">Copy text</button>
       <button class="button" @click="download(recipeId, lines)">
         Export receipt image
       </button>
-    </div>
+    </RecipeDisclosure>
   </div>
 </template>

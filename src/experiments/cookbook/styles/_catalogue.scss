@@ -6,7 +6,12 @@
   tbody th {
     font-weight: normal;
   }
+  tbody a,
+  tbody td {
+    line-height: 1.15;
+  }
   a {
+    display: block;
     font-weight: bold;
   }
   small {

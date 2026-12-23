@@ -2,11 +2,16 @@
 import Base from "../layouts/BaseLayout.astro";
 import PatternTabs from "../components/PatternTabs.vue";
 const tokens = [
-  ["--primary-color", "#f50070", "#f50070"],
-  ["--foreground", "#000", "#fff"],
-  ["--background", "#fff", "#000"],
-  ["--link-color", "#c90059", "#ff529d"],
-  ["--icon-bg", "whitesmoke", "#292929"],
+  ["--info-color", "#2aa198", "#2aa198"],
+  ["--primary-color", "#cb4b16", "#cb4b16"],
+  ["--primary-hover", "#a43d12", "#a43d12"],
+  ["--heading-color", "#002b36", "#fdf6e3"],
+  ["--foreground", "#586e75", "#93a1a1"],
+  ["--footer-background", "#eee8d5", "#002129"],
+  ["--background", "#fdf6e3", "#002b36"],
+  ["--link-color", "#b44213", "#ed824f"],
+  ["--icon-bg", "#eee8d5", "#073642"],
+  ["--control-text", "#073642", "#93a1a1"],
   ["--active-foreground", "#fff", "#fff"],
 ];
 ---
@@ -16,7 +21,8 @@ const tokens = [
     The header, navigation, theme button and footer on this page are shared
     across Easy Listening. Switch themes above to compare them.
   </p>
-  <h2>Colour and themes</h2>
+  <h2>Solarized light and dark</h2>
+  <p>Solarized orange marks primary actions and selections. Links use a darker orange on cream and a lighter orange on deep teal for contrast.</p>
   <div class="table-wrap">
     <table class="table">
       <thead>
@@ -39,7 +45,7 @@ const tokens = [
   </div>
   <h2>Typography</h2>
   <p>
-    System sans-serif at 137.5% (usually 22px), with 1.6 line height and pretty
+    Locally hosted Roboto at 137.5% (usually 22px), with 1.6 line height and pretty
     wrapping. The page title is a level one heading. Headings balance across
     lines.
   </p>
@@ -49,7 +55,7 @@ const tokens = [
   <h6>Level six</h6>
   <h2>Spacing and layout</h2>
   <p>
-    The container is up to 960px wide. Use --space-small (8px) between controls,
+    The 1200px panel holds a full-width hero and up to 960px of content. Use --space-small (8px) between controls,
     --space (16px) for gutters and --space-section (24px) between sections.
     Tables use --keyline below each row.
   </p>
@@ -57,7 +63,8 @@ const tokens = [
   <p>
     Hover or use Tab to focus the <a href="/cookbook/">Cookbook link</a>. Links
     gain an underline. Controls show a focus outline. The theme icon in the
-    navigation uses the same 44px minimum as these pills.
+    navigation uses the same 44px minimum as these pills, fields and choice rows.
+    Longer labels can wrap to keep the full text visible.
   </p>
   <form onsubmit="return false">
     <fieldset>

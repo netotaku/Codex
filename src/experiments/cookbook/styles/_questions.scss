@@ -1,0 +1,108 @@
+html:has(.questions[open]) {
+  overflow: hidden;
+}
+.questions {
+  --panel: var(--footer-background);
+  width: min(492px, 100% - 24px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  box-sizing: border-box;
+  padding: 0;
+  border: none;
+  border-radius: var(--button-radius);
+  background: var(--panel);
+  color: var(--foreground);
+  overscroll-behavior: contain;
+  &::backdrop {
+    background: rgb(0 32 41 / 74%);
+  }
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-section);
+    padding: clamp(16px, 5vw, 34px);
+    box-sizing: border-box;
+  }
+  &__header,
+  &__steps {
+    display: flex;
+    align-items: center;
+    gap: var(--space);
+  }
+  &__header {
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  &__title {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  &__fields {
+    display: grid;
+    gap: var(--space);
+    line-height: var(--control-line-height);
+  }
+  &__quantity,
+  &__choices {
+    background: var(--background);
+    border: 0;
+    border-radius: var(--button-radius);
+    margin: 0;
+  }
+  &__quantity {
+    display: flex;
+    padding: 3px;
+  }
+  &__controls {
+    flex: 1;
+    padding: 10px clamp(8px, 3vw, 18px);
+  }
+  &__steps {
+    margin-top: var(--space-small);
+    gap: var(--space-small);
+  }
+  &__number {
+    width: 28%;
+    min-width: 72px;
+    border: 0;
+    border-radius: 0 var(--button-radius) var(--button-radius) 0;
+    background: var(--panel);
+    color: var(--heading-color);
+    text-align: center;
+    font-size: clamp(1.4rem, 8vw, 2.2rem);
+    font-weight: bold;
+    appearance: textfield;
+    &--wide {
+      width: 35%;
+      font-size: clamp(1rem, 6vw, 1.5rem);
+    }
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+  }
+  &__choices {
+    padding: var(--space);
+  }
+  &__controls label {
+    font-weight: bold;
+  }
+  &__label {
+    float: left;
+    width: 100%;
+    + .radio {
+      clear: both;
+    }
+    margin-bottom: var(--space-small);
+  }
+  &__actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    > div {
+      grid-column: 1 / -1;
+      min-width: 0;
+    }
+  }
+}

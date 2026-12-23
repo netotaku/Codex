@@ -2,9 +2,14 @@
   --space-small: 8px;
   --space: 16px;
   --space-section: 24px;
-  --keyline: 1px solid currentColor;
-  --primary-color: #f50070;
-  --active-foreground: white;
-  --button-height: 44px;
+  --keyline: 2px solid color-mix(in srgb, var(--foreground) 25%, transparent);
+  --info-color: #2aa198;
+  --primary-color: #cb4b16;
+  --active-foreground: #fff;
+  --primary-hover: #a43d12;
+  --control-height: 44px;
+  --control-line-height: 1.25;
+  --choice-size: 22px;
+  --button-height: var(--control-height);
   --button-radius: calc(var(--button-height)/2);
 }

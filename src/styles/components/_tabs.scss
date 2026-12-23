@@ -5,6 +5,11 @@
   &__item {
     flex: 1;
     min-width: 0;
+    padding-inline: var(--space-small);
+    @media (max-width: 360px) {
+      font-size: 0.9rem;
+      padding-inline: 2px;
+    }
     max-width: 12rem;
   }
   &--wide &__item {

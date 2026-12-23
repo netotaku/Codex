@@ -1,6 +1,11 @@
 .field {
+  background: var(--icon-bg);
+  color: var(--control-text);
+  border: 1px solid var(--foreground);
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
-  min-height: var(--button-height);
+  min-height: var(--control-height);
+  line-height: var(--control-line-height);
+  padding-inline: var(--space-small);
 }
