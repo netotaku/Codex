@@ -1,4 +1,7 @@
 ---
+import { liveEnabled } from "../lib/welcome/live.mjs";
+import { cache } from "../data/weather-fixtures.json";
+const credit = cache.attribution;
 import ThemeToggle from "./ThemeToggle.astro";
 import { commit } from "../lib/version.js";
 ---
@@ -14,6 +17,9 @@ import { commit } from "../lib/version.js";
         </a>
       ) : (
         "Local"
+      )}
+      {Astro.url.pathname === "/" && liveEnabled() && (
+        <span hidden data-weather-credit> · <a href={credit.url}>{credit.label}</a></span>
       )}
     </p>
   </div>

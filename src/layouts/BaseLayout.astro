@@ -50,7 +50,7 @@ const { title, cookbook = false, index = false } = Astro.props;
       </div>}
       <main class="container__content">
         <Navigation {cookbook} {index} {title} />
-        {!cookbook && <h1>{title}</h1>}
+        {!cookbook && <slot name="heading"><h1>{title}</h1></slot>}
         <slot />
       </main>
       <Footer />

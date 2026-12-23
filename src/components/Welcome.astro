@@ -1,0 +1,37 @@
+---
+import { liveEnabled } from "../lib/welcome/live.mjs";
+import { anniversaries, refreshBanks } from "../lib/welcome/data";
+import { bankHolidays } from "../data/special-occasions.json";
+import { fixtures } from "../data/weather-fixtures.json";
+import { xweather } from "../lib/welcome/xweather";
+const dev = import.meta.env.DEV;
+const fixture = dev
+  ? fixtures.find(
+      (f) => f.id === (import.meta.env.WEATHER_FIXTURE || "overcast"),
+    )
+  : undefined;
+const live = !dev && liveEnabled();
+const config = {
+  banks: dev ? bankHolidays.events : await refreshBanks(),
+  anniversaries,
+  live,
+  frozen: dev
+    ? import.meta.env.WELCOME_NOW ||
+      (import.meta.env.WEATHER_FIXTURE ? fixture?.nowISO : undefined)
+    : undefined,
+  fixtureNow: fixture?.nowISO,
+  observation: xweather(fixture?.transport.body),
+};
+---
+
+<h1 data-welcome>Welcome to Easy Listening.</h1>
+<script
+  type="application/json"
+  id="welcome-data"
+  is:inline
+  set:html={JSON.stringify(config).replaceAll("<", "\\u003c")}
+/>
+<script>
+  import { start } from "../lib/welcome/client";
+  start();
+</script>

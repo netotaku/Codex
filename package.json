@@ -11,10 +11,12 @@
   },
   "dependencies": {
     "@astrojs/vue": "^7.1.7",
+    "@netlify/blobs": "^11.1.15",
     "astro": "^7.5.3",
     "vue": "^3.5.45"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "playwright-core": "^1.66.1",
     "sass": "^1.108.1",
     "vitest": "^5.1.2"

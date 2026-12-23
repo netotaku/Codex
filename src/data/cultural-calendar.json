@@ -1,0 +1,1174 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-GB",
+  "timezone": "Europe/London",
+  "description": "Curated cultural anniversaries for the Easylistening H1, selected for a Bristol-based music, technology and film enthusiast. Not a comprehensive historical calendar.",
+  "selection": {
+    "match": "Use local month-day exactly; if year is present require local year >= historical year. No adjacent-day substitutions. Observances may have null year.",
+    "priority": 70,
+    "priorityNote": "Below major holidays (80–100), above generic seasonal and weather groups. If no cultural matches exist, use greetings.json normally.",
+    "weight": "Relative weight among matching entries of the same priority. Convert eligible events to greeting candidates using the message IDs and deterministic period seed in greetings.json.",
+    "conflictingDates": "Film release territory is explicit; prefer original source descriptions. Do not compute ages or invent events.",
+    "display": "Render one complete message as the existing H1. Sources and description are metadata, not additional visible copy.",
+    "remembrance": "Use respectful messages; avoid birthday language for remembrance events."
+  },
+  "events": [
+    {
+      "id": "grandmaster-flash-birth",
+      "monthDay": "01-01",
+      "year": 1958,
+      "kind": "birth",
+      "category": "music",
+      "title": "Grandmaster Flash",
+      "description": "Grandmaster Flash was born on 1 January 1958.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://www.polarmusicprize.org/laureates/grandmaster-flash/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "grandmaster-flash-birth-01",
+          "text": "Here’s to Grandmaster Flash. Start the year with a breakbeat."
+        },
+        {
+          "id": "grandmaster-flash-birth-02",
+          "text": "Grandmaster Flash’s birthday. Get the decks spinning."
+        }
+      ]
+    },
+    {
+      "id": "beth-gibbons-birth",
+      "monthDay": "01-04",
+      "year": 1965,
+      "kind": "birth",
+      "category": "music",
+      "title": "Beth Gibbons",
+      "description": "Beth Gibbons was born on 4 January 1965.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.allmusic.com/artist/beth-gibbons-mn0000046220"
+        }
+      ],
+      "messages": [
+        {
+          "id": "beth-gibbons-birth-01",
+          "text": "Hello. It’s Beth Gibbons’ birthday. Something beautifully melancholy, perhaps?"
+        },
+        {
+          "id": "beth-gibbons-birth-02",
+          "text": "Here’s to Beth Gibbons. Time for a little Portishead."
+        }
+      ]
+    },
+    {
+      "id": "3d-birth",
+      "monthDay": "01-21",
+      "year": 1965,
+      "kind": "birth",
+      "category": "music",
+      "title": "Robert Del Naja",
+      "description": "Robert Del Naja, also known as 3D of Massive Attack, was born on 21 January 1965.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.officialcharts.com/artist/28023/massive-attack/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "3d-birth-01",
+          "text": "3D’s birthday. Bristol basslines on the menu."
+        },
+        {
+          "id": "3d-birth-02",
+          "text": "Here’s to Massive Attack’s 3D. Turn up the bass."
+        }
+      ]
+    },
+    {
+      "id": "macintosh-introduction",
+      "monthDay": "01-24",
+      "year": 1984,
+      "kind": "technology-milestone",
+      "category": "technology",
+      "title": "Apple Macintosh",
+      "description": "Apple unveiled the Macintosh on 24 January 1984.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://web.stanford.edu/dept/SUL/sites/mac/primary/docs/pr1.html"
+        }
+      ],
+      "messages": [
+        {
+          "id": "macintosh-introduction-01",
+          "text": "The Macintosh made its debut today in 1984. Hello, old friend."
+        },
+        {
+          "id": "macintosh-introduction-02",
+          "text": "Here’s to the original Mac. A little less typing, a little more clicking."
+        }
+      ]
+    },
+    {
+      "id": "j-dilla-birth",
+      "monthDay": "02-07",
+      "year": 1974,
+      "kind": "birth",
+      "category": "music",
+      "title": "J Dilla",
+      "description": "James Yancey, known as J Dilla, was born on 7 February 1974.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.si.edu/spotlight/sidedoor-ep13-collections"
+        }
+      ],
+      "messages": [
+        {
+          "id": "j-dilla-birth-01",
+          "text": "It’s Dilla’s birthday. Let the drums fall where they may."
+        },
+        {
+          "id": "j-dilla-birth-02",
+          "text": "Here’s to J Dilla. A good day for imperfect timing."
+        }
+      ]
+    },
+    {
+      "id": "warriors-us-release",
+      "monthDay": "02-09",
+      "year": 1979,
+      "kind": "film-release",
+      "category": "film",
+      "title": "The Warriors",
+      "description": "The Warriors opened in US cinemas on 9 February 1979.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://catalog.afi.com/Catalog/MovieDetails/57209"
+        }
+      ],
+      "messages": [
+        {
+          "id": "warriors-us-release-01",
+          "text": "The Warriors hit cinemas today in 1979. Fancy a trip to Coney Island?"
+        },
+        {
+          "id": "warriors-us-release-02",
+          "text": "Hello. A little 1979 New York nostalgia, courtesy of The Warriors."
+        }
+      ],
+      "eventRegion": "US"
+    },
+    {
+      "id": "nina-simone-birth",
+      "monthDay": "02-21",
+      "year": 1933,
+      "kind": "birth",
+      "category": "music",
+      "title": "Nina Simone",
+      "description": "Nina Simone was born on 21 February 1933.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://www.womenshistory.org/stories/biographies/nina-simone"
+        }
+      ],
+      "messages": [
+        {
+          "id": "nina-simone-birth-01",
+          "text": "Nina Simone’s birthday. A fine day for a remarkable voice."
+        },
+        {
+          "id": "nina-simone-birth-02",
+          "text": "Here’s to Nina Simone. Let the music do the talking."
+        }
+      ]
+    },
+    {
+      "id": "concorde-first-flight",
+      "monthDay": "03-02",
+      "year": 1969,
+      "kind": "engineering-milestone",
+      "category": "engineering",
+      "title": "Concorde",
+      "description": "Concorde made its first flight from Toulouse on 2 March 1969.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://www.nms.ac.uk/discover-catalogue/concorde-the-story-of-supersonic-passenger-flight"
+        }
+      ],
+      "messages": [
+        {
+          "id": "concorde-first-flight-01",
+          "text": "Concorde first took to the skies today in 1969. Rather magnificent, wasn’t it?"
+        },
+        {
+          "id": "concorde-first-flight-02",
+          "text": "Here’s to Concorde. A reminder that engineering can be beautiful."
+        }
+      ],
+      "eventRegion": "France"
+    },
+    {
+      "id": "quincy-jones-birth",
+      "monthDay": "03-14",
+      "year": 1933,
+      "kind": "birth",
+      "category": "music",
+      "title": "Quincy Jones",
+      "description": "Quincy Jones was born on 14 March 1933.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://www.arts.gov/honors/jazz/quincy-jones"
+        }
+      ],
+      "messages": [
+        {
+          "id": "quincy-jones-birth-01",
+          "text": "Quincy Jones’ birthday. Something wonderfully arranged, please."
+        },
+        {
+          "id": "quincy-jones-birth-02",
+          "text": "Here’s to Quincy. A little jazz, a little soul, a lot of groove."
+        }
+      ]
+    },
+    {
+      "id": "aretha-franklin-birth",
+      "monthDay": "03-25",
+      "year": 1942,
+      "kind": "birth",
+      "category": "music",
+      "title": "Aretha Franklin",
+      "description": "Aretha Franklin was born on 25 March 1942.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://qa.grammy.com/artists/aretha-franklin/11503"
+        }
+      ],
+      "messages": [
+        {
+          "id": "aretha-franklin-birth-01",
+          "text": "Aretha’s birthday. Turn up the soul."
+        },
+        {
+          "id": "aretha-franklin-birth-02",
+          "text": "Here’s to Aretha Franklin. Some voices never get old."
+        }
+      ]
+    },
+    {
+      "id": "marvin-gaye-birth",
+      "monthDay": "04-02",
+      "year": 1939,
+      "kind": "birth",
+      "category": "music",
+      "title": "Marvin Gaye",
+      "description": "Marvin Gaye was born on 2 April 1939.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/gaye-marvin"
+        }
+      ],
+      "messages": [
+        {
+          "id": "marvin-gaye-birth-01",
+          "text": "Marvin Gaye’s birthday. Something soulful to start the day."
+        },
+        {
+          "id": "marvin-gaye-birth-02",
+          "text": "Here’s to Marvin. A little Detroit soul never hurts."
+        }
+      ]
+    },
+    {
+      "id": "brunel-birth",
+      "monthDay": "04-09",
+      "year": 1806,
+      "kind": "birth",
+      "category": "engineering",
+      "title": "Isambard Kingdom Brunel",
+      "description": "Isambard Kingdom Brunel was born on 9 April 1806.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://collection.sciencemuseumgroup.org.uk/people/ap265/brunel-isambard-kingdom"
+        }
+      ],
+      "messages": [
+        {
+          "id": "brunel-birth-01",
+          "text": "Brunel’s birthday. Here’s to building things properly."
+        },
+        {
+          "id": "brunel-birth-02",
+          "text": "A nod to Brunel today. Bristol still feels the benefit."
+        }
+      ]
+    },
+    {
+      "id": "concorde-british-flight",
+      "monthDay": "04-09",
+      "year": 1969,
+      "kind": "engineering-milestone",
+      "category": "bristol",
+      "title": "Concorde at Filton",
+      "description": "The first flight of the British-built Concorde took place from Filton on 9 April 1969.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://history.blog.gov.uk/2019/04/09/concordes-first-british-test-flight-50-years-on/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "concorde-british-flight-01",
+          "text": "Concorde took off from Filton today in 1969. Bristol at its best."
+        },
+        {
+          "id": "concorde-british-flight-02",
+          "text": "Here’s to a little supersonic Bristol history."
+        }
+      ],
+      "eventRegion": "UK"
+    },
+    {
+      "id": "axelrod-birth",
+      "monthDay": "04-17",
+      "year": 1931,
+      "kind": "birth",
+      "category": "music",
+      "title": "David Axelrod",
+      "description": "David Axelrod was born on 17 April 1931.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://entities.oclc.org/worldcat/entity/E39PBJm9c4HvpD6mmBm3dbjDMP.html"
+        }
+      ],
+      "messages": [
+        {
+          "id": "axelrod-birth-01",
+          "text": "David Axelrod’s birthday. A good day to dig through the crates."
+        },
+        {
+          "id": "axelrod-birth-02",
+          "text": "Here’s to Axelrod. Think strings, drums and beautiful breaks."
+        }
+      ]
+    },
+    {
+      "id": "web-public-domain",
+      "monthDay": "04-30",
+      "year": 1993,
+      "kind": "technology-milestone",
+      "category": "technology",
+      "title": "The open Web",
+      "description": "CERN released the Web software into the public domain on 30 April 1993.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://home.cern/science/computing/the-birth-of-the-web/where-web-was-born/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "web-public-domain-01",
+          "text": "The Web became free for everyone today in 1993. Go make something odd."
+        },
+        {
+          "id": "web-public-domain-02",
+          "text": "Here’s to the open web. Still a rather lovely idea."
+        }
+      ]
+    },
+    {
+      "id": "james-brown-birth",
+      "monthDay": "05-03",
+      "year": 1933,
+      "kind": "birth",
+      "category": "music",
+      "title": "James Brown",
+      "description": "James Brown was born on 3 May 1933.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.pbs.org/wnet/americanmasters/masters/james-brown/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "james-brown-birth-01",
+          "text": "James Brown’s birthday. Keep it funky."
+        },
+        {
+          "id": "james-brown-birth-02",
+          "text": "Here’s to the Godfather of Soul. Find yourself a good break."
+        }
+      ]
+    },
+    {
+      "id": "mca-remembrance",
+      "monthDay": "05-04",
+      "year": 2012,
+      "kind": "remembrance",
+      "category": "music",
+      "title": "Adam Yauch",
+      "description": "Adam Yauch, known as MCA of the Beastie Boys, died on 4 May 2012.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.nysenate.gov/legislation/resolutions/2011/j4637?page=6"
+        }
+      ],
+      "messages": [
+        {
+          "id": "mca-remembrance-01",
+          "text": "Remembering MCA today. Put a Beastie Boys record on."
+        },
+        {
+          "id": "mca-remembrance-02",
+          "text": "Here’s to Adam Yauch. Much missed, still playing."
+        }
+      ]
+    },
+    {
+      "id": "stevie-wonder-birth",
+      "monthDay": "05-13",
+      "year": 1950,
+      "kind": "birth",
+      "category": "music",
+      "title": "Stevie Wonder",
+      "description": "Stevie Wonder was born on 13 May 1950.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.grammy.com/artists/stevie-wonder/8257/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "stevie-wonder-birth-01",
+          "text": "Stevie Wonder’s birthday. That calls for a proper groove."
+        },
+        {
+          "id": "stevie-wonder-birth-02",
+          "text": "Here’s to Stevie Wonder. Pick a record; you can hardly go wrong."
+        }
+      ]
+    },
+    {
+      "id": "pac-man-day",
+      "monthDay": "05-22",
+      "year": 1980,
+      "kind": "brand-anniversary",
+      "category": "games",
+      "title": "Pac-Man",
+      "description": "Bandai Namco recognises 22 May 1980 as Pac-Man’s birthday.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://www.bandainamcoent.com/news/pac-man-happy-40th-birthday"
+        }
+      ],
+      "messages": [
+        {
+          "id": "pac-man-day-01",
+          "text": "Pac-Man’s birthday. A little arcade nostalgia?"
+        },
+        {
+          "id": "pac-man-day-02",
+          "text": "Hello, pixel eaters. Here’s to Pac-Man."
+        }
+      ],
+      "dateNote": "Official character birthday, not a claim about the general public release date."
+    },
+    {
+      "id": "tetris-day",
+      "monthDay": "06-06",
+      "year": null,
+      "kind": "observance",
+      "category": "games",
+      "title": "World Tetris Day",
+      "description": "World Tetris Day is celebrated on 6 June.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://play.tetris.com/news/the-tetris-company-celebrates-world-tetris-day"
+        }
+      ],
+      "messages": [
+        {
+          "id": "tetris-day-01",
+          "text": "World Tetris Day. May everything fall neatly into place."
+        },
+        {
+          "id": "tetris-day-02",
+          "text": "It’s Tetris Day. One more game, then."
+        }
+      ]
+    },
+    {
+      "id": "prince-birth",
+      "monthDay": "06-07",
+      "year": 1958,
+      "kind": "birth",
+      "category": "music",
+      "title": "Prince",
+      "description": "Prince was born on 7 June 1958.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://www.televisionacademy.com/bios/prince"
+        }
+      ],
+      "messages": [
+        {
+          "id": "prince-birth-01",
+          "text": "Prince’s birthday. A little purple in the playlist."
+        },
+        {
+          "id": "prince-birth-02",
+          "text": "Here’s to Prince. Turn up the funk."
+        }
+      ]
+    },
+    {
+      "id": "ghostbusters-us-release",
+      "monthDay": "06-08",
+      "year": 1984,
+      "kind": "film-release",
+      "category": "film",
+      "title": "Ghostbusters",
+      "description": "Ghostbusters opened in the US on 8 June 1984.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://catalog.afi.com/Catalog/MovieDetails/57089?cxt=filmography"
+        }
+      ],
+      "messages": [
+        {
+          "id": "ghostbusters-us-release-01",
+          "text": "Ghostbusters hit cinemas today in 1984. Something strange in the playlist?"
+        },
+        {
+          "id": "ghostbusters-us-release-02",
+          "text": "A little 1984 nostalgia. It’s a Ghostbusters kind of day."
+        }
+      ],
+      "eventRegion": "US"
+    },
+    {
+      "id": "blade-runner-us-release",
+      "monthDay": "06-25",
+      "year": 1982,
+      "kind": "film-release",
+      "category": "film",
+      "title": "Blade Runner",
+      "description": "Blade Runner opened in the US on 25 June 1982.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://catalog.afi.com/Film/68260-blade-runner"
+        }
+      ],
+      "messages": [
+        {
+          "id": "blade-runner-us-release-01",
+          "text": "Blade Runner hit cinemas today in 1982. Synths at the ready."
+        },
+        {
+          "id": "blade-runner-us-release-02",
+          "text": "Here’s to Blade Runner. A little Vangelis on the stereo?"
+        }
+      ],
+      "eventRegion": "US"
+    },
+    {
+      "id": "dj-shadow-birth",
+      "monthDay": "06-29",
+      "year": 1972,
+      "kind": "birth",
+      "category": "music",
+      "title": "DJ Shadow",
+      "description": "DJ Shadow was born on 29 June 1972.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.allmusic.com/artist/dj-shadow-mn0000949820"
+        }
+      ],
+      "messages": [
+        {
+          "id": "dj-shadow-birth-01",
+          "text": "DJ Shadow’s birthday. Time for some dusty breaks."
+        },
+        {
+          "id": "dj-shadow-birth-02",
+          "text": "Here’s to Shadow. Put Endtroducing on and settle in."
+        }
+      ]
+    },
+    {
+      "id": "back-to-future-us-release",
+      "monthDay": "07-03",
+      "year": 1985,
+      "kind": "film-release",
+      "category": "film",
+      "title": "Back to the Future",
+      "description": "Back to the Future opened in the US on 3 July 1985.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://catalog.afi.com/Film/55763-"
+        }
+      ],
+      "messages": [
+        {
+          "id": "back-to-future-us-release-01",
+          "text": "Back to the Future hit cinemas today in 1985. Fancy going back?"
+        },
+        {
+          "id": "back-to-future-us-release-02",
+          "text": "Hello. A DeLorean would come in handy today."
+        }
+      ],
+      "eventRegion": "US"
+    },
+    {
+      "id": "ss-great-britain-launch",
+      "monthDay": "07-19",
+      "year": 1843,
+      "kind": "engineering-milestone",
+      "category": "bristol",
+      "title": "SS Great Britain",
+      "description": "The SS Great Britain was launched in Bristol on 19 July 1843.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.ssgreatbritain.org/wp-content/uploads/2021/05/discover_brunel_in_bristol.pdf"
+        }
+      ],
+      "messages": [
+        {
+          "id": "ss-great-britain-launch-01",
+          "text": "The SS Great Britain first went afloat today in 1843. Not bad, Bristol."
+        },
+        {
+          "id": "ss-great-britain-launch-02",
+          "text": "Here’s to Bristol’s rather extraordinary ship."
+        }
+      ],
+      "eventRegion": "UK"
+    },
+    {
+      "id": "apollo-moon-landing",
+      "monthDay": "07-20",
+      "year": 1969,
+      "kind": "science-milestone",
+      "category": "science",
+      "title": "Apollo 11",
+      "description": "Apollo 11 landed on the Moon on 20 July 1969.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://science.nasa.gov/svs/a-new-look-at-the-apollo-11-landing-site/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "apollo-moon-landing-01",
+          "text": "Apollo 11 landed on the Moon today in 1969. Makes the to-do list seem rather small."
+        },
+        {
+          "id": "apollo-moon-landing-02",
+          "text": "Here’s to a little Moon landing nostalgia. Go explore something."
+        }
+      ]
+    },
+    {
+      "id": "kate-bush-birth",
+      "monthDay": "07-30",
+      "year": 1958,
+      "kind": "birth",
+      "category": "music",
+      "title": "Kate Bush",
+      "description": "Kate Bush was born on 30 July 1958.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://www.guinnessworldrecords.com/world-records/708049-oldest-female-artist-to-reach-no-1-on-the-uk%E2%80%99s-official-singles-chart"
+        }
+      ],
+      "messages": [
+        {
+          "id": "kate-bush-birth-01",
+          "text": "Kate Bush’s birthday. Something wonderfully otherworldly, please."
+        },
+        {
+          "id": "kate-bush-birth-02",
+          "text": "Here’s to Kate Bush. A good day for the unusual."
+        }
+      ]
+    },
+    {
+      "id": "808-day",
+      "monthDay": "08-08",
+      "year": null,
+      "kind": "observance",
+      "category": "music-technology",
+      "title": "808 Day",
+      "description": "8 August is the annual celebration of the Roland TR-808 drum machine.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.rolandus.com/blog/2015/08/03/808-day-celebrates-the-legendary-roland-tr-808/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "808-day-01",
+          "text": "Happy 808 Day. Mind the bass bins."
+        },
+        {
+          "id": "808-day-02",
+          "text": "It’s 808 Day. Give the kick a little more room."
+        }
+      ]
+    },
+    {
+      "id": "hip-hop-birth-celebration",
+      "monthDay": "08-11",
+      "year": 1973,
+      "kind": "music-milestone",
+      "category": "music",
+      "title": "The Bronx hip-hop party",
+      "description": "DJ Kool Herc’s party at 1520 Sedgwick Avenue on 11 August 1973 is widely celebrated as a founding moment in hip-hop.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.smithsonianmag.com/smithsonian-institution/how-the-block-party-became-an-urban-phenomenon-180980560/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "hip-hop-birth-celebration-01",
+          "text": "Here’s to the Bronx, 1973. Happy hip-hop day."
+        },
+        {
+          "id": "hip-hop-birth-celebration-02",
+          "text": "A party in the Bronx changed music today in 1973. Find a good break."
+        }
+      ],
+      "dateNote": "Commemorates a founding event; does not claim a culture had one sole inventor."
+    },
+    {
+      "id": "oscar-peterson-birth",
+      "monthDay": "08-15",
+      "year": 1925,
+      "kind": "birth",
+      "category": "music",
+      "title": "Oscar Peterson",
+      "description": "Oscar Peterson was born on 15 August 1925.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://canadianmusichalloffame.ca/inductee/oscar-peterson/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "oscar-peterson-birth-01",
+          "text": "Oscar Peterson’s birthday. A little piano jazz, perhaps?"
+        },
+        {
+          "id": "oscar-peterson-birth-02",
+          "text": "Here’s to Oscar Peterson. Let it swing."
+        }
+      ]
+    },
+    {
+      "id": "aphex-twin-birth",
+      "monthDay": "08-18",
+      "year": 1971,
+      "kind": "birth",
+      "category": "music",
+      "title": "Aphex Twin",
+      "description": "Richard D. James was born on 18 August 1971.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://archivalcollections.library.mcgill.ca/index.php/james-richard-david"
+        }
+      ],
+      "messages": [
+        {
+          "id": "aphex-twin-birth-01",
+          "text": "Aphex Twin’s birthday. Let’s get a little weird."
+        },
+        {
+          "id": "aphex-twin-birth-02",
+          "text": "Here’s to Richard D. James. Something quietly strange on the stereo."
+        }
+      ]
+    },
+    {
+      "id": "909-day",
+      "monthDay": "09-09",
+      "year": null,
+      "kind": "observance",
+      "category": "music-technology",
+      "title": "909 Day",
+      "description": "9 September is the annual celebration of Roland’s TR-909.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.roland.com/uk/promos/roland_tr-909/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "909-day-01",
+          "text": "Happy 909 Day. Four to the floor, then."
+        },
+        {
+          "id": "909-day-02",
+          "text": "It’s 909 Day. A good excuse to make some noise."
+        }
+      ]
+    },
+    {
+      "id": "hendrix-remembrance",
+      "monthDay": "09-18",
+      "year": 1970,
+      "kind": "remembrance",
+      "category": "music",
+      "title": "Jimi Hendrix",
+      "description": "Jimi Hendrix died on 18 September 1970.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.jimihendrix.com/biography"
+        }
+      ],
+      "messages": [
+        {
+          "id": "hendrix-remembrance-01",
+          "text": "Here’s to Hendrix. Turn it up."
+        },
+        {
+          "id": "hendrix-remembrance-02",
+          "text": "Remembering Jimi Hendrix today. Little Wing on the stereo?"
+        }
+      ]
+    },
+    {
+      "id": "goldie-birth",
+      "monthDay": "09-19",
+      "year": 1965,
+      "kind": "birth",
+      "category": "music",
+      "title": "Goldie",
+      "description": "Goldie was born on 19 September 1965.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.allmusic.com/artist/goldies-mn0000672498"
+        }
+      ],
+      "messages": [
+        {
+          "id": "goldie-birth-01",
+          "text": "Goldie’s birthday. Something Timeless on the stereo?"
+        },
+        {
+          "id": "goldie-birth-02",
+          "text": "Here’s to Goldie. Turn up the breaks."
+        }
+      ]
+    },
+    {
+      "id": "coltrane-birth",
+      "monthDay": "09-23",
+      "year": 1926,
+      "kind": "birth",
+      "category": "music",
+      "title": "John Coltrane",
+      "description": "John Coltrane was born on 23 September 1926.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://www.pulitzer.org/winners/john-coltrane"
+        }
+      ],
+      "messages": [
+        {
+          "id": "coltrane-birth-01",
+          "text": "Coltrane’s birthday. A little jazz will do nicely."
+        },
+        {
+          "id": "coltrane-birth-02",
+          "text": "Here’s to John Coltrane. Give the music room to breathe."
+        }
+      ]
+    },
+    {
+      "id": "ipod-introduction",
+      "monthDay": "10-23",
+      "year": 2001,
+      "kind": "technology-milestone",
+      "category": "technology",
+      "title": "Apple iPod",
+      "description": "Apple announced the original iPod on 23 October 2001.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "ipod-introduction-01",
+          "text": "The iPod debuted today in 2001. Remember the click wheel?"
+        },
+        {
+          "id": "ipod-introduction-02",
+          "text": "Here’s to the original iPod. What would be on yours?"
+        }
+      ]
+    },
+    {
+      "id": "roni-size-birth",
+      "monthDay": "10-29",
+      "year": 1969,
+      "kind": "birth",
+      "category": "music",
+      "title": "Roni Size",
+      "description": "Roni Size was born on 29 October 1969.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://musicbrainz.org/artist/2eeba1d4-f67d-45be-a22e-ab73e925aa43"
+        }
+      ],
+      "messages": [
+        {
+          "id": "roni-size-birth-01",
+          "text": "Roni Size’s birthday. Bristol, turn up the drums."
+        },
+        {
+          "id": "roni-size-birth-02",
+          "text": "Here’s to Roni Size. Time for some New Forms."
+        }
+      ],
+      "dateNote": "Date drawn from MusicBrainz, a community-maintained music database."
+    },
+    {
+      "id": "bbc-first-broadcast",
+      "monthDay": "11-14",
+      "year": 1922,
+      "kind": "media-milestone",
+      "category": "technology",
+      "title": "BBC radio",
+      "description": "The BBC began its first radio broadcasts on 14 November 1922.",
+      "priority": 70,
+      "weight": 1,
+      "sources": [
+        {
+          "url": "https://www.londonmuseum.org.uk/collections/london-stories/history-of-the-bbc/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "bbc-first-broadcast-01",
+          "text": "BBC radio began broadcasting today in 1922. Wireless, anyone?"
+        },
+        {
+          "id": "bbc-first-broadcast-02",
+          "text": "Here’s to the wireless. A little listening time?"
+        }
+      ]
+    },
+    {
+      "id": "hendrix-birth",
+      "monthDay": "11-27",
+      "year": 1942,
+      "kind": "birth",
+      "category": "music",
+      "title": "Jimi Hendrix",
+      "description": "Jimi Hendrix was born on 27 November 1942.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.jimihendrix.com/biography"
+        }
+      ],
+      "messages": [
+        {
+          "id": "hendrix-birth-01",
+          "text": "Jimi Hendrix’s birthday. Let’s rock."
+        },
+        {
+          "id": "hendrix-birth-02",
+          "text": "Happy birthday, Jimi. A little electric guitar never hurt."
+        }
+      ]
+    },
+    {
+      "id": "playstation-japan-launch",
+      "monthDay": "12-03",
+      "year": 1994,
+      "kind": "technology-milestone",
+      "category": "games",
+      "title": "Sony PlayStation",
+      "description": "The original PlayStation launched in Japan on 3 December 1994.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://blog.playstation.com/2019/12/02/celebrating-25-years-of-play/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "playstation-japan-launch-01",
+          "text": "PlayStation arrived in Japan today in 1994. Remember that startup sound?"
+        },
+        {
+          "id": "playstation-japan-launch-02",
+          "text": "Here’s to the original PlayStation. A little low-poly nostalgia."
+        }
+      ],
+      "eventRegion": "Japan"
+    },
+    {
+      "id": "clifton-bridge-opening",
+      "monthDay": "12-08",
+      "year": 1864,
+      "kind": "engineering-milestone",
+      "category": "bristol",
+      "title": "Clifton Suspension Bridge",
+      "description": "The Clifton Suspension Bridge opened on 8 December 1864.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://cliftonbridge.org.uk/completing-the-bridge/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "clifton-bridge-opening-01",
+          "text": "Clifton’s bridge opened today in 1864. Still rather wonderful."
+        },
+        {
+          "id": "clifton-bridge-opening-02",
+          "text": "Here’s to the Suspension Bridge. Bristol’s finest view?"
+        }
+      ],
+      "eventRegion": "UK"
+    },
+    {
+      "id": "daddy-g-birth",
+      "monthDay": "12-18",
+      "year": 1959,
+      "kind": "birth",
+      "category": "music",
+      "title": "Grant Marshall",
+      "description": "Grant Marshall, known as Daddy G of Massive Attack, was born on 18 December 1959.",
+      "priority": 70,
+      "weight": 3,
+      "sources": [
+        {
+          "url": "https://www.officialcharts.com/artist/28023/massive-attack/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "daddy-g-birth-01",
+          "text": "Daddy G’s birthday. Something with a proper Bristol bassline."
+        },
+        {
+          "id": "daddy-g-birth-02",
+          "text": "Here’s to Daddy G. A bit of Massive Attack, perhaps?"
+        }
+      ]
+    },
+    {
+      "id": "wallace-gromit-first-broadcast",
+      "monthDay": "12-24",
+      "year": 1990,
+      "kind": "tv-broadcast",
+      "category": "bristol",
+      "title": "A Grand Day Out",
+      "description": "A Grand Day Out first aired on Channel 4 on Christmas Eve 1990.",
+      "priority": 70,
+      "weight": 2,
+      "sources": [
+        {
+          "url": "https://www.wallaceandgromit.com/history/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "wallace-gromit-first-broadcast-01",
+          "text": "Wallace and Gromit made their TV debut today in 1990. Fancy some cheese?"
+        },
+        {
+          "id": "wallace-gromit-first-broadcast-02",
+          "text": "Here’s to Wallace and Gromit. A rather grand day out."
+        }
+      ],
+      "eventRegion": "UK"
+    }
+  ]
+}

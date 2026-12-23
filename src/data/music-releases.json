@@ -1,0 +1,1311 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-GB",
+  "timezone": "Europe/London",
+  "description": "Personal listening calendar for Easylistening. One selected, documented release date per recording; not a comprehensive discography. Some Spotify editions are later remasters.",
+  "selection": {
+    "match": "Compare local MM-DD exactly, including selected territory. Do not use Spotify metadata dates in place of releaseDate. If multiple albums match, use stable weighted choice for the greeting. Holidays and cultural events take precedence over music greetings. For conflicting dates, avoid explicit anniversary claims in the greeting.",
+    "widget": "Default to today’s album when available. Otherwise show most recent prior eligible anniversary, labelled with its actual date; previous/next navigate eligible anniversary entries in chronological local-date order, with same-day entries ordered by id. Allow navigation across years; never present a previous date as today.",
+    "coverArt": "Use coverArt.url when present, a 500px front image URL derived from the cited MusicBrainz release/release-group. These URLs are not individually runtime-tested. If null or the image fails, attempt Spotify oEmbed thumbnail_url through build-time/server-side metadata fetch; if unavailable, show a neutral fallback. Do not download or rehost protected covers without appropriate rights; use provider attribution and link artwork and title to spotifyUrl when using Spotify metadata. Follow Spotify terms and keep artwork unmodified.",
+    "spotify": "Use spotifyUrl for the direct album link; availability varies by market. No player required. Spotify oEmbed may return thumbnail_url but it is not guaranteed. Cache metadata subject to provider terms; no API credential is included."
+  },
+  "albums": [
+    {
+      "id": "rumours",
+      "artist": "Fleetwood Mac",
+      "title": "Rumours",
+      "releaseType": "album",
+      "releaseDate": "1977-02-04",
+      "monthDay": "02-04",
+      "releaseRegion": "US",
+      "dateConfidence": "documented",
+      "genre": [
+        "rock"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/1bt6q2SruMsBtcerNVtpZB",
+      "spotifyAlbumId": "1bt6q2SruMsBtcerNVtpZB",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F1bt6q2SruMsBtcerNVtpZB",
+        "alt": "Fleetwood Mac – Rumours album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/416bb5e5-c7d1-3977-8fd7-7c9daf6c2be6"
+        }
+      ],
+      "messages": [
+        {
+          "id": "rumours-01",
+          "text": "Rumours came out today in 1977. A rather good excuse to play it again."
+        }
+      ]
+    },
+    {
+      "id": "geogaddi",
+      "artist": "Boards of Canada",
+      "title": "Geogaddi",
+      "releaseType": "album",
+      "releaseDate": "2002-02-18",
+      "monthDay": "02-18",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "IDM",
+        "ambient"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/4T7JGfRryhw5POaXalkApE",
+      "spotifyAlbumId": "4T7JGfRryhw5POaXalkApE",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release/1d7d2318-8ac2-34d5-bd5b-ca7aad59e4ba/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release/1d7d2318-8ac2-34d5-bd5b-ca7aad59e4ba",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F4T7JGfRryhw5POaXalkApE",
+        "alt": "Boards of Canada – Geogaddi album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release/1d7d2318-8ac2-34d5-bd5b-ca7aad59e4ba"
+        }
+      ],
+      "messages": [
+        {
+          "id": "geogaddi-01",
+          "text": "Geogaddi came out in the UK today in 2002. A slightly mysterious soundtrack."
+        }
+      ],
+      "dateNote": "Japanese edition dated 13 February; this uses the UK date."
+    },
+    {
+      "id": "maxinquaye",
+      "artist": "Tricky",
+      "title": "Maxinquaye",
+      "releaseType": "album",
+      "releaseDate": "1995-02-20",
+      "monthDay": "02-20",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "trip-hop"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/7qlZpMib7D0riFPQ5JHDT8",
+      "spotifyAlbumId": "7qlZpMib7D0riFPQ5JHDT8",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/9fd2415f-182f-39c1-aa02-5acb36f99bef/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/9fd2415f-182f-39c1-aa02-5acb36f99bef",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F7qlZpMib7D0riFPQ5JHDT8",
+        "alt": "Tricky – Maxinquaye album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/9fd2415f-182f-39c1-aa02-5acb36f99bef"
+        }
+      ],
+      "messages": [
+        {
+          "id": "maxinquaye-01",
+          "text": "Maxinquaye arrived today in 1995. Bristol after dark."
+        }
+      ]
+    },
+    {
+      "id": "3-feet-high-and-rising",
+      "artist": "De La Soul",
+      "title": "3 Feet High and Rising",
+      "releaseType": "album",
+      "releaseDate": "1989-03-03",
+      "monthDay": "03-03",
+      "releaseRegion": "unspecified",
+      "dateConfidence": "conflicting",
+      "genre": [
+        "hip hop"
+      ],
+      "weight": 2,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/34LxHI9x14qXUOS8AWRrYD",
+      "spotifyAlbumId": "34LxHI9x14qXUOS8AWRrYD",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/5243f39c-c344-3989-a0f6-2a2f75a9d827/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/5243f39c-c344-3989-a0f6-2a2f75a9d827",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F34LxHI9x14qXUOS8AWRrYD",
+        "alt": "De La Soul – 3 Feet High and Rising album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://chrysalis-records.com/discography/3-feet-high-and-rising/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "3-feet-high-and-rising-01",
+          "text": "A little De La Soul today. The magic of sampling."
+        }
+      ],
+      "dateNote": "Current label Chrysalis gives 3 March; some secondary catalogues give 6 February. Use the label date."
+    },
+    {
+      "id": "joshua-tree",
+      "artist": "U2",
+      "title": "The Joshua Tree",
+      "releaseType": "album",
+      "releaseDate": "1987-03-09",
+      "monthDay": "03-09",
+      "releaseRegion": "UK / US",
+      "dateConfidence": "documented",
+      "genre": [
+        "rock"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/586ZRfgsIckfcKvHVcGM4V",
+      "spotifyAlbumId": "586ZRfgsIckfcKvHVcGM4V",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/6f3e9fa6-be7a-3de8-a2b2-2072ece8a54d/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/6f3e9fa6-be7a-3de8-a2b2-2072ece8a54d",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F586ZRfgsIckfcKvHVcGM4V",
+        "alt": "U2 – The Joshua Tree album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/6f3e9fa6-be7a-3de8-a2b2-2072ece8a54d"
+        }
+      ],
+      "messages": [
+        {
+          "id": "joshua-tree-01",
+          "text": "The Joshua Tree arrived today in 1987. Something expansive on the stereo."
+        }
+      ]
+    },
+    {
+      "id": "dig-your-own-hole",
+      "artist": "The Chemical Brothers",
+      "title": "Dig Your Own Hole",
+      "releaseType": "album",
+      "releaseDate": "1997-04-07",
+      "monthDay": "04-07",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "big beat",
+        "electronic"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/0FjHy5dCyVROqDUl6f2VTK",
+      "spotifyAlbumId": "0FjHy5dCyVROqDUl6f2VTK",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/69f4aa7f-d760-3890-bd2a-902fb9abe40b/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/69f4aa7f-d760-3890-bd2a-902fb9abe40b",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F0FjHy5dCyVROqDUl6f2VTK",
+        "alt": "The Chemical Brothers – Dig Your Own Hole album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/69f4aa7f-d760-3890-bd2a-902fb9abe40b"
+        }
+      ],
+      "messages": [
+        {
+          "id": "dig-your-own-hole-01",
+          "text": "Dig Your Own Hole landed in the UK today in 1997. Big beats, please."
+        }
+      ]
+    },
+    {
+      "id": "mezzanine",
+      "artist": "Massive Attack",
+      "title": "Mezzanine",
+      "releaseType": "album",
+      "releaseDate": "1998-04-20",
+      "monthDay": "04-20",
+      "releaseRegion": "Europe",
+      "dateConfidence": "documented",
+      "genre": [
+        "trip-hop"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/49MNmJhZQewjt06rpwp6QR",
+      "spotifyAlbumId": "49MNmJhZQewjt06rpwp6QR",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/6f9f6899-c0d3-311d-ae87-a10ae6bc53a9/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/6f9f6899-c0d3-311d-ae87-a10ae6bc53a9",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F49MNmJhZQewjt06rpwp6QR",
+        "alt": "Massive Attack – Mezzanine album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/6f9f6899-c0d3-311d-ae87-a10ae6bc53a9"
+        }
+      ],
+      "messages": [
+        {
+          "id": "mezzanine-01",
+          "text": "Mezzanine came out in Europe today in 1998. Mind the bass."
+        }
+      ],
+      "dateNote": "Australian release is listed on 17 April; the calendar uses the European release."
+    },
+    {
+      "id": "music-has-the-right",
+      "artist": "Boards of Canada",
+      "title": "Music Has the Right to Children",
+      "releaseType": "album",
+      "releaseDate": "1998-04-20",
+      "monthDay": "04-20",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "IDM",
+        "ambient"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/1vWnB0hYmluskQuzxwo25a",
+      "spotifyAlbumId": "1vWnB0hYmluskQuzxwo25a",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release/c77121b6-4552-3127-9f19-685a7f8f090f/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release/c77121b6-4552-3127-9f19-685a7f8f090f",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F1vWnB0hYmluskQuzxwo25a",
+        "alt": "Boards of Canada – Music Has the Right to Children album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release/c77121b6-4552-3127-9f19-685a7f8f090f"
+        }
+      ],
+      "messages": [
+        {
+          "id": "music-has-the-right-01",
+          "text": "Music Has the Right to Children arrived today in 1998. A little hazy nostalgia."
+        }
+      ]
+    },
+    {
+      "id": "slanted-and-enchanted",
+      "artist": "Pavement",
+      "title": "Slanted and Enchanted",
+      "releaseType": "album",
+      "releaseDate": "1992-04-20",
+      "monthDay": "04-20",
+      "releaseRegion": "unspecified",
+      "dateConfidence": "documented",
+      "genre": [
+        "indie rock"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/7o14zVcXSRk7clV6QCEdOD",
+      "spotifyAlbumId": "7o14zVcXSRk7clV6QCEdOD",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/869f9eac-2a40-3a41-80a3-6bf2297a7cbc/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/869f9eac-2a40-3a41-80a3-6bf2297a7cbc",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F7o14zVcXSRk7clV6QCEdOD",
+        "alt": "Pavement – Slanted and Enchanted album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://www.polyvinylrecords.com/products/pavement-slanted-and-enchanted"
+        }
+      ],
+      "messages": [
+        {
+          "id": "slanted-and-enchanted-01",
+          "text": "Slanted and Enchanted arrived today in 1992. A little glorious roughness."
+        }
+      ]
+    },
+    {
+      "id": "check-your-head",
+      "artist": "Beastie Boys",
+      "title": "Check Your Head",
+      "releaseType": "album",
+      "releaseDate": "1992-04-21",
+      "monthDay": "04-21",
+      "releaseRegion": "US",
+      "dateConfidence": "documented",
+      "genre": [
+        "hip hop",
+        "alternative rock"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/0cXrT5A2aHEQEG0f1ZBS05",
+      "spotifyAlbumId": "0cXrT5A2aHEQEG0f1ZBS05",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/b0935b00-1380-3777-b79d-bd49ef5fb9c0/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/b0935b00-1380-3777-b79d-bd49ef5fb9c0",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F0cXrT5A2aHEQEG0f1ZBS05",
+        "alt": "Beastie Boys – Check Your Head album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/b0935b00-1380-3777-b79d-bd49ef5fb9c0"
+        }
+      ],
+      "messages": [
+        {
+          "id": "check-your-head-01",
+          "text": "Check Your Head came out today in 1992. Turn that bass up."
+        }
+      ]
+    },
+    {
+      "id": "i-care-because-you-do",
+      "artist": "Aphex Twin",
+      "title": "…I Care Because You Do",
+      "releaseType": "album",
+      "releaseDate": "1995-04-24",
+      "monthDay": "04-24",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "IDM",
+        "electronic"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/6TmEZKJtPJ9mPsMBmyteCE",
+      "spotifyAlbumId": "6TmEZKJtPJ9mPsMBmyteCE",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/79c6d3be-251c-3644-b07e-09d738e15a84/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/79c6d3be-251c-3644-b07e-09d738e15a84",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F6TmEZKJtPJ9mPsMBmyteCE",
+        "alt": "Aphex Twin – …I Care Because You Do album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/79c6d3be-251c-3644-b07e-09d738e15a84"
+        }
+      ],
+      "messages": [
+        {
+          "id": "i-care-because-you-do-01",
+          "text": "Aphex Twin released …I Care Because You Do today in 1995. Expect the unexpected."
+        }
+      ]
+    },
+    {
+      "id": "in-sides",
+      "artist": "Orbital",
+      "title": "In Sides",
+      "releaseType": "album",
+      "releaseDate": "1996-04-29",
+      "monthDay": "04-29",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "electronica",
+        "techno"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/5JFyZjWOiwGPoc06gqqlA8",
+      "spotifyAlbumId": "5JFyZjWOiwGPoc06gqqlA8",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release/625904b3-316d-4e07-a3a5-4ca16dfe6e10/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release/625904b3-316d-4e07-a3a5-4ca16dfe6e10",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F5JFyZjWOiwGPoc06gqqlA8",
+        "alt": "Orbital – In Sides album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/90s/1996/BB-1996-05-25.pdf#page=9"
+        }
+      ],
+      "messages": [
+        {
+          "id": "in-sides-01",
+          "text": "In Sides came out today in 1996. The Girl with the Sun in Her Head, perhaps?"
+        }
+      ],
+      "spotifyEditionNote": "US digital edition linked from Orbital’s official discography."
+    },
+    {
+      "id": "are-you-experienced",
+      "artist": "The Jimi Hendrix Experience",
+      "title": "Are You Experienced",
+      "releaseType": "album",
+      "releaseDate": "1967-05-12",
+      "monthDay": "05-12",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "psychedelic rock",
+        "blues rock"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/7rSZXXHHvIhF4yUFdaOCy9",
+      "spotifyAlbumId": "7rSZXXHHvIhF4yUFdaOCy9",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/da40e720-2097-3730-8a7f-0c2ddbff4a96/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/da40e720-2097-3730-8a7f-0c2ddbff4a96",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F7rSZXXHHvIhF4yUFdaOCy9",
+        "alt": "The Jimi Hendrix Experience – Are You Experienced album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://www.jimihendrix.com/news/experienced-released-50-years-ago-today/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "are-you-experienced-01",
+          "text": "Are You Experienced arrived today in 1967. A little electric guitar, then."
+        }
+      ],
+      "spotifyEditionNote": "Spotify may carry an expanded or differently sequenced version."
+    },
+    {
+      "id": "queen-is-dead",
+      "artist": "The Smiths",
+      "title": "The Queen Is Dead",
+      "releaseType": "album",
+      "releaseDate": "1986-06-16",
+      "monthDay": "06-16",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "indie rock"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/5Y0p2XCgRRIjna91aQE8q7",
+      "spotifyAlbumId": "5Y0p2XCgRRIjna91aQE8q7",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/d8dde278-482c-3cc8-a530-fea70476f3a5/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/d8dde278-482c-3cc8-a530-fea70476f3a5",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F5Y0p2XCgRRIjna91aQE8q7",
+        "alt": "The Smiths – The Queen Is Dead album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/d8dde278-482c-3cc8-a530-fea70476f3a5"
+        }
+      ],
+      "messages": [
+        {
+          "id": "queen-is-dead-01",
+          "text": "The Queen Is Dead came out today in 1986. A little jangling guitar."
+        }
+      ]
+    },
+    {
+      "id": "exit-planet-dust",
+      "artist": "The Chemical Brothers",
+      "title": "Exit Planet Dust",
+      "releaseType": "album",
+      "releaseDate": "1995-06-26",
+      "monthDay": "06-26",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "big beat",
+        "electronic"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/1Bmuyq89rXZJNK1w8pauEg",
+      "spotifyAlbumId": "1Bmuyq89rXZJNK1w8pauEg",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release/c899ee3a-fd95-3b6c-826d-1aeca00803ed/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release/c899ee3a-fd95-3b6c-826d-1aeca00803ed",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F1Bmuyq89rXZJNK1w8pauEg",
+        "alt": "The Chemical Brothers – Exit Planet Dust album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release/c899ee3a-fd95-3b6c-826d-1aeca00803ed"
+        }
+      ],
+      "messages": [
+        {
+          "id": "exit-planet-dust-01",
+          "text": "Exit Planet Dust left the runway today in 1995. Turn it up."
+        }
+      ]
+    },
+    {
+      "id": "nation-of-millions",
+      "artist": "Public Enemy",
+      "title": "It Takes a Nation of Millions to Hold Us Back",
+      "releaseType": "album",
+      "releaseDate": "1988-06-28",
+      "monthDay": "06-28",
+      "releaseRegion": "US",
+      "dateConfidence": "documented",
+      "genre": [
+        "hip hop"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/03Mx6yaV7k4bsEmcTH8J49",
+      "spotifyAlbumId": "03Mx6yaV7k4bsEmcTH8J49",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/01921d99-9d15-3fce-8734-46e58327cfb7/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/01921d99-9d15-3fce-8734-46e58327cfb7",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F03Mx6yaV7k4bsEmcTH8J49",
+        "alt": "Public Enemy – It Takes a Nation of Millions to Hold Us Back album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://www.allmusic.com/album/it-takes-a-nation-of-millions-to-hold-us-back-mw0000196315"
+        }
+      ],
+      "messages": [
+        {
+          "id": "nation-of-millions-01",
+          "text": "Public Enemy released It Takes a Nation of Millions today in 1988. Turn it up."
+        }
+      ]
+    },
+    {
+      "id": "pauls-boutique",
+      "artist": "Beastie Boys",
+      "title": "Paul’s Boutique",
+      "releaseType": "album",
+      "releaseDate": "1989-07-25",
+      "monthDay": "07-25",
+      "releaseRegion": "US",
+      "dateConfidence": "documented",
+      "genre": [
+        "hip hop",
+        "sample-based"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/4DfmPm17Nz6a60BlEpGGKU",
+      "spotifyAlbumId": "4DfmPm17Nz6a60BlEpGGKU",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/b534aa01-d621-31ba-9278-38a500e3cdca/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/b534aa01-d621-31ba-9278-38a500e3cdca",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F4DfmPm17Nz6a60BlEpGGKU",
+        "alt": "Beastie Boys – Paul’s Boutique album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/b534aa01-d621-31ba-9278-38a500e3cdca"
+        }
+      ],
+      "messages": [
+        {
+          "id": "pauls-boutique-01",
+          "text": "Paul’s Boutique arrived today in 1989. A masterclass in sampling."
+        }
+      ]
+    },
+    {
+      "id": "premiers-symptomes",
+      "artist": "Air",
+      "title": "Premiers Symptômes",
+      "releaseType": "EP",
+      "releaseDate": "1997-07-29",
+      "monthDay": "07-29",
+      "releaseRegion": "unspecified",
+      "dateConfidence": "documented",
+      "genre": [
+        "downtempo",
+        "electronica"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/6V1KivtRrIrBVb74dVCIKT",
+      "spotifyAlbumId": "6V1KivtRrIrBVb74dVCIKT",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release/65c67e06-8a8b-387c-a8fd-58394a87f15c/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release/65c67e06-8a8b-387c-a8fd-58394a87f15c",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F6V1KivtRrIrBVb74dVCIKT",
+        "alt": "Air – Premiers Symptômes album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://music.apple.com/us/album/premiers-sympt%C3%B4mes-ep/966652812"
+        }
+      ],
+      "messages": [
+        {
+          "id": "premiers-symptomes-01",
+          "text": "A little Air today. Premiers Symptômes makes for fine listening."
+        }
+      ],
+      "spotifyEditionNote": "Expanded 1999 edition on Spotify; date is the 1997 EP as listed by Apple Music."
+    },
+    {
+      "id": "timeless",
+      "artist": "Goldie",
+      "title": "Timeless",
+      "releaseType": "album",
+      "releaseDate": "1995-07-31",
+      "monthDay": "07-31",
+      "releaseRegion": "unspecified",
+      "dateConfidence": "conflicting",
+      "genre": [
+        "drum and bass",
+        "jungle"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/67HPieOqDZ6G7WOM09Egbk",
+      "spotifyAlbumId": "67HPieOqDZ6G7WOM09Egbk",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release/797670f2-601d-4485-93e4-98573ebbd6b5/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release/797670f2-601d-4485-93e4-98573ebbd6b5",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F67HPieOqDZ6G7WOM09Egbk",
+        "alt": "Goldie – Timeless album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://909originals.com/drum-bass/my-job-is-to-make-breakbeat-more-acceptable-drum-n-bass-don-goldie-on-the-release-of-timeless-july-1995/"
+        },
+        {
+          "url": "https://www.allmusic.com/album/mw0000646303"
+        }
+      ],
+      "messages": [
+        {
+          "id": "timeless-01",
+          "text": "A little Goldie today. Time for Timeless."
+        }
+      ],
+      "dateNote": "31 July is reported by 909originals and AllMusic; other sources give 7 August. Do not claim an unqualified exact original release date in the H1."
+    },
+    {
+      "id": "innervisions",
+      "artist": "Stevie Wonder",
+      "title": "Innervisions",
+      "releaseType": "album",
+      "releaseDate": "1973-08-03",
+      "monthDay": "08-03",
+      "releaseRegion": "US",
+      "dateConfidence": "documented",
+      "genre": [
+        "soul",
+        "funk"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/5jgI8Eminx9MmLBontDWq8",
+      "spotifyAlbumId": "5jgI8Eminx9MmLBontDWq8",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/e626b377-74c5-3b97-8f16-8cef5e1c04ea/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/e626b377-74c5-3b97-8f16-8cef5e1c04ea",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F5jgI8Eminx9MmLBontDWq8",
+        "alt": "Stevie Wonder – Innervisions album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/e626b377-74c5-3b97-8f16-8cef5e1c04ea"
+        }
+      ],
+      "messages": [
+        {
+          "id": "innervisions-01",
+          "text": "Innervisions came out today in 1973. Now that’s a record."
+        }
+      ]
+    },
+    {
+      "id": "kind-of-blue",
+      "artist": "Miles Davis",
+      "title": "Kind of Blue",
+      "releaseType": "album",
+      "releaseDate": "1959-08-17",
+      "monthDay": "08-17",
+      "releaseRegion": "US",
+      "dateConfidence": "documented",
+      "genre": [
+        "jazz"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/1weenld61qoidwYuZ1GESA",
+      "spotifyAlbumId": "1weenld61qoidwYuZ1GESA",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/8e8a594f-2175-38c7-a871-abb68ec363e7/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/8e8a594f-2175-38c7-a871-abb68ec363e7",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F1weenld61qoidwYuZ1GESA",
+        "alt": "Miles Davis – Kind of Blue album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/8e8a594f-2175-38c7-a871-abb68ec363e7"
+        }
+      ],
+      "messages": [
+        {
+          "id": "kind-of-blue-01",
+          "text": "Kind of Blue came out today in 1959. Let the trumpet do the talking."
+        }
+      ]
+    },
+    {
+      "id": "dummy",
+      "artist": "Portishead",
+      "title": "Dummy",
+      "releaseType": "album",
+      "releaseDate": "1994-08-22",
+      "monthDay": "08-22",
+      "releaseRegion": "Europe",
+      "dateConfidence": "documented",
+      "genre": [
+        "trip-hop"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/3539EbNgIdEDGBKkUf4wno",
+      "spotifyAlbumId": "3539EbNgIdEDGBKkUf4wno",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/48140466-cff6-3222-bd55-63c27e43190d/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/48140466-cff6-3222-bd55-63c27e43190d",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F3539EbNgIdEDGBKkUf4wno",
+        "alt": "Portishead – Dummy album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/48140466-cff6-3222-bd55-63c27e43190d"
+        }
+      ],
+      "messages": [
+        {
+          "id": "dummy-01",
+          "text": "Dummy arrived today in 1994. Bristol sounded rather good."
+        }
+      ]
+    },
+    {
+      "id": "endtroducing",
+      "artist": "DJ Shadow",
+      "title": "Endtroducing.....",
+      "releaseType": "album",
+      "releaseDate": "1996-09-16",
+      "monthDay": "09-16",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "instrumental hip hop",
+        "trip-hop"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/7N0W5QxnRMP3s1mMxfQo1p",
+      "spotifyAlbumId": "7N0W5QxnRMP3s1mMxfQo1p",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/4b2186f5-ff00-3227-ae11-783ba93e1089/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/4b2186f5-ff00-3227-ae11-783ba93e1089",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F7N0W5QxnRMP3s1mMxfQo1p",
+        "alt": "DJ Shadow – Endtroducing..... album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/4b2186f5-ff00-3227-ae11-783ba93e1089"
+        }
+      ],
+      "messages": [
+        {
+          "id": "endtroducing-01",
+          "text": "Endtroducing arrived today in 1996. Time to dig through the crates."
+        }
+      ]
+    },
+    {
+      "id": "low-end-theory",
+      "artist": "A Tribe Called Quest",
+      "title": "The Low End Theory",
+      "releaseType": "album",
+      "releaseDate": "1991-09-24",
+      "monthDay": "09-24",
+      "releaseRegion": "UK / US",
+      "dateConfidence": "documented",
+      "genre": [
+        "jazz rap",
+        "hip hop"
+      ],
+      "weight": 2,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/1p12OAWwudgMqfMzjMvl2a",
+      "spotifyAlbumId": "1p12OAWwudgMqfMzjMvl2a",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/c3733436-fcba-3c08-b082-d548df5c5139/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/c3733436-fcba-3c08-b082-d548df5c5139",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F1p12OAWwudgMqfMzjMvl2a",
+        "alt": "A Tribe Called Quest – The Low End Theory album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/c3733436-fcba-3c08-b082-d548df5c5139"
+        }
+      ],
+      "messages": [
+        {
+          "id": "low-end-theory-01",
+          "text": "The Low End Theory arrived today in 1991. Bass, jazz and beats."
+        }
+      ]
+    },
+    {
+      "id": "protection",
+      "artist": "Massive Attack",
+      "title": "Protection",
+      "releaseType": "album",
+      "releaseDate": "1994-09-26",
+      "monthDay": "09-26",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "trip-hop"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/5CnZjFfPDmxOX7KnWLLqpC",
+      "spotifyAlbumId": "5CnZjFfPDmxOX7KnWLLqpC",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/ded46e46-788d-3c1f-b21b-9f5e9c37b1bc/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/ded46e46-788d-3c1f-b21b-9f5e9c37b1bc",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F5CnZjFfPDmxOX7KnWLLqpC",
+        "alt": "Massive Attack – Protection album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/ded46e46-788d-3c1f-b21b-9f5e9c37b1bc"
+        }
+      ],
+      "messages": [
+        {
+          "id": "protection-01",
+          "text": "Protection arrived today in 1994. A little Bristol soul."
+        }
+      ]
+    },
+    {
+      "id": "songs-in-the-key-of-life",
+      "artist": "Stevie Wonder",
+      "title": "Songs in the Key of Life",
+      "releaseType": "album",
+      "releaseDate": "1976-09-28",
+      "monthDay": "09-28",
+      "releaseRegion": "US",
+      "dateConfidence": "documented",
+      "genre": [
+        "soul",
+        "funk"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/6YUCc2RiXcEKS9ibuZxjt0",
+      "spotifyAlbumId": "6YUCc2RiXcEKS9ibuZxjt0",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/ea88b09b-fd34-33cf-a3e5-25a3a2fb4c6f/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/ea88b09b-fd34-33cf-a3e5-25a3a2fb4c6f",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F6YUCc2RiXcEKS9ibuZxjt0",
+        "alt": "Stevie Wonder – Songs in the Key of Life album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/ea88b09b-fd34-33cf-a3e5-25a3a2fb4c6f"
+        }
+      ],
+      "messages": [
+        {
+          "id": "songs-in-the-key-of-life-01",
+          "text": "Songs in the Key of Life arrived today in 1976. Something joyful on the stereo."
+        }
+      ]
+    },
+    {
+      "id": "hotter-than-july",
+      "artist": "Stevie Wonder",
+      "title": "Hotter Than July",
+      "releaseType": "album",
+      "releaseDate": "1980-09-29",
+      "monthDay": "09-29",
+      "releaseRegion": "US",
+      "dateConfidence": "documented",
+      "genre": [
+        "soul",
+        "funk"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/2tO3rrZ6q3OjHJMGVo13dh",
+      "spotifyAlbumId": "2tO3rrZ6q3OjHJMGVo13dh",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release/27d34804-4953-4b5c-9b77-6745016241bd/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release/27d34804-4953-4b5c-9b77-6745016241bd",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F2tO3rrZ6q3OjHJMGVo13dh",
+        "alt": "Stevie Wonder – Hotter Than July album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release/27d34804-4953-4b5c-9b77-6745016241bd"
+        }
+      ],
+      "messages": [
+        {
+          "id": "hotter-than-july-01",
+          "text": "Hotter Than July arrived today in 1980. A little late-summer soul."
+        }
+      ]
+    },
+    {
+      "id": "portishead",
+      "artist": "Portishead",
+      "title": "Portishead",
+      "releaseType": "album",
+      "releaseDate": "1997-09-30",
+      "monthDay": "09-30",
+      "releaseRegion": "US",
+      "dateConfidence": "documented",
+      "genre": [
+        "trip-hop"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/3G36754KQVLyGuskraEAVA",
+      "spotifyAlbumId": "3G36754KQVLyGuskraEAVA",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release/5baf976e-185e-4699-8012-c6f4cec36400/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release/5baf976e-185e-4699-8012-c6f4cec36400",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F3G36754KQVLyGuskraEAVA",
+        "alt": "Portishead – Portishead album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release/5baf976e-185e-4699-8012-c6f4cec36400"
+        }
+      ],
+      "messages": [
+        {
+          "id": "portishead-01",
+          "text": "Portishead’s second album reached the US today in 1997. Something dark and beautiful."
+        }
+      ]
+    },
+    {
+      "id": "reggatta-de-blanc",
+      "artist": "The Police",
+      "title": "Reggatta de Blanc",
+      "releaseType": "album",
+      "releaseDate": "1979-10-05",
+      "monthDay": "10-05",
+      "releaseRegion": "US",
+      "dateConfidence": "documented",
+      "genre": [
+        "new wave",
+        "rock"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/5fMAuIxI96lqdSPqUGwlXd",
+      "spotifyAlbumId": "5fMAuIxI96lqdSPqUGwlXd",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/2b98e6d7-a521-332f-961e-d281ba33ba3d/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/2b98e6d7-a521-332f-961e-d281ba33ba3d",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F5fMAuIxI96lqdSPqUGwlXd",
+        "alt": "The Police – Reggatta de Blanc album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/2b98e6d7-a521-332f-961e-d281ba33ba3d"
+        }
+      ],
+      "messages": [
+        {
+          "id": "reggatta-de-blanc-01",
+          "text": "Reggatta de Blanc came out today in 1979. Listen to that bassline."
+        }
+      ]
+    },
+    {
+      "id": "campfire-headphase",
+      "artist": "Boards of Canada",
+      "title": "The Campfire Headphase",
+      "releaseType": "album",
+      "releaseDate": "2005-10-17",
+      "monthDay": "10-17",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "IDM",
+        "ambient"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/0wBiN0fKhy0ywx732SpgUs",
+      "spotifyAlbumId": "0wBiN0fKhy0ywx732SpgUs",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release/46448c2f-dbf1-49eb-a07a-ab9cb8d4ad4f/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release/46448c2f-dbf1-49eb-a07a-ab9cb8d4ad4f",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F0wBiN0fKhy0ywx732SpgUs",
+        "alt": "Boards of Canada – The Campfire Headphase album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release/46448c2f-dbf1-49eb-a07a-ab9cb8d4ad4f"
+        }
+      ],
+      "messages": [
+        {
+          "id": "campfire-headphase-01",
+          "text": "The Campfire Headphase arrived today in 2005. Time to slow things down."
+        }
+      ]
+    },
+    {
+      "id": "new-forms",
+      "artist": "Roni Size / Reprazent",
+      "title": "New Forms",
+      "releaseType": "album",
+      "releaseDate": "1997-10-28",
+      "monthDay": "10-28",
+      "releaseRegion": "US",
+      "dateConfidence": "documented",
+      "genre": [
+        "drum and bass",
+        "jungle"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/0RFE2IiZa7OCGrEZngGlGJ",
+      "spotifyAlbumId": "0RFE2IiZa7OCGrEZngGlGJ",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/70fe8c14-6a76-33d5-a4f4-e2cb5556611f/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/70fe8c14-6a76-33d5-a4f4-e2cb5556611f",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F0RFE2IiZa7OCGrEZngGlGJ",
+        "alt": "Roni Size / Reprazent – New Forms album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/70fe8c14-6a76-33d5-a4f4-e2cb5556611f"
+        },
+        {
+          "url": "https://www.allmusic.com/album/mw0000028036"
+        }
+      ],
+      "messages": [
+        {
+          "id": "new-forms-01",
+          "text": "New Forms reached the US today in 1997. Bristol, turn up the drums."
+        }
+      ],
+      "dateNote": "US release confirmed by MusicBrainz and AllMusic; UK dates conflict across catalogues, so use this specific documented edition date."
+    },
+    {
+      "id": "roseland-nyc-live",
+      "artist": "Portishead",
+      "title": "Roseland NYC Live",
+      "releaseType": "live album",
+      "releaseDate": "1998-11-02",
+      "monthDay": "11-02",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "trip-hop",
+        "live"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/2PPiJ1nPcFPek42CwW3Yav",
+      "spotifyAlbumId": "2PPiJ1nPcFPek42CwW3Yav",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release/213910e7-279a-3186-81ae-cf330ded96fb/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release/213910e7-279a-3186-81ae-cf330ded96fb",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F2PPiJ1nPcFPek42CwW3Yav",
+        "alt": "Portishead – Roseland NYC Live album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://www.allmusic.com/album/release/roseland-nyc-live-mr0001121984"
+        }
+      ],
+      "messages": [
+        {
+          "id": "roseland-nyc-live-01",
+          "text": "A little live Portishead today. Roseland NYC Live marks its anniversary."
+        }
+      ],
+      "spotifyEditionNote": "25th anniversary remaster, expanded tracklist."
+    },
+    {
+      "id": "richard-d-james-album",
+      "artist": "Aphex Twin",
+      "title": "Richard D. James Album",
+      "releaseType": "album",
+      "releaseDate": "1996-11-04",
+      "monthDay": "11-04",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "IDM",
+        "electronic"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/3m9SzgnHvOLAomX19m7j7A",
+      "spotifyAlbumId": "3m9SzgnHvOLAomX19m7j7A",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release/d2e4f492-72c0-3ee6-ac25-9b95c394e324/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release/d2e4f492-72c0-3ee6-ac25-9b95c394e324",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F3m9SzgnHvOLAomX19m7j7A",
+        "alt": "Aphex Twin – Richard D. James Album album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release/d2e4f492-72c0-3ee6-ac25-9b95c394e324"
+        }
+      ],
+      "messages": [
+        {
+          "id": "richard-d-james-album-01",
+          "text": "Richard D. James Album arrived in 1996. Let’s get a little weird."
+        }
+      ]
+    },
+    {
+      "id": "36-chambers",
+      "artist": "Wu-Tang Clan",
+      "title": "Enter the Wu-Tang (36 Chambers)",
+      "releaseType": "album",
+      "releaseDate": "1993-11-09",
+      "monthDay": "11-09",
+      "releaseRegion": "US",
+      "dateConfidence": "documented",
+      "genre": [
+        "hip hop"
+      ],
+      "weight": 2,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/7otEvlhYLzpqiaxq3dT4Lg",
+      "spotifyAlbumId": "7otEvlhYLzpqiaxq3dT4Lg",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release-group/610fb60f-900a-3c42-ac7d-f6b6aa8035f9/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release-group/610fb60f-900a-3c42-ac7d-f6b6aa8035f9",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F7otEvlhYLzpqiaxq3dT4Lg",
+        "alt": "Wu-Tang Clan – Enter the Wu-Tang (36 Chambers) album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://musicbrainz.org/release-group/610fb60f-900a-3c42-ac7d-f6b6aa8035f9"
+        }
+      ],
+      "messages": [
+        {
+          "id": "36-chambers-01",
+          "text": "36 Chambers arrived today in 1993. Something gritty from the crates."
+        }
+      ]
+    },
+    {
+      "id": "axis-bold-as-love",
+      "artist": "The Jimi Hendrix Experience",
+      "title": "Axis: Bold as Love",
+      "releaseType": "album",
+      "releaseDate": "1967-12-01",
+      "monthDay": "12-01",
+      "releaseRegion": "UK",
+      "dateConfidence": "documented",
+      "genre": [
+        "psychedelic rock",
+        "blues rock"
+      ],
+      "weight": 3,
+      "priority": 65,
+      "spotifyUrl": "https://open.spotify.com/album/3uFZf8rykoHo7XMIQVYW6r",
+      "spotifyAlbumId": "3uFZf8rykoHo7XMIQVYW6r",
+      "coverArt": {
+        "url": "https://coverartarchive.org/release/0f8ebeb2-fa96-4382-8dd7-e64f16808646/front-500",
+        "provider": "Cover Art Archive",
+        "sourceUrl": "https://musicbrainz.org/release/0f8ebeb2-fa96-4382-8dd7-e64f16808646",
+        "spotifyOEmbedUrl": "https://open.spotify.com/oembed?url=https%3A%2F%2Fopen.spotify.com%2Falbum%2F3uFZf8rykoHo7XMIQVYW6r",
+        "alt": "The Jimi Hendrix Experience – Axis: Bold as Love album cover",
+        "availability": "not-runtime-tested"
+      },
+      "dateSources": [
+        {
+          "url": "https://www.jimihendrix.com/news/jimi-hendrix-experiences-axis-bold-love-released-50-years-ago-today/"
+        }
+      ],
+      "messages": [
+        {
+          "id": "axis-bold-as-love-01",
+          "text": "Axis: Bold as Love arrived today in 1967. Little Wing, anyone?"
+        }
+      ]
+    }
+  ]
+}

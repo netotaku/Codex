@@ -205,6 +205,19 @@ try {
       assert.equal(await p.getAttribute("html", "data-theme"), "light");
       assert.equal((await p.innerText("footer a:last-child")).length, 7);
     }
+    assert.equal(await p.locator("h1").count(), 1);
+    const greeting = await p.innerText("h1");
+    assert.notEqual(greeting, "Welcome to Easy Listening.");
+    await p.click("footer #theme");
+    assert.equal(await p.getAttribute("html", "data-theme"), "dark");
+    await p.reload();
+    assert.equal(await p.innerText("h1"), greeting);
+    await p.click("footer #theme");
+    assert.equal(await p.getAttribute("html", "data-theme"), "light");
+    const plain = await b.newPage({ javaScriptEnabled: false });
+    await plain.goto(base + "/");
+    assert.equal(await plain.innerText("h1"), "Welcome to Easy Listening.");
+    await plain.close();
     await p.goto(base + "/cookbook/cookies.html");
     await p.waitForURL(base + "/privacy/");
     await p.goto(base + "/");

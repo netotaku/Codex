@@ -1,0 +1,1065 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-GB",
+  "timezone": "Europe/London",
+  "region": "england-and-wales",
+  "description": "Special occasions, UK clock changes and official England and Wales bank holidays. Secular editorial greetings; no private family details.",
+  "selection": {
+    "ruleTypes": {
+      "fixed": "Match MM-DD in Europe/London; 02-29 occurs only in leap years.",
+      "easterOffset": "Calculate Gregorian Easter Sunday by Meeus/Jones/Butcher algorithm, then add signed calendar days.",
+      "nthWeekday": "ISO weekday Monday=1 through Sunday=7; n=1..5 from start of month; n=-1 is last occurrence."
+    },
+    "holidayIds": "Return IDs of actual matching, enabled occasions and official bank holiday records; add easter-sunday when appropriate. isBankHoliday is true only when the local ISO date exactly matches an official record. Never treat an observance as a bank holiday by itself.",
+    "priority": "Major occasions (90–100) outrank bank holidays (80–85), cultural (70) and music (65). Use greetingGroupId to reuse existing greetings.json messages rather than duplicate candidates. If an actual holiday and a matching bank holiday share an id, deduplicate. On substitute days use substitute greeting instead of repeating actual holiday text.",
+    "optIn": "Mothering Sunday and Father’s Day disabled by default; user may enable either individually.",
+    "bankHolidayCoverage": "Use the official government data first if cached and valid, then this snapshot within its coverage. Outside coverage without fresh data, bank-holiday status is unknown; omit bank-holiday greetings. Do not extrapolate official dates from recurrence rules, because one-off proclamations may change them.",
+    "refresh": "Retrieve https://www.gov.uk/bank-holidays.json at build time or via a scheduled server-side cache, not on each page load. Select england-and-wales.events only. No key required. Retain last successful response; if response fails, use snapshot. Map known titles and substitute flag; unexpected official titles should use generic bank-holiday greeting."
+  },
+  "occasions": [
+    {
+      "id": "new-years-day",
+      "title": "New Year’s Day",
+      "kind": "calendar-holiday",
+      "rule": {
+        "type": "fixed",
+        "monthDay": "01-01"
+      },
+      "priority": 90,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [],
+      "sourceUrl": "https://www.gov.uk/bank-holidays",
+      "greetingGroupId": "new-year"
+    },
+    {
+      "id": "valentines-day",
+      "title": "Valentine’s Day",
+      "kind": "observance",
+      "rule": {
+        "type": "fixed",
+        "monthDay": "02-14"
+      },
+      "priority": 75,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "valentines-day-01",
+          "text": "Happy Valentine’s Day. Play something lovely."
+        },
+        {
+          "id": "valentines-day-02",
+          "text": "A little love in the playlist today."
+        }
+      ]
+    },
+    {
+      "id": "leap-day",
+      "title": "Leap Day",
+      "kind": "observance",
+      "rule": {
+        "type": "fixed",
+        "monthDay": "02-29"
+      },
+      "priority": 75,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "leap-day-01",
+          "text": "An extra day. Fancy making something?"
+        },
+        {
+          "id": "leap-day-02",
+          "text": "29 February. A little bonus track for the year."
+        }
+      ]
+    },
+    {
+      "id": "pancake-day",
+      "title": "Pancake Day",
+      "kind": "observance",
+      "rule": {
+        "type": "easterOffset",
+        "days": -47
+      },
+      "priority": 80,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "pancake-day-01",
+          "text": "Pancake Day. Get the frying pan out."
+        },
+        {
+          "id": "pancake-day-02",
+          "text": "It’s Pancake Day. Something worth flipping."
+        }
+      ],
+      "sourceUrl": "https://www.churchofengland.org/faith/lent-holy-week-and-easter/common-questions-about-lent-and-easter"
+    },
+    {
+      "id": "mothering-sunday",
+      "title": "Mothering Sunday",
+      "kind": "observance",
+      "rule": {
+        "type": "easterOffset",
+        "days": -21
+      },
+      "priority": 80,
+      "weight": 1,
+      "enabledByDefault": false,
+      "messages": [
+        {
+          "id": "mothering-sunday-01",
+          "text": "A little kindness this Mothering Sunday."
+        },
+        {
+          "id": "mothering-sunday-02",
+          "text": "Mothering Sunday. Thinking of the people who look after us."
+        }
+      ],
+      "sourceUrl": "https://www.timeanddate.com/holidays/uk/mothering-sunday"
+    },
+    {
+      "id": "clocks-forward",
+      "title": "Clocks go forward",
+      "kind": "clock-change",
+      "rule": {
+        "type": "nthWeekday",
+        "month": 3,
+        "weekday": 7,
+        "n": -1
+      },
+      "priority": 76,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "clocks-forward-01",
+          "text": "The clocks go forward today. Here’s to lighter evenings."
+        },
+        {
+          "id": "clocks-forward-02",
+          "text": "British Summer Time begins today. One fewer hour, a little more evening light."
+        }
+      ],
+      "sourceUrl": "https://www.gov.uk/when-do-the-clocks-change"
+    },
+    {
+      "id": "april-fools",
+      "title": "April Fools’ Day",
+      "kind": "observance",
+      "rule": {
+        "type": "fixed",
+        "monthDay": "04-01"
+      },
+      "priority": 74,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "april-fools-01",
+          "text": "First of April. Trust absolutely nothing before lunch."
+        },
+        {
+          "id": "april-fools-02",
+          "text": "April Fools’ Day. Keep your wits about you."
+        }
+      ]
+    },
+    {
+      "id": "good-friday",
+      "title": "Good Friday",
+      "kind": "calendar-holiday",
+      "rule": {
+        "type": "easterOffset",
+        "days": -2
+      },
+      "priority": 85,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "good-friday-01",
+          "text": "Good Friday. A little space to slow down."
+        },
+        {
+          "id": "good-friday-02",
+          "text": "Good Friday. Take the scenic route today."
+        }
+      ],
+      "sourceUrl": "https://www.gov.uk/bank-holidays"
+    },
+    {
+      "id": "easter-sunday",
+      "title": "Easter Sunday",
+      "kind": "calendar-holiday",
+      "rule": {
+        "type": "easterOffset",
+        "days": 0
+      },
+      "priority": 90,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [],
+      "sourceUrl": "https://www.churchofengland.org/faith/lent-holy-week-and-easter/common-questions-about-lent-and-easter",
+      "greetingGroupId": "easter"
+    },
+    {
+      "id": "easter-monday",
+      "title": "Easter Monday",
+      "kind": "calendar-holiday",
+      "rule": {
+        "type": "easterOffset",
+        "days": 1
+      },
+      "priority": 85,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "easter-monday-01",
+          "text": "Easter Monday. Time for another record."
+        },
+        {
+          "id": "easter-monday-02",
+          "text": "Easter Monday. Still some chocolate in the cupboard?"
+        }
+      ],
+      "sourceUrl": "https://www.gov.uk/bank-holidays"
+    },
+    {
+      "id": "international-jazz-day",
+      "title": "International Jazz Day",
+      "kind": "observance",
+      "rule": {
+        "type": "fixed",
+        "monthDay": "04-30"
+      },
+      "priority": 70,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "international-jazz-day-01",
+          "text": "International Jazz Day. Let it swing."
+        },
+        {
+          "id": "international-jazz-day-02",
+          "text": "It’s Jazz Day. A good excuse to put on a long record."
+        }
+      ],
+      "sourceUrl": "https://www.unesco.org/en/international-jazz-day"
+    },
+    {
+      "id": "fathers-day",
+      "title": "Father’s Day",
+      "kind": "observance",
+      "rule": {
+        "type": "nthWeekday",
+        "month": 6,
+        "weekday": 7,
+        "n": 3
+      },
+      "priority": 80,
+      "weight": 1,
+      "enabledByDefault": false,
+      "messages": [
+        {
+          "id": "fathers-day-01",
+          "text": "Father’s Day. Here’s to the people who show up for us."
+        },
+        {
+          "id": "fathers-day-02",
+          "text": "Happy Father’s Day. A little time for family."
+        }
+      ],
+      "sourceUrl": "https://www.timeanddate.com/holidays/uk/father-day"
+    },
+    {
+      "id": "halloween",
+      "title": "Halloween",
+      "kind": "observance",
+      "rule": {
+        "type": "fixed",
+        "monthDay": "10-31"
+      },
+      "priority": 80,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "halloween-01",
+          "text": "Halloween. Something spooky on the stereo?"
+        },
+        {
+          "id": "halloween-02",
+          "text": "Hello, Halloween. A little soundtrack for the dark."
+        }
+      ]
+    },
+    {
+      "id": "clocks-back",
+      "title": "Clocks go back",
+      "kind": "clock-change",
+      "rule": {
+        "type": "nthWeekday",
+        "month": 10,
+        "weekday": 7,
+        "n": -1
+      },
+      "priority": 76,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "clocks-back-01",
+          "text": "The clocks go back today. The evenings get a little longer indoors."
+        },
+        {
+          "id": "clocks-back-02",
+          "text": "Back to GMT today. An extra hour for a favourite record."
+        }
+      ],
+      "sourceUrl": "https://www.gov.uk/when-do-the-clocks-change"
+    },
+    {
+      "id": "bonfire-night",
+      "title": "Bonfire Night",
+      "kind": "observance",
+      "rule": {
+        "type": "fixed",
+        "monthDay": "11-05"
+      },
+      "priority": 80,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "bonfire-night-01",
+          "text": "Bonfire Night. A little sparkle in the sky."
+        },
+        {
+          "id": "bonfire-night-02",
+          "text": "It’s Bonfire Night. Wrap up warm if you’re heading out."
+        }
+      ],
+      "sourceUrl": "https://www.parliament.uk/about/faqs/house-of-commons-faqs/gunpowder-plot/"
+    },
+    {
+      "id": "remembrance-sunday",
+      "title": "Remembrance Sunday",
+      "kind": "remembrance",
+      "rule": {
+        "type": "nthWeekday",
+        "month": 11,
+        "weekday": 7,
+        "n": 2
+      },
+      "priority": 80,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "remembrance-sunday-01",
+          "text": "Remembrance Sunday. A moment to remember."
+        },
+        {
+          "id": "remembrance-sunday-02",
+          "text": "A quiet thought for those lost in conflict."
+        }
+      ],
+      "sourceUrl": "https://commonslibrary.parliament.uk/research-briefings/CBP-12243/"
+    },
+    {
+      "id": "armistice-day",
+      "title": "Remembrance Day",
+      "kind": "remembrance",
+      "rule": {
+        "type": "fixed",
+        "monthDay": "11-11"
+      },
+      "priority": 81,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [
+        {
+          "id": "armistice-day-01",
+          "text": "Remembrance Day. A little time to reflect."
+        },
+        {
+          "id": "armistice-day-02",
+          "text": "Today, a moment to remember."
+        }
+      ],
+      "sourceUrl": "https://commonslibrary.parliament.uk/research-briefings/CBP-12243/"
+    },
+    {
+      "id": "christmas-eve",
+      "title": "Christmas Eve",
+      "kind": "calendar-holiday",
+      "rule": {
+        "type": "fixed",
+        "monthDay": "12-24"
+      },
+      "priority": 90,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [],
+      "sourceUrl": "https://www.gov.uk/bank-holidays",
+      "greetingGroupId": "christmas-eve"
+    },
+    {
+      "id": "christmas-day",
+      "title": "Christmas Day",
+      "kind": "calendar-holiday",
+      "rule": {
+        "type": "fixed",
+        "monthDay": "12-25"
+      },
+      "priority": 100,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [],
+      "sourceUrl": "https://www.gov.uk/bank-holidays",
+      "greetingGroupId": "christmas-day"
+    },
+    {
+      "id": "boxing-day",
+      "title": "Boxing Day",
+      "kind": "calendar-holiday",
+      "rule": {
+        "type": "fixed",
+        "monthDay": "12-26"
+      },
+      "priority": 90,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [],
+      "sourceUrl": "https://www.gov.uk/bank-holidays",
+      "greetingGroupId": "boxing-day"
+    },
+    {
+      "id": "new-years-eve",
+      "title": "New Year’s Eve",
+      "kind": "calendar-holiday",
+      "rule": {
+        "type": "fixed",
+        "monthDay": "12-31"
+      },
+      "priority": 90,
+      "weight": 1,
+      "enabledByDefault": true,
+      "messages": [],
+      "sourceUrl": "https://www.gov.uk/bank-holidays",
+      "greetingGroupId": "new-years-eve"
+    }
+  ],
+  "bankHolidays": {
+    "sourceUrl": "https://www.gov.uk/bank-holidays",
+    "apiUrl": "https://www.gov.uk/bank-holidays.json",
+    "snapshotAsOf": "2026-12-23",
+    "coverage": {
+      "start": "2026-01-01",
+      "end": "2029-12-31"
+    },
+    "events": [
+      {
+        "id": "new-years-day",
+        "date": "2026-01-01",
+        "title": "New Year’s Day",
+        "substitute": false
+      },
+      {
+        "id": "good-friday",
+        "date": "2026-04-03",
+        "title": "Good Friday",
+        "substitute": false
+      },
+      {
+        "id": "easter-monday",
+        "date": "2026-04-06",
+        "title": "Easter Monday",
+        "substitute": false
+      },
+      {
+        "id": "early-may-bank-holiday",
+        "date": "2026-05-04",
+        "title": "Early May bank holiday",
+        "substitute": false
+      },
+      {
+        "id": "spring-bank-holiday",
+        "date": "2026-05-25",
+        "title": "Spring bank holiday",
+        "substitute": false
+      },
+      {
+        "id": "summer-bank-holiday",
+        "date": "2026-08-31",
+        "title": "Summer bank holiday",
+        "substitute": false
+      },
+      {
+        "id": "christmas-day",
+        "date": "2026-12-25",
+        "title": "Christmas Day",
+        "substitute": false
+      },
+      {
+        "id": "boxing-day",
+        "date": "2026-12-28",
+        "title": "Boxing Day (substitute day)",
+        "substitute": true
+      },
+      {
+        "id": "new-years-day",
+        "date": "2027-01-01",
+        "title": "New Year’s Day",
+        "substitute": false
+      },
+      {
+        "id": "good-friday",
+        "date": "2027-03-26",
+        "title": "Good Friday",
+        "substitute": false
+      },
+      {
+        "id": "easter-monday",
+        "date": "2027-03-29",
+        "title": "Easter Monday",
+        "substitute": false
+      },
+      {
+        "id": "early-may-bank-holiday",
+        "date": "2027-05-03",
+        "title": "Early May bank holiday",
+        "substitute": false
+      },
+      {
+        "id": "spring-bank-holiday",
+        "date": "2027-05-31",
+        "title": "Spring bank holiday",
+        "substitute": false
+      },
+      {
+        "id": "summer-bank-holiday",
+        "date": "2027-08-30",
+        "title": "Summer bank holiday",
+        "substitute": false
+      },
+      {
+        "id": "christmas-day",
+        "date": "2027-12-27",
+        "title": "Christmas Day (substitute day)",
+        "substitute": true
+      },
+      {
+        "id": "boxing-day",
+        "date": "2027-12-28",
+        "title": "Boxing Day (substitute day)",
+        "substitute": true
+      },
+      {
+        "id": "new-years-day",
+        "date": "2028-01-03",
+        "title": "New Year’s Day (substitute day)",
+        "substitute": true
+      },
+      {
+        "id": "good-friday",
+        "date": "2028-04-14",
+        "title": "Good Friday",
+        "substitute": false
+      },
+      {
+        "id": "easter-monday",
+        "date": "2028-04-17",
+        "title": "Easter Monday",
+        "substitute": false
+      },
+      {
+        "id": "early-may-bank-holiday",
+        "date": "2028-05-01",
+        "title": "Early May bank holiday",
+        "substitute": false
+      },
+      {
+        "id": "spring-bank-holiday",
+        "date": "2028-05-29",
+        "title": "Spring bank holiday",
+        "substitute": false
+      },
+      {
+        "id": "summer-bank-holiday",
+        "date": "2028-08-28",
+        "title": "Summer bank holiday",
+        "substitute": false
+      },
+      {
+        "id": "christmas-day",
+        "date": "2028-12-25",
+        "title": "Christmas Day",
+        "substitute": false
+      },
+      {
+        "id": "boxing-day",
+        "date": "2028-12-26",
+        "title": "Boxing Day",
+        "substitute": false
+      },
+      {
+        "id": "new-years-day",
+        "date": "2029-01-01",
+        "title": "New Year’s Day",
+        "substitute": false
+      },
+      {
+        "id": "good-friday",
+        "date": "2029-03-30",
+        "title": "Good Friday",
+        "substitute": false
+      },
+      {
+        "id": "easter-monday",
+        "date": "2029-04-02",
+        "title": "Easter Monday",
+        "substitute": false
+      },
+      {
+        "id": "early-may-bank-holiday",
+        "date": "2029-05-07",
+        "title": "Early May bank holiday",
+        "substitute": false
+      },
+      {
+        "id": "spring-bank-holiday",
+        "date": "2029-05-28",
+        "title": "Spring bank holiday",
+        "substitute": false
+      },
+      {
+        "id": "summer-bank-holiday",
+        "date": "2029-08-27",
+        "title": "Summer bank holiday",
+        "substitute": false
+      },
+      {
+        "id": "christmas-day",
+        "date": "2029-12-25",
+        "title": "Christmas Day",
+        "substitute": false
+      },
+      {
+        "id": "boxing-day",
+        "date": "2029-12-26",
+        "title": "Boxing Day",
+        "substitute": false
+      }
+    ],
+    "greetingGroups": [
+      {
+        "id": "early-may-bank-holiday",
+        "priority": 80,
+        "messages": [
+          {
+            "id": "bank-early-may-bank-holiday-01",
+            "text": "May bank holiday. A little more weekend."
+          },
+          {
+            "id": "bank-early-may-bank-holiday-02",
+            "text": "An extra Monday off the usual pace."
+          }
+        ]
+      },
+      {
+        "id": "spring-bank-holiday",
+        "priority": 80,
+        "messages": [
+          {
+            "id": "bank-spring-bank-holiday-01",
+            "text": "Spring bank holiday. Take your time."
+          },
+          {
+            "id": "bank-spring-bank-holiday-02",
+            "text": "A spring bank holiday calls for a little breathing space."
+          }
+        ]
+      },
+      {
+        "id": "summer-bank-holiday",
+        "priority": 80,
+        "messages": [
+          {
+            "id": "bank-summer-bank-holiday-01",
+            "text": "August bank holiday. One more long weekend before the autumn."
+          },
+          {
+            "id": "bank-summer-bank-holiday-02",
+            "text": "Summer bank holiday. Put something good on."
+          }
+        ]
+      },
+      {
+        "id": "substitute",
+        "priority": 80,
+        "messages": [
+          {
+            "id": "bank-substitute-01",
+            "text": "A bank holiday today. No need to rush."
+          },
+          {
+            "id": "bank-substitute-02",
+            "text": "An extra bank holiday. Time for another record."
+          }
+        ]
+      },
+      {
+        "id": "other",
+        "priority": 80,
+        "messages": [
+          {
+            "id": "bank-other-01",
+            "text": "Hello, bank holiday. Take your time."
+          }
+        ]
+      }
+    ]
+  },
+  "resolvedOccasionExamples": {
+    "2026": [
+      {
+        "id": "new-years-day",
+        "date": "2026-01-01"
+      },
+      {
+        "id": "valentines-day",
+        "date": "2026-02-14"
+      },
+      {
+        "id": "pancake-day",
+        "date": "2026-02-17"
+      },
+      {
+        "id": "mothering-sunday",
+        "date": "2026-03-15"
+      },
+      {
+        "id": "clocks-forward",
+        "date": "2026-03-29"
+      },
+      {
+        "id": "april-fools",
+        "date": "2026-04-01"
+      },
+      {
+        "id": "good-friday",
+        "date": "2026-04-03"
+      },
+      {
+        "id": "easter-sunday",
+        "date": "2026-04-05"
+      },
+      {
+        "id": "easter-monday",
+        "date": "2026-04-06"
+      },
+      {
+        "id": "international-jazz-day",
+        "date": "2026-04-30"
+      },
+      {
+        "id": "fathers-day",
+        "date": "2026-06-21"
+      },
+      {
+        "id": "clocks-back",
+        "date": "2026-10-25"
+      },
+      {
+        "id": "halloween",
+        "date": "2026-10-31"
+      },
+      {
+        "id": "bonfire-night",
+        "date": "2026-11-05"
+      },
+      {
+        "id": "remembrance-sunday",
+        "date": "2026-11-08"
+      },
+      {
+        "id": "armistice-day",
+        "date": "2026-11-11"
+      },
+      {
+        "id": "christmas-eve",
+        "date": "2026-12-24"
+      },
+      {
+        "id": "christmas-day",
+        "date": "2026-12-25"
+      },
+      {
+        "id": "boxing-day",
+        "date": "2026-12-26"
+      },
+      {
+        "id": "new-years-eve",
+        "date": "2026-12-31"
+      }
+    ],
+    "2027": [
+      {
+        "id": "new-years-day",
+        "date": "2027-01-01"
+      },
+      {
+        "id": "pancake-day",
+        "date": "2027-02-09"
+      },
+      {
+        "id": "valentines-day",
+        "date": "2027-02-14"
+      },
+      {
+        "id": "mothering-sunday",
+        "date": "2027-03-07"
+      },
+      {
+        "id": "good-friday",
+        "date": "2027-03-26"
+      },
+      {
+        "id": "clocks-forward",
+        "date": "2027-03-28"
+      },
+      {
+        "id": "easter-sunday",
+        "date": "2027-03-28"
+      },
+      {
+        "id": "easter-monday",
+        "date": "2027-03-29"
+      },
+      {
+        "id": "april-fools",
+        "date": "2027-04-01"
+      },
+      {
+        "id": "international-jazz-day",
+        "date": "2027-04-30"
+      },
+      {
+        "id": "fathers-day",
+        "date": "2027-06-20"
+      },
+      {
+        "id": "clocks-back",
+        "date": "2027-10-31"
+      },
+      {
+        "id": "halloween",
+        "date": "2027-10-31"
+      },
+      {
+        "id": "bonfire-night",
+        "date": "2027-11-05"
+      },
+      {
+        "id": "armistice-day",
+        "date": "2027-11-11"
+      },
+      {
+        "id": "remembrance-sunday",
+        "date": "2027-11-14"
+      },
+      {
+        "id": "christmas-eve",
+        "date": "2027-12-24"
+      },
+      {
+        "id": "christmas-day",
+        "date": "2027-12-25"
+      },
+      {
+        "id": "boxing-day",
+        "date": "2027-12-26"
+      },
+      {
+        "id": "new-years-eve",
+        "date": "2027-12-31"
+      }
+    ],
+    "2028": [
+      {
+        "id": "new-years-day",
+        "date": "2028-01-01"
+      },
+      {
+        "id": "valentines-day",
+        "date": "2028-02-14"
+      },
+      {
+        "id": "leap-day",
+        "date": "2028-02-29"
+      },
+      {
+        "id": "pancake-day",
+        "date": "2028-02-29"
+      },
+      {
+        "id": "clocks-forward",
+        "date": "2028-03-26"
+      },
+      {
+        "id": "mothering-sunday",
+        "date": "2028-03-26"
+      },
+      {
+        "id": "april-fools",
+        "date": "2028-04-01"
+      },
+      {
+        "id": "good-friday",
+        "date": "2028-04-14"
+      },
+      {
+        "id": "easter-sunday",
+        "date": "2028-04-16"
+      },
+      {
+        "id": "easter-monday",
+        "date": "2028-04-17"
+      },
+      {
+        "id": "international-jazz-day",
+        "date": "2028-04-30"
+      },
+      {
+        "id": "fathers-day",
+        "date": "2028-06-18"
+      },
+      {
+        "id": "clocks-back",
+        "date": "2028-10-29"
+      },
+      {
+        "id": "halloween",
+        "date": "2028-10-31"
+      },
+      {
+        "id": "bonfire-night",
+        "date": "2028-11-05"
+      },
+      {
+        "id": "armistice-day",
+        "date": "2028-11-11"
+      },
+      {
+        "id": "remembrance-sunday",
+        "date": "2028-11-12"
+      },
+      {
+        "id": "christmas-eve",
+        "date": "2028-12-24"
+      },
+      {
+        "id": "christmas-day",
+        "date": "2028-12-25"
+      },
+      {
+        "id": "boxing-day",
+        "date": "2028-12-26"
+      },
+      {
+        "id": "new-years-eve",
+        "date": "2028-12-31"
+      }
+    ],
+    "2029": [
+      {
+        "id": "new-years-day",
+        "date": "2029-01-01"
+      },
+      {
+        "id": "pancake-day",
+        "date": "2029-02-13"
+      },
+      {
+        "id": "valentines-day",
+        "date": "2029-02-14"
+      },
+      {
+        "id": "mothering-sunday",
+        "date": "2029-03-11"
+      },
+      {
+        "id": "clocks-forward",
+        "date": "2029-03-25"
+      },
+      {
+        "id": "good-friday",
+        "date": "2029-03-30"
+      },
+      {
+        "id": "april-fools",
+        "date": "2029-04-01"
+      },
+      {
+        "id": "easter-sunday",
+        "date": "2029-04-01"
+      },
+      {
+        "id": "easter-monday",
+        "date": "2029-04-02"
+      },
+      {
+        "id": "international-jazz-day",
+        "date": "2029-04-30"
+      },
+      {
+        "id": "fathers-day",
+        "date": "2029-06-17"
+      },
+      {
+        "id": "clocks-back",
+        "date": "2029-10-28"
+      },
+      {
+        "id": "halloween",
+        "date": "2029-10-31"
+      },
+      {
+        "id": "bonfire-night",
+        "date": "2029-11-05"
+      },
+      {
+        "id": "armistice-day",
+        "date": "2029-11-11"
+      },
+      {
+        "id": "remembrance-sunday",
+        "date": "2029-11-11"
+      },
+      {
+        "id": "christmas-eve",
+        "date": "2029-12-24"
+      },
+      {
+        "id": "christmas-day",
+        "date": "2029-12-25"
+      },
+      {
+        "id": "boxing-day",
+        "date": "2029-12-26"
+      },
+      {
+        "id": "new-years-eve",
+        "date": "2029-12-31"
+      }
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 ---
+import Welcome from "../components/Welcome.astro";
 import Base from "../layouts/BaseLayout.astro";
 const experiments = Object.values(
   import.meta.glob("../experiments/*/experiment.json", {
@@ -9,6 +10,7 @@ const experiments = Object.values(
 ---
 
 <Base title="Experiments">
+  <Welcome slot="heading" />
   <img slot="hero" class="hero__photo" src="/images/car.png" alt="" fetchpriority="high" />
   {experiments.map(
     ({ title, description, category, route, created, thumbnail }) => (

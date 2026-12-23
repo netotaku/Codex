@@ -1,0 +1,1363 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-GB",
+  "timezone": "Europe/London",
+  "description": "Authored standalone H1 greetings for easylisten.ing. Choose exactly one complete message, never assemble a sentence from fragments.",
+  "selection": {
+    "periods": {
+      "morning": {
+        "start": "05:00",
+        "endExclusive": "12:00"
+      },
+      "afternoon": {
+        "start": "12:00",
+        "endExclusive": "17:00"
+      },
+      "evening": {
+        "start": "17:00",
+        "endExclusive": "23:00"
+      },
+      "night": {
+        "start": "23:00",
+        "endExclusive": "05:00"
+      }
+    },
+    "timezone": "Europe/London",
+    "weekdayNumbering": "ISO 8601: Monday=1, Sunday=7",
+    "seedFields": [
+      "localDate",
+      "period",
+      "optionalStableVisitorId"
+    ],
+    "strategy": "At period start, filter eligible groups, take highest priority tier, then select a group by weight and a message uniformly using a seeded PRNG. Persist selected messageId for the period; use last shown IDs to avoid immediate repeats where possible. If context is unavailable, omit groups requiring it. If no context-specific group qualifies, the generic period group always qualifies. New context can be used at the next period; do not change the H1 on refresh.",
+    "conditionSemantics": "All keys in when are ANDed. Array keys match any member (OR). Numerical min/max inclusive. Missing or stale data fails any condition requiring it. Never infer weather, daylight or solar events from a season.",
+    "weatherMaxAgeMinutes": 120,
+    "weatherVocabulary": [
+      "clear",
+      "partly-cloudy",
+      "overcast",
+      "rain",
+      "drizzle",
+      "heavy-rain",
+      "snow",
+      "sleet",
+      "fog",
+      "mist",
+      "thunder",
+      "unknown"
+    ],
+    "solarDifference": "Signed minutes from the local observed date sunrise or sunset timestamp; negative before, positive after. Omit when unavailable.",
+    "holidayContext": "isBankHoliday and holidayIds are supplied externally for England and Wales; holidayIds can include actual observances not designated bank holidays. Holiday IDs are lowercase kebab-case.",
+    "seasonContext": "seasonalIds are supplied by matching local date to seasonal-calendar.json. The weather-dependent groups require independent weather data."
+  },
+  "groups": [
+    {
+      "id": "morning",
+      "priority": 10,
+      "weight": 1,
+      "when": {
+        "periods": [
+          "morning"
+        ]
+      },
+      "messages": [
+        {
+          "id": "morning-01",
+          "text": "Good morning. Kettle on?"
+        },
+        {
+          "id": "morning-02",
+          "text": "Morning. Let's ease into it."
+        },
+        {
+          "id": "morning-03",
+          "text": "Hello, early bird."
+        },
+        {
+          "id": "morning-04",
+          "text": "A new day, then."
+        },
+        {
+          "id": "morning-05",
+          "text": "Good morning. One thing at a time."
+        },
+        {
+          "id": "morning-06",
+          "text": "Morning. What's on the turntable?"
+        },
+        {
+          "id": "morning-07",
+          "text": "Good morning. Let's see what today brings."
+        },
+        {
+          "id": "morning-08",
+          "text": "Morning. The world's still spinning."
+        },
+        {
+          "id": "morning-09",
+          "text": "Good morning. Start wherever you like."
+        },
+        {
+          "id": "morning-10",
+          "text": "Coffee first, everything else later."
+        }
+      ]
+    },
+    {
+      "id": "afternoon",
+      "priority": 10,
+      "weight": 1,
+      "when": {
+        "periods": [
+          "afternoon"
+        ]
+      },
+      "messages": [
+        {
+          "id": "afternoon-01",
+          "text": "Good afternoon. How's the day treating you?"
+        },
+        {
+          "id": "afternoon-02",
+          "text": "Hello again. Plenty of day left."
+        },
+        {
+          "id": "afternoon-03",
+          "text": "Afternoon. Time for a little detour."
+        },
+        {
+          "id": "afternoon-04",
+          "text": "Good afternoon. Fancy a change of pace?"
+        },
+        {
+          "id": "afternoon-05",
+          "text": "Halfway through the day. More or less."
+        },
+        {
+          "id": "afternoon-06",
+          "text": "Afternoon. Put something good on."
+        },
+        {
+          "id": "afternoon-07",
+          "text": "Good afternoon. No need to rush."
+        }
+      ]
+    },
+    {
+      "id": "evening",
+      "priority": 10,
+      "weight": 1,
+      "when": {
+        "periods": [
+          "evening"
+        ]
+      },
+      "messages": [
+        {
+          "id": "evening-01",
+          "text": "Good evening. Time to wind down."
+        },
+        {
+          "id": "evening-02",
+          "text": "Hello, evening."
+        },
+        {
+          "id": "evening-03",
+          "text": "Good evening. Something good on the stereo?"
+        },
+        {
+          "id": "evening-04",
+          "text": "The day is nearly done. Take a breath."
+        },
+        {
+          "id": "evening-05",
+          "text": "Evening. The best records come out after dark."
+        },
+        {
+          "id": "evening-06",
+          "text": "Good evening. Leave a little time for yourself."
+        },
+        {
+          "id": "evening-07",
+          "text": "Evening. Shall we see what's cooking?"
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "priority": 10,
+      "weight": 1,
+      "when": {
+        "periods": [
+          "night"
+        ]
+      },
+      "messages": [
+        {
+          "id": "night-01",
+          "text": "Hello, night owl."
+        },
+        {
+          "id": "night-02",
+          "text": "Still up, then?"
+        },
+        {
+          "id": "night-03",
+          "text": "It's quiet at this hour."
+        },
+        {
+          "id": "night-04",
+          "text": "Hello, small hours."
+        },
+        {
+          "id": "night-05",
+          "text": "A little something for the late shift."
+        },
+        {
+          "id": "night-06",
+          "text": "No rush. The night's still here."
+        }
+      ]
+    },
+    {
+      "id": "weekday-mon",
+      "priority": 20,
+      "weight": 1,
+      "when": {
+        "weekdays": [
+          1
+        ]
+      },
+      "messages": [
+        {
+          "id": "weekday-mon-01",
+          "text": "Hello, Monday. Kettle on, world off."
+        },
+        {
+          "id": "weekday-mon-02",
+          "text": "Monday again. Let's keep it simple."
+        },
+        {
+          "id": "weekday-mon-03",
+          "text": "Monday. Ease into the week."
+        },
+        {
+          "id": "weekday-mon-04",
+          "text": "A fresh week. Same favourite records."
+        },
+        {
+          "id": "weekday-mon-05",
+          "text": "Hello, Monday. One step at a time."
+        }
+      ]
+    },
+    {
+      "id": "weekday-tue",
+      "priority": 20,
+      "weight": 1,
+      "when": {
+        "weekdays": [
+          2
+        ]
+      },
+      "messages": [
+        {
+          "id": "weekday-tue-01",
+          "text": "Hello, Tuesday. Nothing too dramatic."
+        },
+        {
+          "id": "weekday-tue-02",
+          "text": "Tuesday. Monday's less demanding cousin."
+        },
+        {
+          "id": "weekday-tue-03",
+          "text": "Tuesday already. On we go."
+        },
+        {
+          "id": "weekday-tue-04",
+          "text": "Hello, Tuesday. Let's find something good."
+        },
+        {
+          "id": "weekday-tue-05",
+          "text": "Tuesday. A perfectly good day for a detour."
+        }
+      ]
+    },
+    {
+      "id": "weekday-wed",
+      "priority": 20,
+      "weight": 1,
+      "when": {
+        "weekdays": [
+          3
+        ]
+      },
+      "messages": [
+        {
+          "id": "weekday-wed-01",
+          "text": "Hello, Wednesday. Halfway there."
+        },
+        {
+          "id": "weekday-wed-02",
+          "text": "Wednesday. The middle of the record."
+        },
+        {
+          "id": "weekday-wed-03",
+          "text": "Midweek. Flip it over for side two."
+        },
+        {
+          "id": "weekday-wed-04",
+          "text": "Hello, Wednesday. Keep the kettle close."
+        },
+        {
+          "id": "weekday-wed-05",
+          "text": "Wednesday. A little breathing space."
+        }
+      ]
+    },
+    {
+      "id": "weekday-thu",
+      "priority": 20,
+      "weight": 1,
+      "when": {
+        "weekdays": [
+          4
+        ]
+      },
+      "messages": [
+        {
+          "id": "weekday-thu-01",
+          "text": "Hello, Thursday. Nearly Friday."
+        },
+        {
+          "id": "weekday-thu-02",
+          "text": "Thursday. The weekend's on the horizon."
+        },
+        {
+          "id": "weekday-thu-03",
+          "text": "Thursday. Almost time to change the record."
+        },
+        {
+          "id": "weekday-thu-04",
+          "text": "Hello, Thursday. Not long now."
+        },
+        {
+          "id": "weekday-thu-05",
+          "text": "Thursday. A good day to make plans."
+        }
+      ]
+    },
+    {
+      "id": "weekday-fri",
+      "priority": 20,
+      "weight": 1,
+      "when": {
+        "weekdays": [
+          5
+        ]
+      },
+      "messages": [
+        {
+          "id": "weekday-fri-01",
+          "text": "Hello, Friday. Turn it up."
+        },
+        {
+          "id": "weekday-fri-02",
+          "text": "Friday. That has a nice ring to it."
+        },
+        {
+          "id": "weekday-fri-03",
+          "text": "Friday at last. Something with a decent bassline?"
+        },
+        {
+          "id": "weekday-fri-04",
+          "text": "Hello, Friday. The weekend beckons."
+        },
+        {
+          "id": "weekday-fri-05",
+          "text": "Friday. Let's play the good stuff."
+        }
+      ]
+    },
+    {
+      "id": "friday-evening",
+      "priority": 25,
+      "weight": 1,
+      "when": {
+        "weekdays": [
+          5
+        ],
+        "periods": [
+          "evening",
+          "night"
+        ]
+      },
+      "messages": [
+        {
+          "id": "friday-evening-01",
+          "text": "Hello, Friday. The night is young."
+        },
+        {
+          "id": "friday-evening-02",
+          "text": "Friday night. Put a record on."
+        },
+        {
+          "id": "friday-evening-03",
+          "text": "Friday evening. Time for side one."
+        },
+        {
+          "id": "friday-evening-04",
+          "text": "Friday night. The world can wait a little."
+        }
+      ]
+    },
+    {
+      "id": "weekday-sat",
+      "priority": 20,
+      "weight": 1,
+      "when": {
+        "weekdays": [
+          6
+        ]
+      },
+      "messages": [
+        {
+          "id": "weekday-sat-01",
+          "text": "Hello, Saturday. Make yourself at home."
+        },
+        {
+          "id": "weekday-sat-02",
+          "text": "Saturday. No particular agenda."
+        },
+        {
+          "id": "weekday-sat-03",
+          "text": "Saturday. A fine day for a rummage."
+        },
+        {
+          "id": "weekday-sat-04",
+          "text": "Hello, Saturday. What's cooking?"
+        },
+        {
+          "id": "weekday-sat-05",
+          "text": "Saturday. Take the scenic route."
+        }
+      ]
+    },
+    {
+      "id": "weekday-sun",
+      "priority": 20,
+      "weight": 1,
+      "when": {
+        "weekdays": [
+          7
+        ]
+      },
+      "messages": [
+        {
+          "id": "weekday-sun-01",
+          "text": "Sunday. In no particular hurry."
+        },
+        {
+          "id": "weekday-sun-02",
+          "text": "Hello, Sunday. The gentle end of the week."
+        },
+        {
+          "id": "weekday-sun-03",
+          "text": "Sunday. One more side before Monday."
+        },
+        {
+          "id": "weekday-sun-04",
+          "text": "Sunday. Something slow on the stereo."
+        },
+        {
+          "id": "weekday-sun-05",
+          "text": "Hello, Sunday. Take your time."
+        }
+      ]
+    },
+    {
+      "id": "deep-winter",
+      "priority": 30,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "deep-winter"
+        ]
+      },
+      "messages": [
+        {
+          "id": "deep-winter-01",
+          "text": "Hello, winter. Let's keep the kettle busy."
+        },
+        {
+          "id": "deep-winter-02",
+          "text": "The long stretch of winter. Something warm, perhaps?"
+        },
+        {
+          "id": "deep-winter-03",
+          "text": "Winter has its own pace."
+        },
+        {
+          "id": "deep-winter-04",
+          "text": "A little comfort for the colder months."
+        },
+        {
+          "id": "deep-winter-05",
+          "text": "Still winter. Still plenty of good records."
+        }
+      ]
+    },
+    {
+      "id": "winter-fading",
+      "priority": 32,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "winter-fading"
+        ]
+      },
+      "messages": [
+        {
+          "id": "winter-fading-01",
+          "text": "Winter's beginning to outstay its welcome."
+        },
+        {
+          "id": "winter-fading-02",
+          "text": "Spring can't be far away now."
+        },
+        {
+          "id": "winter-fading-03",
+          "text": "The long winter is losing its grip."
+        },
+        {
+          "id": "winter-fading-04",
+          "text": "Just a little closer to spring."
+        },
+        {
+          "id": "winter-fading-05",
+          "text": "Winter, you've had a good innings."
+        }
+      ]
+    },
+    {
+      "id": "early-spring",
+      "priority": 30,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "early-spring"
+        ]
+      },
+      "messages": [
+        {
+          "id": "early-spring-01",
+          "text": "Hello, almost spring."
+        },
+        {
+          "id": "early-spring-02",
+          "text": "Spring is finding its feet."
+        },
+        {
+          "id": "early-spring-03",
+          "text": "A little more daylight. We'll take it."
+        },
+        {
+          "id": "early-spring-04",
+          "text": "Here's to the return of longer days."
+        },
+        {
+          "id": "early-spring-05",
+          "text": "Spring is in the offing."
+        }
+      ]
+    },
+    {
+      "id": "spring",
+      "priority": 30,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "spring"
+        ]
+      },
+      "messages": [
+        {
+          "id": "spring-01",
+          "text": "Hello, spring. Nice to have you back."
+        },
+        {
+          "id": "spring-02",
+          "text": "Spring. The year feels a little newer."
+        },
+        {
+          "id": "spring-03",
+          "text": "A season for leaving things a little more open."
+        },
+        {
+          "id": "spring-04",
+          "text": "Spring has a rather lovely ring to it."
+        },
+        {
+          "id": "spring-05",
+          "text": "Longer days, better prospects for a walk."
+        }
+      ]
+    },
+    {
+      "id": "spring-warmth",
+      "priority": 45,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "spring"
+        ],
+        "minTemperatureC": 17,
+        "weatherAny": [
+          "clear",
+          "partly-cloudy"
+        ]
+      },
+      "messages": [
+        {
+          "id": "spring-warmth-01",
+          "text": "Windows open. Finally."
+        },
+        {
+          "id": "spring-warmth-02",
+          "text": "Hello, spring. That's more like it."
+        },
+        {
+          "id": "spring-warmth-03",
+          "text": "A bit of warmth at last. Lovely."
+        },
+        {
+          "id": "spring-warmth-04",
+          "text": "Spring sunshine. Let's not take it for granted."
+        }
+      ]
+    },
+    {
+      "id": "summer-approaching",
+      "priority": 30,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "summer-approaching"
+        ]
+      },
+      "messages": [
+        {
+          "id": "summer-approaching-01",
+          "text": "Summer's just around the corner."
+        },
+        {
+          "id": "summer-approaching-02",
+          "text": "The evenings are stretching out."
+        },
+        {
+          "id": "summer-approaching-03",
+          "text": "Nearly summer. That sounds hopeful."
+        },
+        {
+          "id": "summer-approaching-04",
+          "text": "Long days ahead. Make the most of them."
+        }
+      ]
+    },
+    {
+      "id": "summer",
+      "priority": 30,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "summer"
+        ]
+      },
+      "messages": [
+        {
+          "id": "summer-01",
+          "text": "Hello, summer. Stay a while."
+        },
+        {
+          "id": "summer-02",
+          "text": "Summer. Something soulful on the stereo?"
+        },
+        {
+          "id": "summer-03",
+          "text": "Long evenings and nowhere in particular to be."
+        },
+        {
+          "id": "summer-04",
+          "text": "Summer has a soundtrack all of its own."
+        },
+        {
+          "id": "summer-05",
+          "text": "Here's to the long days."
+        }
+      ]
+    },
+    {
+      "id": "late-summer",
+      "priority": 32,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "late-summer"
+        ]
+      },
+      "messages": [
+        {
+          "id": "late-summer-01",
+          "text": "Summer's on its last few tracks."
+        },
+        {
+          "id": "late-summer-02",
+          "text": "The year's golden end of summer."
+        },
+        {
+          "id": "late-summer-03",
+          "text": "A little more summer before we turn the page."
+        },
+        {
+          "id": "late-summer-04",
+          "text": "Late summer. No need to hurry it along."
+        }
+      ]
+    },
+    {
+      "id": "early-autumn",
+      "priority": 30,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "early-autumn"
+        ]
+      },
+      "messages": [
+        {
+          "id": "early-autumn-01",
+          "text": "Hello, autumn. Good to see you."
+        },
+        {
+          "id": "early-autumn-02",
+          "text": "The year is changing colour."
+        },
+        {
+          "id": "early-autumn-03",
+          "text": "Autumn again. Time for the good jumpers."
+        },
+        {
+          "id": "early-autumn-04",
+          "text": "A different kind of season, a different kind of soundtrack."
+        },
+        {
+          "id": "early-autumn-05",
+          "text": "The slow turn towards autumn."
+        }
+      ]
+    },
+    {
+      "id": "autumn",
+      "priority": 30,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "autumn"
+        ]
+      },
+      "messages": [
+        {
+          "id": "autumn-01",
+          "text": "Autumn. A good season for a long record."
+        },
+        {
+          "id": "autumn-02",
+          "text": "Hello, autumn. Let's get cosy."
+        },
+        {
+          "id": "autumn-03",
+          "text": "Shorter days, longer listening sessions."
+        },
+        {
+          "id": "autumn-04",
+          "text": "Autumn has a sound of its own."
+        },
+        {
+          "id": "autumn-05",
+          "text": "The year is settling down."
+        }
+      ]
+    },
+    {
+      "id": "winter-approaching",
+      "priority": 32,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "winter-approaching"
+        ]
+      },
+      "messages": [
+        {
+          "id": "winter-approaching-01",
+          "text": "Winter's just around the corner."
+        },
+        {
+          "id": "winter-approaching-02",
+          "text": "The evenings are drawing in."
+        },
+        {
+          "id": "winter-approaching-03",
+          "text": "Nearly winter. Time for a bit of comfort."
+        },
+        {
+          "id": "winter-approaching-04",
+          "text": "The year is heading indoors."
+        }
+      ]
+    },
+    {
+      "id": "festive-build-up",
+      "priority": 40,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "festive-build-up"
+        ]
+      },
+      "messages": [
+        {
+          "id": "festive-build-up-01",
+          "text": "Nearly Christmas, then."
+        },
+        {
+          "id": "festive-build-up-02",
+          "text": "December. Where did the year go?"
+        },
+        {
+          "id": "festive-build-up-03",
+          "text": "Christmas is creeping up on us."
+        },
+        {
+          "id": "festive-build-up-04",
+          "text": "The last few tracks of the year."
+        },
+        {
+          "id": "festive-build-up-05",
+          "text": "A little festive spirit wouldn't hurt."
+        }
+      ]
+    },
+    {
+      "id": "between-years",
+      "priority": 60,
+      "weight": 1,
+      "when": {
+        "seasonalIds": [
+          "between-years"
+        ]
+      },
+      "messages": [
+        {
+          "id": "between-years-01",
+          "text": "What day is it again?"
+        },
+        {
+          "id": "between-years-02",
+          "text": "The days between. Time moves differently here."
+        },
+        {
+          "id": "between-years-03",
+          "text": "Somewhere between Christmas and New Year."
+        },
+        {
+          "id": "between-years-04",
+          "text": "Leftovers and good records. Not a bad combination."
+        },
+        {
+          "id": "between-years-05",
+          "text": "The year is on its last track."
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "priority": 38,
+      "weight": 1,
+      "when": {
+        "weatherAny": [
+          "clear"
+        ],
+        "isDaylight": true
+      },
+      "messages": [
+        {
+          "id": "clear-01",
+          "text": "Blue skies. That's more like it."
+        },
+        {
+          "id": "clear-02",
+          "text": "A bit of sunshine goes a long way."
+        },
+        {
+          "id": "clear-03",
+          "text": "Hello, sunshine."
+        },
+        {
+          "id": "clear-04",
+          "text": "A lovely excuse to get outside."
+        },
+        {
+          "id": "clear-05",
+          "text": "Sunshine. Let's enjoy it while it's here."
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "priority": 38,
+      "weight": 1,
+      "when": {
+        "weatherAny": [
+          "rain",
+          "drizzle"
+        ]
+      },
+      "messages": [
+        {
+          "id": "rain-01",
+          "text": "Rain again. Very on brand."
+        },
+        {
+          "id": "rain-02",
+          "text": "A little rain never stopped a good record."
+        },
+        {
+          "id": "rain-03",
+          "text": "Lovely weather for staying in."
+        },
+        {
+          "id": "rain-04",
+          "text": "Rain on the windows. Trip-hop on the stereo?"
+        },
+        {
+          "id": "rain-05",
+          "text": "A day for the kettle and something good to listen to."
+        }
+      ]
+    },
+    {
+      "id": "heavy-rain",
+      "priority": 45,
+      "weight": 1,
+      "when": {
+        "weatherAny": [
+          "heavy-rain"
+        ]
+      },
+      "messages": [
+        {
+          "id": "heavy-rain-01",
+          "text": "Proper rain out there. Handmade soundtrack, courtesy of the sky."
+        },
+        {
+          "id": "heavy-rain-02",
+          "text": "It's absolutely coming down."
+        },
+        {
+          "id": "heavy-rain-03",
+          "text": "The sort of rain that makes staying in rather appealing."
+        }
+      ]
+    },
+    {
+      "id": "snow",
+      "priority": 48,
+      "weight": 1,
+      "when": {
+        "weatherAny": [
+          "snow",
+          "sleet"
+        ]
+      },
+      "messages": [
+        {
+          "id": "snow-01",
+          "text": "A little winter arriving courtesy of the sky."
+        },
+        {
+          "id": "snow-02",
+          "text": "Something other than rain for a change."
+        },
+        {
+          "id": "snow-03",
+          "text": "Wintry out there. Something warm inside?"
+        }
+      ]
+    },
+    {
+      "id": "fog",
+      "priority": 44,
+      "weight": 1,
+      "when": {
+        "weatherAny": [
+          "fog",
+          "mist"
+        ]
+      },
+      "messages": [
+        {
+          "id": "fog-01",
+          "text": "A slightly mysterious day out there."
+        },
+        {
+          "id": "fog-02",
+          "text": "The world looks a little softer today."
+        },
+        {
+          "id": "fog-03",
+          "text": "A day with the edges blurred."
+        }
+      ]
+    },
+    {
+      "id": "wind",
+      "priority": 42,
+      "weight": 1,
+      "when": {
+        "minWindKph": 40
+      },
+      "messages": [
+        {
+          "id": "wind-01",
+          "text": "Blustery out there, then."
+        },
+        {
+          "id": "wind-02",
+          "text": "The wind's having a good day."
+        },
+        {
+          "id": "wind-03",
+          "text": "A day for a sturdy coat."
+        }
+      ]
+    },
+    {
+      "id": "cold",
+      "priority": 44,
+      "weight": 1,
+      "when": {
+        "maxTemperatureC": 2
+      },
+      "messages": [
+        {
+          "id": "cold-01",
+          "text": "Rather brisk out there."
+        },
+        {
+          "id": "cold-02",
+          "text": "Cold enough for the big coat."
+        },
+        {
+          "id": "cold-03",
+          "text": "A very good day for something warm."
+        },
+        {
+          "id": "cold-04",
+          "text": "It's got a bit of a bite out there."
+        }
+      ]
+    },
+    {
+      "id": "warm",
+      "priority": 43,
+      "weight": 1,
+      "when": {
+        "minTemperatureC": 22,
+        "maxTemperatureC": 26,
+        "isDaylight": true
+      },
+      "messages": [
+        {
+          "id": "warm-01",
+          "text": "Rather lovely out there."
+        },
+        {
+          "id": "warm-02",
+          "text": "A bit of proper warmth."
+        },
+        {
+          "id": "warm-03",
+          "text": "A fine day for leaving the windows open."
+        },
+        {
+          "id": "warm-04",
+          "text": "It's feeling rather summery."
+        }
+      ]
+    },
+    {
+      "id": "hot",
+      "priority": 48,
+      "weight": 1,
+      "when": {
+        "minTemperatureC": 27
+      },
+      "messages": [
+        {
+          "id": "hot-01",
+          "text": "That's proper summer weather."
+        },
+        {
+          "id": "hot-02",
+          "text": "A little too warm for the big jumper."
+        },
+        {
+          "id": "hot-03",
+          "text": "Hot out there. Something cool on the stereo?"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "priority": 35,
+      "weight": 1,
+      "when": {
+        "weatherAny": [
+          "overcast"
+        ],
+        "isDaylight": true
+      },
+      "messages": [
+        {
+          "id": "cloud-01",
+          "text": "Fifty shades of British grey."
+        },
+        {
+          "id": "cloud-02",
+          "text": "The sun's taking a little time off."
+        },
+        {
+          "id": "cloud-03",
+          "text": "A muted sort of day. Music helps."
+        }
+      ]
+    },
+    {
+      "id": "new-year",
+      "priority": 90,
+      "weight": 1,
+      "when": {
+        "monthDays": [
+          "01-01"
+        ]
+      },
+      "messages": [
+        {
+          "id": "new-year-01",
+          "text": "Happy New Year. Let's see what this one brings."
+        },
+        {
+          "id": "new-year-02",
+          "text": "A new year. Side one, track one."
+        },
+        {
+          "id": "new-year-03",
+          "text": "Hello, new year. No grand speeches needed."
+        }
+      ]
+    },
+    {
+      "id": "christmas-eve",
+      "priority": 90,
+      "weight": 1,
+      "when": {
+        "monthDays": [
+          "12-24"
+        ]
+      },
+      "messages": [
+        {
+          "id": "christmas-eve-01",
+          "text": "Christmas Eve. Nearly there."
+        },
+        {
+          "id": "christmas-eve-02",
+          "text": "One more sleep, then."
+        },
+        {
+          "id": "christmas-eve-03",
+          "text": "Hello, Christmas Eve. Something festive on the stereo?"
+        }
+      ]
+    },
+    {
+      "id": "christmas-day",
+      "priority": 100,
+      "weight": 1,
+      "when": {
+        "monthDays": [
+          "12-25"
+        ]
+      },
+      "messages": [
+        {
+          "id": "christmas-day-01",
+          "text": "Happy Christmas. Make yourself at home."
+        },
+        {
+          "id": "christmas-day-02",
+          "text": "Christmas Day. Here's to good food and good company."
+        },
+        {
+          "id": "christmas-day-03",
+          "text": "Happy Christmas. Put something lovely on."
+        }
+      ]
+    },
+    {
+      "id": "boxing-day",
+      "priority": 90,
+      "weight": 1,
+      "when": {
+        "monthDays": [
+          "12-26"
+        ]
+      },
+      "messages": [
+        {
+          "id": "boxing-day-01",
+          "text": "Boxing Day. What's left in the fridge?"
+        },
+        {
+          "id": "boxing-day-02",
+          "text": "Boxing Day. Back for seconds?"
+        },
+        {
+          "id": "boxing-day-03",
+          "text": "Hello, Boxing Day. No particular hurry."
+        }
+      ]
+    },
+    {
+      "id": "new-years-eve",
+      "priority": 90,
+      "weight": 1,
+      "when": {
+        "monthDays": [
+          "12-31"
+        ]
+      },
+      "messages": [
+        {
+          "id": "new-years-eve-01",
+          "text": "New Year's Eve. One last track."
+        },
+        {
+          "id": "new-years-eve-02",
+          "text": "The last day of the year. Turn it up."
+        },
+        {
+          "id": "new-years-eve-03",
+          "text": "Goodbye, old year. It's been an interesting one."
+        }
+      ]
+    },
+    {
+      "id": "bank-holiday",
+      "priority": 80,
+      "weight": 1,
+      "when": {
+        "isBankHoliday": true
+      },
+      "messages": [
+        {
+          "id": "bank-holiday-01",
+          "text": "Hello, bank holiday. Take your time."
+        },
+        {
+          "id": "bank-holiday-02",
+          "text": "Bank holiday. A little breathing space."
+        },
+        {
+          "id": "bank-holiday-03",
+          "text": "An extra day for the good stuff."
+        }
+      ]
+    },
+    {
+      "id": "easter",
+      "priority": 90,
+      "weight": 1,
+      "when": {
+        "holidayIds": [
+          "easter-sunday"
+        ]
+      },
+      "messages": [
+        {
+          "id": "easter-01",
+          "text": "Hello, Easter Sunday. Take it easy."
+        },
+        {
+          "id": "easter-02",
+          "text": "Happy Easter. A good day for something nice to eat."
+        },
+        {
+          "id": "easter-03",
+          "text": "Easter Sunday. Plenty of time for another record."
+        }
+      ]
+    },
+    {
+      "id": "sunset",
+      "priority": 42,
+      "weight": 1,
+      "when": {
+        "minutesFromSunset": {
+          "min": -30,
+          "max": 20
+        }
+      },
+      "messages": [
+        {
+          "id": "sunset-01",
+          "text": "The day's fading into evening."
+        },
+        {
+          "id": "sunset-02",
+          "text": "A little last light before the evening."
+        },
+        {
+          "id": "sunset-03",
+          "text": "The day is drawing to a close."
+        }
+      ]
+    },
+    {
+      "id": "sunrise",
+      "priority": 42,
+      "weight": 1,
+      "when": {
+        "minutesFromSunrise": {
+          "min": -15,
+          "max": 35
+        }
+      },
+      "messages": [
+        {
+          "id": "sunrise-01",
+          "text": "Hello, first light."
+        },
+        {
+          "id": "sunrise-02",
+          "text": "The day's just getting started."
+        },
+        {
+          "id": "sunrise-03",
+          "text": "A new day coming into view."
+        }
+      ]
+    }
+  ]
+}

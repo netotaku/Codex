@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-GB",
+  "timezone": "Europe/London",
+  "region": "Bristol, UK",
+  "description": "Editorial, deliberately fuzzy and overlapping seasonal windows. These are not forecasts or official definitions of seasons.",
+  "matching": {
+    "dateFormat": "MM-DD",
+    "inclusive": true,
+    "crossYear": "If start > end, match date >= start OR date <= end. Otherwise match date >= start AND date <= end. Return all matching IDs.",
+    "overlap": "Expected and encouraged; do not force one season.",
+    "weather": "Check separately using greeting when conditions; do not assume any weather simply because a window matches.",
+    "leapDay": "02-29 matches any range containing it."
+  },
+  "windows": [
+    {
+      "id": "deep-winter",
+      "label": "Deep winter",
+      "start": "12-01",
+      "end": "02-10",
+      "weight": 1
+    },
+    {
+      "id": "winter-fading",
+      "label": "Winter easing",
+      "start": "02-01",
+      "end": "03-15",
+      "weight": 1
+    },
+    {
+      "id": "early-spring",
+      "label": "Early spring",
+      "start": "03-01",
+      "end": "04-10",
+      "weight": 1
+    },
+    {
+      "id": "spring",
+      "label": "Spring",
+      "start": "03-20",
+      "end": "05-24",
+      "weight": 1
+    },
+    {
+      "id": "summer-approaching",
+      "label": "Summer approaching",
+      "start": "05-15",
+      "end": "06-20",
+      "weight": 1
+    },
+    {
+      "id": "summer",
+      "label": "Summer",
+      "start": "06-01",
+      "end": "08-31",
+      "weight": 1
+    },
+    {
+      "id": "late-summer",
+      "label": "Late summer",
+      "start": "08-15",
+      "end": "09-15",
+      "weight": 1
+    },
+    {
+      "id": "early-autumn",
+      "label": "Early autumn",
+      "start": "09-01",
+      "end": "10-15",
+      "weight": 1
+    },
+    {
+      "id": "autumn",
+      "label": "Autumn",
+      "start": "09-22",
+      "end": "11-30",
+      "weight": 1
+    },
+    {
+      "id": "winter-approaching",
+      "label": "Winter approaching",
+      "start": "11-10",
+      "end": "12-15",
+      "weight": 1
+    },
+    {
+      "id": "festive-build-up",
+      "label": "Festive build-up",
+      "start": "12-01",
+      "end": "12-23",
+      "weight": 1
+    },
+    {
+      "id": "between-years",
+      "label": "Between Christmas and New Year",
+      "start": "12-27",
+      "end": "12-30",
+      "weight": 1
+    }
+  ]
+}

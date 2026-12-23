@@ -1,0 +1,1721 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "locale": "en-GB",
+  "timezone": "Europe/London",
+  "location": {
+    "label": "Bristol, UK",
+    "query": "bristol,gb",
+    "note": "Configured city, not the user’s precise location. Fixture station ID is intentionally fictional."
+  },
+  "description": "Synthetic, reduced Xweather observations responses for deterministic local development and adapter tests. These are not historical or live observations and do not represent a real forecast. All credentials omitted.",
+  "provider": {
+    "baseUrl": "https://data.api.xweather.com",
+    "endpoint": "/observations/{location}",
+    "defaultLocation": "bristol,gb",
+    "credentialEnvNames": [
+      "XWEATHER_CLIENT_ID",
+      "XWEATHER_CLIENT_SECRET"
+    ],
+    "modeEnv": "WEATHER_MODE",
+    "fixtureEnv": "WEATHER_FIXTURE",
+    "sources": {
+      "observations": "https://www.xweather.com/docs/weather-api/endpoints/observations",
+      "authentication": "https://www.xweather.com/docs/weather-api/getting-started/authentication",
+      "responseShapes": "https://www.xweather.com/docs/weather-api/getting-started/responses",
+      "codes": "https://www.xweather.com/docs/weather-api/reference/weather-codes",
+      "rateLimits": "https://www.xweather.com/docs/weather-api/getting-started/rate-limiting",
+      "costHeaders": "https://www.xweather.com/docs/weather-api/getting-started/cost-headers",
+      "attribution": "https://www.xweather.com/docs/weather-api/resources/attribution"
+    }
+  },
+  "adapter": {
+    "observation": "Parse success=true and response.ob for ID endpoint; support first record from an explicitly nearest-station response array. Reject missing records, malformed responses and failed QC (0). Treat unknown quality flags individually; do not coerce null values to 0. Use ob.timestamp (seconds) or response.obTimestamp; accept no more than 120 minutes old and no future timestamps.",
+    "condition": "Split ob.weatherPrimaryCoded on colon and use the last component for weather, middle component for intensity. Some docs call the primary field weatherCodedPrimary; accept it as an alias only if weatherPrimaryCoded is absent. Map R/RW plus H/VH to heavy-rain. Use cloudsCoded only when primary code is absent AND provider indicates no prominent weather; unrecognised or severe unmapped code is unknown, not clear. For freezing precipitation ZR/ZL return unknown rather than cheerful rain messaging.",
+    "weatherCodeMap": {
+      "CL": "clear",
+      "FW": "partly-cloudy",
+      "SC": "partly-cloudy",
+      "BK": "overcast",
+      "OV": "overcast",
+      "R": "rain",
+      "RW": "rain",
+      "L": "drizzle",
+      "S": "snow",
+      "SW": "snow",
+      "BS": "snow",
+      "IP": "sleet",
+      "RS": "sleet",
+      "SI": "sleet",
+      "WM": "sleet",
+      "F": "fog",
+      "ZF": "fog",
+      "IF": "fog",
+      "BR": "mist",
+      "T": "thunder"
+    },
+    "heavyRainOverride": {
+      "codes": [
+        "R",
+        "RW"
+      ],
+      "intensities": [
+        "H",
+        "VH"
+      ],
+      "value": "heavy-rain"
+    },
+    "temperatureC": "Read finite ob.tempC; null remains null.",
+    "windKph": "Read finite nonnegative ob.windSpeedKPH; null remains null.",
+    "daylight": "Use valid same-local-date sunriseISO and sunsetISO or numeric seconds. If both valid, now >= sunrise and now < sunset, not ob.isDay (which represents the older observation). If missing, false or different local day, return null.",
+    "solarDifferences": "Signed minutes from current time to same-local-date solar events, computed using epoch timestamps; null if unavailable.",
+    "nullPolicy": "Unknown weather value may be unknown; unavailable/stale fields are null. Missing fields fail only predicates requiring that field. Weather conditions that are potentially severe (thunder, hail, freezing rain, unknown weather) should bypass upbeat weather-specific messages; generic period greeting remains safe."
+  },
+  "modes": {
+    "development": "fixture only; default overcast; use WEATHER_FIXTURE to choose a case. No network requests even if credentials exist.",
+    "tests": "fixture only; freeze the clock at case.nowISO; assert expected normalized context. Mock transport or read local JSON. Fail test on unexpected live network.",
+    "production": "off by default unless explicitly set WEATHER_MODE=live and credentials configured. Never use fixture weather for a real visitor. Missing config, unavailable or stale data results in weather-neutral greeting."
+  },
+  "cache": {
+    "suggestedRefreshMinutes": 60,
+    "maxObservationAgeMinutes": 120,
+    "suggestedMaxRequestsPerRolling24Hours": 24,
+    "note": "Editorial defaults, not statements of the free tier. Check account quota and X-Cost-Tokens before enabling, lower rate as needed. One server-side shared cache per location; do not fetch per visitor. Use scheduled refresh or existing durable shared storage and a single-flight lock. No repeated serverless-instance caches as the sole quota protection. Only cache in accordance with subscription terms. If 429, honour Retry-After and provider rate reset headers; if auth failure, pause until fixed. Never retry on every page view.",
+    "attribution": {
+      "label": "powered by Vaisala Xweather",
+      "url": "https://www.xweather.com/",
+      "display": "When live weather informs the greeting, place a discrete attribution link in the existing footer, not in the H1. Verify subscription-specific requirements."
+    }
+  },
+  "fixtures": [
+    {
+      "id": "spring-sunshine",
+      "description": "Warm spring sunshine; eligible for spring-warmth greeting.",
+      "nowISO": "2027-04-16T11:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1807868700,
+            "obDateTime": "2027-04-16T10:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1807868700,
+              "dateTimeISO": "2027-04-16T10:45:00+01:00",
+              "tempC": 18,
+              "windSpeedKPH": 12,
+              "weather": "Mostly sunny",
+              "weatherPrimaryCoded": "::FW",
+              "weatherCoded": "::FW",
+              "cloudsCoded": "FW",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1807852500,
+              "sunriseISO": "2027-04-16T06:15:00+01:00",
+              "sunset": 1807902480,
+              "sunsetISO": "2027-04-16T20:08:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 18,
+        "windKph": 12,
+        "weather": "partly-cloudy",
+        "isDaylight": true,
+        "sunriseISO": "2027-04-16T06:15:00+01:00",
+        "sunsetISO": "2027-04-16T20:08:00+01:00",
+        "minutesFromSunrise": 285,
+        "minutesFromSunset": -548
+      }
+    },
+    {
+      "id": "clear-morning",
+      "description": "Clear spring morning.",
+      "nowISO": "2027-04-22T09:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1808379900,
+            "obDateTime": "2027-04-22T08:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1808379900,
+              "dateTimeISO": "2027-04-22T08:45:00+01:00",
+              "tempC": 12,
+              "windSpeedKPH": 9,
+              "weather": "Clear",
+              "weatherPrimaryCoded": "::CL",
+              "weatherCoded": "::CL",
+              "cloudsCoded": "CL",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1808370120,
+              "sunriseISO": "2027-04-22T06:02:00+01:00",
+              "sunset": 1808421420,
+              "sunsetISO": "2027-04-22T20:17:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 12,
+        "windKph": 9,
+        "weather": "clear",
+        "isDaylight": true,
+        "sunriseISO": "2027-04-22T06:02:00+01:00",
+        "sunsetISO": "2027-04-22T20:17:00+01:00",
+        "minutesFromSunrise": 178,
+        "minutesFromSunset": -677
+      }
+    },
+    {
+      "id": "sunny-summer",
+      "description": "Warm sunny summer afternoon.",
+      "nowISO": "2027-07-17T14:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1815828300,
+            "obDateTime": "2027-07-17T13:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1815828300,
+              "dateTimeISO": "2027-07-17T13:45:00+01:00",
+              "tempC": 24,
+              "windSpeedKPH": 11,
+              "weather": "Sunny",
+              "weatherPrimaryCoded": "::CL",
+              "weatherCoded": "::CL",
+              "cloudsCoded": "CL",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1815797580,
+              "sunriseISO": "2027-07-17T05:13:00+01:00",
+              "sunset": 1815855540,
+              "sunsetISO": "2027-07-17T21:19:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 24,
+        "windKph": 11,
+        "weather": "clear",
+        "isDaylight": true,
+        "sunriseISO": "2027-07-17T05:13:00+01:00",
+        "sunsetISO": "2027-07-17T21:19:00+01:00",
+        "minutesFromSunrise": 527,
+        "minutesFromSunset": -439
+      }
+    },
+    {
+      "id": "hot-day",
+      "description": "Temperature above the hot threshold.",
+      "nowISO": "2027-07-20T14:30:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1816089300,
+            "obDateTime": "2027-07-20T14:15:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1816089300,
+              "dateTimeISO": "2027-07-20T14:15:00+01:00",
+              "tempC": 29,
+              "windSpeedKPH": 8,
+              "weather": "Sunny",
+              "weatherPrimaryCoded": "::CL",
+              "weatherCoded": "::CL",
+              "cloudsCoded": "CL",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1816056960,
+              "sunriseISO": "2027-07-20T05:16:00+01:00",
+              "sunset": 1816114500,
+              "sunsetISO": "2027-07-20T21:15:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 29,
+        "windKph": 8,
+        "weather": "clear",
+        "isDaylight": true,
+        "sunriseISO": "2027-07-20T05:16:00+01:00",
+        "sunsetISO": "2027-07-20T21:15:00+01:00",
+        "minutesFromSunrise": 554,
+        "minutesFromSunset": -405
+      }
+    },
+    {
+      "id": "overcast",
+      "description": "Grey British afternoon.",
+      "nowISO": "2027-10-05T13:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1822736700,
+            "obDateTime": "2027-10-05T12:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1822736700,
+              "dateTimeISO": "2027-10-05T12:45:00+01:00",
+              "tempC": 13,
+              "windSpeedKPH": 13,
+              "weather": "Overcast",
+              "weatherPrimaryCoded": "::OV",
+              "weatherCoded": "::OV",
+              "cloudsCoded": "OV",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1822716960,
+              "sunriseISO": "2027-10-05T07:16:00+01:00",
+              "sunset": 1822757880,
+              "sunsetISO": "2027-10-05T18:38:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 13,
+        "windKph": 13,
+        "weather": "overcast",
+        "isDaylight": true,
+        "sunriseISO": "2027-10-05T07:16:00+01:00",
+        "sunsetISO": "2027-10-05T18:38:00+01:00",
+        "minutesFromSunrise": 344,
+        "minutesFromSunset": -338
+      }
+    },
+    {
+      "id": "light-rain",
+      "description": "Light rain.",
+      "nowISO": "2027-04-06T10:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1807001100,
+            "obDateTime": "2027-04-06T09:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1807001100,
+              "dateTimeISO": "2027-04-06T09:45:00+01:00",
+              "tempC": 10,
+              "windSpeedKPH": 18,
+              "weather": "Light rain",
+              "weatherPrimaryCoded": ":L:R",
+              "weatherCoded": ":L:R",
+              "cloudsCoded": "OV",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1806989760,
+              "sunriseISO": "2027-04-06T06:36:00+01:00",
+              "sunset": 1807037520,
+              "sunsetISO": "2027-04-06T19:52:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 10,
+        "windKph": 18,
+        "weather": "rain",
+        "isDaylight": true,
+        "sunriseISO": "2027-04-06T06:36:00+01:00",
+        "sunsetISO": "2027-04-06T19:52:00+01:00",
+        "minutesFromSunrise": 204,
+        "minutesFromSunset": -592
+      }
+    },
+    {
+      "id": "rain-showers",
+      "description": "Moderate showers.",
+      "nowISO": "2027-05-04T13:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1809431100,
+            "obDateTime": "2027-05-04T12:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1809431100,
+              "dateTimeISO": "2027-05-04T12:45:00+01:00",
+              "tempC": 14,
+              "windSpeedKPH": 20,
+              "weather": "Rain showers",
+              "weatherPrimaryCoded": "::RW",
+              "weatherCoded": "::RW",
+              "cloudsCoded": "BK",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1809405480,
+              "sunriseISO": "2027-05-04T05:38:00+01:00",
+              "sunset": 1809459360,
+              "sunsetISO": "2027-05-04T20:36:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 14,
+        "windKph": 20,
+        "weather": "rain",
+        "isDaylight": true,
+        "sunriseISO": "2027-05-04T05:38:00+01:00",
+        "sunsetISO": "2027-05-04T20:36:00+01:00",
+        "minutesFromSunrise": 442,
+        "minutesFromSunset": -456
+      }
+    },
+    {
+      "id": "drizzle",
+      "description": "Drizzle in autumn.",
+      "nowISO": "2027-10-12T11:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1823334300,
+            "obDateTime": "2027-10-12T10:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1823334300,
+              "dateTimeISO": "2027-10-12T10:45:00+01:00",
+              "tempC": 11,
+              "windSpeedKPH": 8,
+              "weather": "Light drizzle",
+              "weatherPrimaryCoded": ":L:L",
+              "weatherCoded": ":L:L",
+              "cloudsCoded": "OV",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1823322480,
+              "sunriseISO": "2027-10-12T07:28:00+01:00",
+              "sunset": 1823361720,
+              "sunsetISO": "2027-10-12T18:22:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 11,
+        "windKph": 8,
+        "weather": "drizzle",
+        "isDaylight": true,
+        "sunriseISO": "2027-10-12T07:28:00+01:00",
+        "sunsetISO": "2027-10-12T18:22:00+01:00",
+        "minutesFromSunrise": 212,
+        "minutesFromSunset": -442
+      }
+    },
+    {
+      "id": "heavy-rain",
+      "description": "Heavy rain maps to heavy-rain, not ordinary rain.",
+      "nowISO": "2027-11-02T14:00:00+00:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1825163100,
+            "obDateTime": "2027-11-02T13:45:00+00:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1825163100,
+              "dateTimeISO": "2027-11-02T13:45:00+00:00",
+              "tempC": 10,
+              "windSpeedKPH": 22,
+              "weather": "Heavy rain",
+              "weatherPrimaryCoded": ":H:R",
+              "weatherCoded": ":H:R",
+              "cloudsCoded": "OV",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1825139280,
+              "sunriseISO": "2027-11-02T07:08:00+00:00",
+              "sunset": 1825173600,
+              "sunsetISO": "2027-11-02T16:40:00+00:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 10,
+        "windKph": 22,
+        "weather": "heavy-rain",
+        "isDaylight": true,
+        "sunriseISO": "2027-11-02T07:08:00+00:00",
+        "sunsetISO": "2027-11-02T16:40:00+00:00",
+        "minutesFromSunrise": 412,
+        "minutesFromSunset": -160
+      }
+    },
+    {
+      "id": "heavy-showers",
+      "description": "Very heavy rain showers.",
+      "nowISO": "2027-06-02T15:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1811943900,
+            "obDateTime": "2027-06-02T14:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1811943900,
+              "dateTimeISO": "2027-06-02T14:45:00+01:00",
+              "tempC": 17,
+              "windSpeedKPH": 15,
+              "weather": "Very heavy rain showers",
+              "weatherPrimaryCoded": ":VH:RW",
+              "weatherCoded": ":VH:RW",
+              "cloudsCoded": "BK",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1811908680,
+              "sunriseISO": "2027-06-02T04:58:00+01:00",
+              "sunset": 1811967480,
+              "sunsetISO": "2027-06-02T21:18:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 17,
+        "windKph": 15,
+        "weather": "heavy-rain",
+        "isDaylight": true,
+        "sunriseISO": "2027-06-02T04:58:00+01:00",
+        "sunsetISO": "2027-06-02T21:18:00+01:00",
+        "minutesFromSunrise": 602,
+        "minutesFromSunset": -378
+      }
+    },
+    {
+      "id": "snow",
+      "description": "Snow and freezing conditions.",
+      "nowISO": "2027-01-12T10:00:00+00:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1799747100,
+            "obDateTime": "2027-01-12T09:45:00+00:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1799747100,
+              "dateTimeISO": "2027-01-12T09:45:00+00:00",
+              "tempC": -1,
+              "windSpeedKPH": 14,
+              "weather": "Light snow",
+              "weatherPrimaryCoded": ":L:S",
+              "weatherCoded": ":L:S",
+              "cloudsCoded": "OV",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1799741520,
+              "sunriseISO": "2027-01-12T08:12:00+00:00",
+              "sunset": 1799771220,
+              "sunsetISO": "2027-01-12T16:27:00+00:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": -1,
+        "windKph": 14,
+        "weather": "snow",
+        "isDaylight": true,
+        "sunriseISO": "2027-01-12T08:12:00+00:00",
+        "sunsetISO": "2027-01-12T16:27:00+00:00",
+        "minutesFromSunrise": 108,
+        "minutesFromSunset": -387
+      }
+    },
+    {
+      "id": "sleet",
+      "description": "Sleet in winter.",
+      "nowISO": "2027-02-09T13:00:00+00:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1802177100,
+            "obDateTime": "2027-02-09T12:45:00+00:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1802177100,
+              "dateTimeISO": "2027-02-09T12:45:00+00:00",
+              "tempC": 3,
+              "windSpeedKPH": 21,
+              "weather": "Sleet",
+              "weatherPrimaryCoded": "::IP",
+              "weatherCoded": "::IP",
+              "cloudsCoded": "OV",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1802158500,
+              "sunriseISO": "2027-02-09T07:35:00+00:00",
+              "sunset": 1802193360,
+              "sunsetISO": "2027-02-09T17:16:00+00:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 3,
+        "windKph": 21,
+        "weather": "sleet",
+        "isDaylight": true,
+        "sunriseISO": "2027-02-09T07:35:00+00:00",
+        "sunsetISO": "2027-02-09T17:16:00+00:00",
+        "minutesFromSunrise": 325,
+        "minutesFromSunset": -256
+      }
+    },
+    {
+      "id": "fog",
+      "description": "Foggy autumn morning.",
+      "nowISO": "2027-10-19T08:30:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1823930100,
+            "obDateTime": "2027-10-19T08:15:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1823930100,
+              "dateTimeISO": "2027-10-19T08:15:00+01:00",
+              "tempC": 7,
+              "windSpeedKPH": 3,
+              "weather": "Fog",
+              "weatherPrimaryCoded": "::F",
+              "weatherCoded": "::F",
+              "cloudsCoded": "OV",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1823928000,
+              "sunriseISO": "2027-10-19T07:40:00+01:00",
+              "sunset": 1823965680,
+              "sunsetISO": "2027-10-19T18:08:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 7,
+        "windKph": 3,
+        "weather": "fog",
+        "isDaylight": true,
+        "sunriseISO": "2027-10-19T07:40:00+01:00",
+        "sunsetISO": "2027-10-19T18:08:00+01:00",
+        "minutesFromSunrise": 50,
+        "minutesFromSunset": -578
+      }
+    },
+    {
+      "id": "mist",
+      "description": "Mist and light winds.",
+      "nowISO": "2027-03-22T08:00:00+00:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1805701500,
+            "obDateTime": "2027-03-22T07:45:00+00:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1805701500,
+              "dateTimeISO": "2027-03-22T07:45:00+00:00",
+              "tempC": 6,
+              "windSpeedKPH": 4,
+              "weather": "Mist",
+              "weatherPrimaryCoded": "::BR",
+              "weatherCoded": "::BR",
+              "cloudsCoded": "SC",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1805695980,
+              "sunriseISO": "2027-03-22T06:13:00+00:00",
+              "sunset": 1805739840,
+              "sunsetISO": "2027-03-22T18:24:00+00:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 6,
+        "windKph": 4,
+        "weather": "mist",
+        "isDaylight": true,
+        "sunriseISO": "2027-03-22T06:13:00+00:00",
+        "sunsetISO": "2027-03-22T18:24:00+00:00",
+        "minutesFromSunrise": 107,
+        "minutesFromSunset": -624
+      }
+    },
+    {
+      "id": "windy",
+      "description": "Sustained 45 kph wind.",
+      "nowISO": "2027-11-09T12:00:00+00:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1825760700,
+            "obDateTime": "2027-11-09T11:45:00+00:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1825760700,
+              "dateTimeISO": "2027-11-09T11:45:00+00:00",
+              "tempC": 11,
+              "windSpeedKPH": 45,
+              "weather": "Mostly cloudy",
+              "weatherPrimaryCoded": "::BK",
+              "weatherCoded": "::BK",
+              "cloudsCoded": "BK",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1825744860,
+              "sunriseISO": "2027-11-09T07:21:00+00:00",
+              "sunset": 1825777740,
+              "sunsetISO": "2027-11-09T16:29:00+00:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 11,
+        "windKph": 45,
+        "weather": "overcast",
+        "isDaylight": true,
+        "sunriseISO": "2027-11-09T07:21:00+00:00",
+        "sunsetISO": "2027-11-09T16:29:00+00:00",
+        "minutesFromSunrise": 279,
+        "minutesFromSunset": -269
+      }
+    },
+    {
+      "id": "cold-clear",
+      "description": "Cold daytime clear skies; cold priority beats clear.",
+      "nowISO": "2027-01-19T11:30:00+00:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1800357300,
+            "obDateTime": "2027-01-19T11:15:00+00:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1800357300,
+              "dateTimeISO": "2027-01-19T11:15:00+00:00",
+              "tempC": 1,
+              "windSpeedKPH": 8,
+              "weather": "Clear",
+              "weatherPrimaryCoded": "::CL",
+              "weatherCoded": "::CL",
+              "cloudsCoded": "CL",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1800345900,
+              "sunriseISO": "2027-01-19T08:05:00+00:00",
+              "sunset": 1800376680,
+              "sunsetISO": "2027-01-19T16:38:00+00:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 1,
+        "windKph": 8,
+        "weather": "clear",
+        "isDaylight": true,
+        "sunriseISO": "2027-01-19T08:05:00+00:00",
+        "sunsetISO": "2027-01-19T16:38:00+00:00",
+        "minutesFromSunrise": 205,
+        "minutesFromSunset": -308
+      }
+    },
+    {
+      "id": "thunder",
+      "description": "Thunderstorm is distinct from plain rain; no upbeat clear-weather copy.",
+      "nowISO": "2027-07-08T15:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1815054300,
+            "obDateTime": "2027-07-08T14:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1815054300,
+              "dateTimeISO": "2027-07-08T14:45:00+01:00",
+              "tempC": 20,
+              "windSpeedKPH": 25,
+              "weather": "Thunderstorms",
+              "weatherPrimaryCoded": "::T",
+              "weatherCoded": "::T",
+              "cloudsCoded": "OV",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1815019440,
+              "sunriseISO": "2027-07-08T05:04:00+01:00",
+              "sunset": 1815078300,
+              "sunsetISO": "2027-07-08T21:25:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 20,
+        "windKph": 25,
+        "weather": "thunder",
+        "isDaylight": true,
+        "sunriseISO": "2027-07-08T05:04:00+01:00",
+        "sunsetISO": "2027-07-08T21:25:00+01:00",
+        "minutesFromSunrise": 596,
+        "minutesFromSunset": -385
+      }
+    },
+    {
+      "id": "clear-night",
+      "description": "Fresh clear weather after dark; must not show blue-sky greeting.",
+      "nowISO": "2027-12-09T21:00:00+00:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1828385100,
+            "obDateTime": "2027-12-09T20:45:00+00:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1828385100,
+              "dateTimeISO": "2027-12-09T20:45:00+00:00",
+              "tempC": 5,
+              "windSpeedKPH": 6,
+              "weather": "Clear",
+              "weatherPrimaryCoded": "::CL",
+              "weatherCoded": "::CL",
+              "cloudsCoded": "CL",
+              "QCcode": 10,
+              "isDay": false,
+              "sunrise": 1828339200,
+              "sunriseISO": "2027-12-09T08:00:00+00:00",
+              "sunset": 1828368000,
+              "sunsetISO": "2027-12-09T16:00:00+00:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 5,
+        "windKph": 6,
+        "weather": "clear",
+        "isDaylight": false,
+        "sunriseISO": "2027-12-09T08:00:00+00:00",
+        "sunsetISO": "2027-12-09T16:00:00+00:00",
+        "minutesFromSunrise": 780,
+        "minutesFromSunset": 300
+      }
+    },
+    {
+      "id": "near-sunrise",
+      "description": "Ten minutes after local sunrise.",
+      "nowISO": "2027-04-13T06:31:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1807593960,
+            "obDateTime": "2027-04-13T06:26:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1807593960,
+              "dateTimeISO": "2027-04-13T06:26:00+01:00",
+              "tempC": 9,
+              "windSpeedKPH": 6,
+              "weather": "Partly cloudy",
+              "weatherPrimaryCoded": "::SC",
+              "weatherCoded": "::SC",
+              "cloudsCoded": "SC",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1807593660,
+              "sunriseISO": "2027-04-13T06:21:00+01:00",
+              "sunset": 1807642980,
+              "sunsetISO": "2027-04-13T20:03:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 9,
+        "windKph": 6,
+        "weather": "partly-cloudy",
+        "isDaylight": true,
+        "sunriseISO": "2027-04-13T06:21:00+01:00",
+        "sunsetISO": "2027-04-13T20:03:00+01:00",
+        "minutesFromSunrise": 10,
+        "minutesFromSunset": -812
+      }
+    },
+    {
+      "id": "near-sunset",
+      "description": "Ten minutes before sunset.",
+      "nowISO": "2027-08-19T20:16:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1818702660,
+            "obDateTime": "2027-08-19T20:11:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1818702660,
+              "dateTimeISO": "2027-08-19T20:11:00+01:00",
+              "tempC": 17,
+              "windSpeedKPH": 10,
+              "weather": "Partly cloudy",
+              "weatherPrimaryCoded": "::SC",
+              "weatherCoded": "::SC",
+              "cloudsCoded": "SC",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1818651600,
+              "sunriseISO": "2027-08-19T06:00:00+01:00",
+              "sunset": 1818703560,
+              "sunsetISO": "2027-08-19T20:26:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 17,
+        "windKph": 10,
+        "weather": "partly-cloudy",
+        "isDaylight": true,
+        "sunriseISO": "2027-08-19T06:00:00+01:00",
+        "sunsetISO": "2027-08-19T20:26:00+01:00",
+        "minutesFromSunrise": 856,
+        "minutesFromSunset": -10
+      }
+    },
+    {
+      "id": "sunset-crossing",
+      "description": "Observation was before sunset; current clock is after sunset, so derive daylight from the solar timestamps.",
+      "nowISO": "2027-08-19T20:36:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1818702960,
+            "obDateTime": "2027-08-19T20:16:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1818702960,
+              "dateTimeISO": "2027-08-19T20:16:00+01:00",
+              "tempC": 16,
+              "windSpeedKPH": 10,
+              "weather": "Clear",
+              "weatherPrimaryCoded": "::CL",
+              "weatherCoded": "::CL",
+              "cloudsCoded": "CL",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1818651600,
+              "sunriseISO": "2027-08-19T06:00:00+01:00",
+              "sunset": 1818703560,
+              "sunsetISO": "2027-08-19T20:26:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 16,
+        "windKph": 10,
+        "weather": "clear",
+        "isDaylight": false,
+        "sunriseISO": "2027-08-19T06:00:00+01:00",
+        "sunsetISO": "2027-08-19T20:26:00+01:00",
+        "minutesFromSunrise": 876,
+        "minutesFromSunset": 10
+      }
+    },
+    {
+      "id": "array-envelope",
+      "description": "Closest-action response envelope containing an array rather than an object.",
+      "nowISO": "2027-05-12T10:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": [
+            {
+              "id": "FIXTURE-BRISTOL",
+              "place": {
+                "name": "bristol",
+                "state": "england",
+                "country": "gb"
+              },
+              "obTimestamp": 1810111500,
+              "obDateTime": "2027-05-12T09:45:00+01:00",
+              "ob": {
+                "type": "station",
+                "timestamp": 1810111500,
+                "dateTimeISO": "2027-05-12T09:45:00+01:00",
+                "tempC": 14,
+                "windSpeedKPH": 11,
+                "weather": "Partly cloudy",
+                "weatherPrimaryCoded": "::SC",
+                "weatherCoded": "::SC",
+                "cloudsCoded": "SC",
+                "QCcode": 10,
+                "isDay": true,
+                "sunrise": 1810095960,
+                "sunriseISO": "2027-05-12T05:26:00+01:00",
+                "sunset": 1810151220,
+                "sunsetISO": "2027-05-12T20:47:00+01:00"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 14,
+        "windKph": 11,
+        "weather": "partly-cloudy",
+        "isDaylight": true,
+        "sunriseISO": "2027-05-12T05:26:00+01:00",
+        "sunsetISO": "2027-05-12T20:47:00+01:00",
+        "minutesFromSunrise": 274,
+        "minutesFromSunset": -647
+      }
+    },
+    {
+      "id": "missing-solar",
+      "description": "Weather valid, sunrise/sunset unavailable; do not infer current daylight from the old observation.",
+      "nowISO": "2027-06-14T11:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1812966300,
+            "obDateTime": "2027-06-14T10:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1812966300,
+              "dateTimeISO": "2027-06-14T10:45:00+01:00",
+              "tempC": 21,
+              "windSpeedKPH": 10,
+              "weather": "Clear",
+              "weatherPrimaryCoded": "::CL",
+              "weatherCoded": "::CL",
+              "cloudsCoded": "CL",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": false,
+              "sunriseISO": false,
+              "sunset": false,
+              "sunsetISO": false
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 21,
+        "windKph": 10,
+        "weather": "clear",
+        "isDaylight": null,
+        "sunriseISO": null,
+        "sunsetISO": null,
+        "minutesFromSunrise": null,
+        "minutesFromSunset": null
+      }
+    },
+    {
+      "id": "missing-temperature",
+      "description": "Valid rain and wind with null temperature.",
+      "nowISO": "2027-03-04T10:00:00+00:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1804153500,
+            "obDateTime": "2027-03-04T09:45:00+00:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1804153500,
+              "dateTimeISO": "2027-03-04T09:45:00+00:00",
+              "tempC": null,
+              "windSpeedKPH": 16,
+              "weather": "Rain",
+              "weatherPrimaryCoded": "::R",
+              "weatherCoded": "::R",
+              "cloudsCoded": "OV",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1804142940,
+              "sunriseISO": "2027-03-04T06:49:00+00:00",
+              "sunset": 1804183080,
+              "sunsetISO": "2027-03-04T17:58:00+00:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": null,
+        "windKph": 16,
+        "weather": "rain",
+        "isDaylight": true,
+        "sunriseISO": "2027-03-04T06:49:00+00:00",
+        "sunsetISO": "2027-03-04T17:58:00+00:00",
+        "minutesFromSunrise": 191,
+        "minutesFromSunset": -478
+      }
+    },
+    {
+      "id": "unknown-code",
+      "description": "Unmapped primary code must not be converted to clear skies.",
+      "nowISO": "2027-05-19T12:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1810723500,
+            "obDateTime": "2027-05-19T11:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1810723500,
+              "dateTimeISO": "2027-05-19T11:45:00+01:00",
+              "tempC": 15,
+              "windSpeedKPH": 10,
+              "weather": "Unknown",
+              "weatherPrimaryCoded": "::XX",
+              "weatherCoded": "::XX",
+              "cloudsCoded": "OV",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1810700040,
+              "sunriseISO": "2027-05-19T05:14:00+01:00",
+              "sunset": 1810756680,
+              "sunsetISO": "2027-05-19T20:58:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 15,
+        "windKph": 10,
+        "weather": "unknown",
+        "isDaylight": true,
+        "sunriseISO": "2027-05-19T05:14:00+01:00",
+        "sunsetISO": "2027-05-19T20:58:00+01:00",
+        "minutesFromSunrise": 406,
+        "minutesFromSunset": -538
+      }
+    },
+    {
+      "id": "missing-code",
+      "description": "No primary weather code; use the cloud code only when no prominent weather is indicated.",
+      "nowISO": "2027-06-10T12:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1812624300,
+            "obDateTime": "2027-06-10T11:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1812624300,
+              "dateTimeISO": "2027-06-10T11:45:00+01:00",
+              "tempC": 19,
+              "windSpeedKPH": 10,
+              "weather": "Partly cloudy",
+              "weatherPrimaryCoded": null,
+              "weatherCoded": null,
+              "cloudsCoded": "SC",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1812599580,
+              "sunriseISO": "2027-06-10T04:53:00+01:00",
+              "sunset": 1812659040,
+              "sunsetISO": "2027-06-10T21:24:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "fresh",
+        "temperatureC": 19,
+        "windKph": 10,
+        "weather": "partly-cloudy",
+        "isDaylight": true,
+        "sunriseISO": "2027-06-10T04:53:00+01:00",
+        "sunsetISO": "2027-06-10T21:24:00+01:00",
+        "minutesFromSunrise": 427,
+        "minutesFromSunset": -564
+      }
+    },
+    {
+      "id": "stale",
+      "description": "Observation more than 120 minutes old; suppress all context requiring weather.",
+      "nowISO": "2027-04-14T12:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1807693140,
+            "obDateTime": "2027-04-14T09:59:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1807693140,
+              "dateTimeISO": "2027-04-14T09:59:00+01:00",
+              "tempC": 18,
+              "windSpeedKPH": 11,
+              "weather": "Sunny",
+              "weatherPrimaryCoded": "::CL",
+              "weatherCoded": "::CL",
+              "cloudsCoded": "CL",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1807679940,
+              "sunriseISO": "2027-04-14T06:19:00+01:00",
+              "sunset": 1807729500,
+              "sunsetISO": "2027-04-14T20:05:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "stale",
+        "temperatureC": null,
+        "windKph": null,
+        "weather": null,
+        "isDaylight": null,
+        "sunriseISO": null,
+        "sunsetISO": null,
+        "minutesFromSunrise": null,
+        "minutesFromSunset": null
+      }
+    },
+    {
+      "id": "failed-quality-control",
+      "description": "A failed-quality-control observation cannot drive weather greetings.",
+      "nowISO": "2027-04-14T12:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1807699500,
+            "obDateTime": "2027-04-14T11:45:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1807699500,
+              "dateTimeISO": "2027-04-14T11:45:00+01:00",
+              "tempC": 30,
+              "windSpeedKPH": 15,
+              "weather": "Sunny",
+              "weatherPrimaryCoded": "::CL",
+              "weatherCoded": "::CL",
+              "cloudsCoded": "CL",
+              "QCcode": 0,
+              "isDay": true,
+              "sunrise": 1807679940,
+              "sunriseISO": "2027-04-14T06:19:00+01:00",
+              "sunset": 1807729500,
+              "sunsetISO": "2027-04-14T20:05:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "invalid",
+        "temperatureC": null,
+        "windKph": null,
+        "weather": null,
+        "isDaylight": null,
+        "sunriseISO": null,
+        "sunsetISO": null,
+        "minutesFromSunrise": null,
+        "minutesFromSunset": null
+      }
+    },
+    {
+      "id": "future-observation",
+      "description": "Timestamp lies in the future; cannot be trusted.",
+      "nowISO": "2027-04-14T12:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": {
+            "id": "FIXTURE-BRISTOL",
+            "place": {
+              "name": "bristol",
+              "state": "england",
+              "country": "gb"
+            },
+            "obTimestamp": 1807701300,
+            "obDateTime": "2027-04-14T12:15:00+01:00",
+            "ob": {
+              "type": "station",
+              "timestamp": 1807701300,
+              "dateTimeISO": "2027-04-14T12:15:00+01:00",
+              "tempC": 18,
+              "windSpeedKPH": 11,
+              "weather": "Sunny",
+              "weatherPrimaryCoded": "::CL",
+              "weatherCoded": "::CL",
+              "cloudsCoded": "CL",
+              "QCcode": 10,
+              "isDay": true,
+              "sunrise": 1807679940,
+              "sunriseISO": "2027-04-14T06:19:00+01:00",
+              "sunset": 1807729500,
+              "sunsetISO": "2027-04-14T20:05:00+01:00"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "invalid",
+        "temperatureC": null,
+        "windKph": null,
+        "weather": null,
+        "isDaylight": null,
+        "sunriseISO": null,
+        "sunsetISO": null,
+        "minutesFromSunrise": null,
+        "minutesFromSunset": null
+      }
+    },
+    {
+      "id": "api-error",
+      "description": "HTTP 200 with success false must be treated as failure.",
+      "nowISO": "2027-04-14T12:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": false,
+          "error": {
+            "code": "fixture_error",
+            "description": "Synthetic API failure"
+          },
+          "response": null
+        }
+      },
+      "expected": {
+        "status": "unavailable",
+        "temperatureC": null,
+        "windKph": null,
+        "weather": null,
+        "isDaylight": null,
+        "sunriseISO": null,
+        "sunsetISO": null,
+        "minutesFromSunrise": null,
+        "minutesFromSunset": null
+      }
+    },
+    {
+      "id": "empty-result",
+      "description": "Successful envelope without records.",
+      "nowISO": "2027-04-14T12:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": {
+          "success": true,
+          "error": null,
+          "response": []
+        }
+      },
+      "expected": {
+        "status": "unavailable",
+        "temperatureC": null,
+        "windKph": null,
+        "weather": null,
+        "isDaylight": null,
+        "sunriseISO": null,
+        "sunsetISO": null,
+        "minutesFromSunrise": null,
+        "minutesFromSunset": null
+      }
+    },
+    {
+      "id": "rate-limited",
+      "description": "HTTP 429 must trigger cooldown. Do not retry on each page load.",
+      "nowISO": "2027-04-14T12:00:00+01:00",
+      "transport": {
+        "httpStatus": 429,
+        "body": {
+          "success": false,
+          "error": {
+            "code": "fixture_rate_limited",
+            "description": "Synthetic rate limit"
+          },
+          "response": null
+        },
+        "headers": {
+          "Retry-After": "3600",
+          "X-RateLimit-Remaining-Period": "0"
+        }
+      },
+      "expected": {
+        "status": "unavailable",
+        "temperatureC": null,
+        "windKph": null,
+        "weather": null,
+        "isDaylight": null,
+        "sunriseISO": null,
+        "sunsetISO": null,
+        "minutesFromSunrise": null,
+        "minutesFromSunset": null
+      }
+    },
+    {
+      "id": "unauthorised",
+      "description": "Invalid credentials: disable calls until configuration is fixed.",
+      "nowISO": "2027-04-14T12:00:00+01:00",
+      "transport": {
+        "httpStatus": 401,
+        "body": {
+          "success": false,
+          "error": {
+            "code": "fixture_unauthorised",
+            "description": "Synthetic authentication error"
+          },
+          "response": null
+        }
+      },
+      "expected": {
+        "status": "unavailable",
+        "temperatureC": null,
+        "windKph": null,
+        "weather": null,
+        "isDaylight": null,
+        "sunriseISO": null,
+        "sunsetISO": null,
+        "minutesFromSunrise": null,
+        "minutesFromSunset": null
+      }
+    },
+    {
+      "id": "provider-unavailable",
+      "description": "HTTP 503. Serve fresh cached data when available, otherwise omit weather conditions.",
+      "nowISO": "2027-04-14T12:00:00+01:00",
+      "transport": {
+        "httpStatus": 503,
+        "body": {
+          "success": false,
+          "error": {
+            "code": "fixture_service_unavailable",
+            "description": "Synthetic temporary outage"
+          },
+          "response": null
+        }
+      },
+      "expected": {
+        "status": "unavailable",
+        "temperatureC": null,
+        "windKph": null,
+        "weather": null,
+        "isDaylight": null,
+        "sunriseISO": null,
+        "sunsetISO": null,
+        "minutesFromSunrise": null,
+        "minutesFromSunset": null
+      }
+    },
+    {
+      "id": "network-timeout",
+      "description": "Request aborted; no HTTP response.",
+      "nowISO": "2027-04-14T12:00:00+01:00",
+      "transport": {
+        "httpStatus": null,
+        "body": null,
+        "networkError": "timeout"
+      },
+      "expected": {
+        "status": "unavailable",
+        "temperatureC": null,
+        "windKph": null,
+        "weather": null,
+        "isDaylight": null,
+        "sunriseISO": null,
+        "sunsetISO": null,
+        "minutesFromSunrise": null,
+        "minutesFromSunset": null
+      }
+    },
+    {
+      "id": "malformed-json",
+      "description": "An unexpected body is not valid weather data.",
+      "nowISO": "2027-04-14T12:00:00+01:00",
+      "transport": {
+        "httpStatus": 200,
+        "body": "not valid JSON"
+      },
+      "expected": {
+        "status": "unavailable",
+        "temperatureC": null,
+        "windKph": null,
+        "weather": null,
+        "isDaylight": null,
+        "sunriseISO": null,
+        "sunsetISO": null,
+        "minutesFromSunrise": null,
+        "minutesFromSunset": null
+      }
+    }
+  ]
+}
