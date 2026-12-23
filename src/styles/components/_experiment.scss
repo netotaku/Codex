@@ -8,6 +8,14 @@
   padding-block: var(--space-small);
   border-bottom: var(--keyline);
 
+  &:first-of-type {
+    padding-top: var(--space-section);
+  }
+
+  &:last-of-type {
+    margin-bottom: var(--space-small);
+  }
+
   img,
   &__title {
     grid-column: 1 / -1;
@@ -21,14 +29,24 @@
 
   &__meta {
     font-size: 0.85rem;
-    text-align: right;
+    display: flex;
+    align-items: center;
+    gap: var(--space-small);
+  }
+
+  &__category {
+    padding: 0.15em 0.65em;
+    border-radius: var(--button-radius);
+    background: var(--icon-bg);
+    color: var(--control-text);
+    font-size: 0.75rem;
+    line-height: 1.4;
   }
 
   @include mixins.compact {
     grid-template-columns: 1fr;
 
     &__meta {
-      text-align: left;
       margin-top: var(--space-small);
     }
   }

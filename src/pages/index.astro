@@ -19,7 +19,8 @@ const experiments = Object.values(
         </h2>
         <p class="experiment__description">{description}</p>
         <small class="experiment__meta">
-          {category} · <time datetime={created}>{created}</time>
+          <span class="experiment__category">{category}</span>
+          <time datetime={created}>{created}</time>
         </small>
       </article>
     ),
