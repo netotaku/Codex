@@ -2,9 +2,9 @@
 const { cookbook, index } = Astro.props;
 ---
 
-<nav class="navigation" id={index ? "recipe-index" : undefined}>
-  {cookbook ? (
-    <a class="navigation__home" href={index ? "#recipe-index" : "/cookbook/#recipe-index"}>
+<nav class="navigation" aria-label="Breadcrumb" id={index ? "recipe-index" : undefined}>
+  <a class="navigation__folder" href={cookbook ? "/cookbook/#recipe-index" : "/"}
+    aria-label={cookbook ? "Recipe index" : "Home"}>
       <svg
         width="22"
         height="22"
@@ -17,11 +17,17 @@ const { cookbook, index } = Astro.props;
       >
         <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z" />
       </svg>
-      <span>/Index</span>
-    </a>
-  ) : (
-    <a href="/">Easy Listening</a>
-  )}
+  </a>
+  <ol class="navigation__trail">
+    <li><a href="/" aria-current={Astro.url.pathname === "/" ? "page" : undefined}>Home</a></li>
+    {cookbook && (
+      <li>
+        <a class="navigation__index" href={index ? "#recipe-index" : "/cookbook/#recipe-index"}
+          aria-current={index ? "page" : undefined}>Cookbook</a>
+      </li>
+    )}
+    {Astro.url.pathname === "/privacy/" && <li aria-current="page">Privacy and cookies</li>}
+  </ol>
   <div class="navigation__actions">
     {index && (
       <>
@@ -97,3 +103,18 @@ const { cookbook, index } = Astro.props;
     )}
   </div>
 </nav>
+
+<script>
+  const trail = document.querySelector(".navigation__trail");
+  if (trail) {
+    const updateFade = () => {
+      const remaining = trail.scrollWidth - trail.clientWidth - trail.scrollLeft;
+      trail.classList.toggle("navigation__trail--more", remaining > 1);
+    };
+    trail.addEventListener("scroll", updateFade, { passive: true });
+    new ResizeObserver(updateFade).observe(trail);
+    // Vue adds and removes the recipe title without resizing the trail.
+    new MutationObserver(updateFade).observe(trail, { childList: true });
+    document.fonts.ready.then(updateFade);
+  }
+</script>

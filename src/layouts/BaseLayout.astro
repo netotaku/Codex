@@ -34,13 +34,20 @@ const { title, cookbook = false, index = false } = Astro.props;
         legacy ||
         (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     </script>
+    <script
+      is:inline
+      defer
+      src="https://cdn.counter.dev/script.js"
+      data-id="59f59e50-b01a-493b-a121-d8237b9db371"
+      data-utcoffset="0"
+    ></script>
   </head>
   <body>
     <Header />
     <div class="container">
-      <div class:list={["hero", { "hero--cookbook": cookbook }]} aria-hidden="true">
+      {(cookbook || Astro.slots.has("hero")) && <div class:list={["hero", { "hero--cookbook": cookbook }]} aria-hidden="true">
         <slot name="hero" />
-      </div>
+      </div>}
       <main class="container__content">
         <Navigation {cookbook} {index} />
         {!cookbook && <h1>{title}</h1>}

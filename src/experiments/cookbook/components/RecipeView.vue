@@ -1,40 +1,34 @@
 <script setup>
 import InfoIcon from "../../../components/InfoIcon.vue";
 import RecipeDisclosure from "./RecipeDisclosure.vue";
-import { ref, nextTick, onMounted, onUnmounted } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 import Tabs from "../../../components/Tabs.vue";
 import { loadPhoto } from "../lib/photography.js";
 import { receipt, download } from "../lib/export.js";
 import { highlightMeasurements } from "../lib/calculations.js";
 const props = defineProps({ recipeId: String, title: String, result: Object });
-const tab = ref("info"),
-  status = ref(""),
-  fallback = ref(null),
-  manual = ref(false);
+const tab = ref("info");
 const photo = ref(null);
 const request = new AbortController();
 onMounted(async () => {
+  document.querySelector(".navigation__index").removeAttribute("aria-current");
   photo.value = await loadPhoto(props.recipeId, request.signal);
 });
-onUnmounted(() => request.abort());
+onUnmounted(() => {
+  request.abort();
+  document.querySelector(".navigation__index")?.setAttribute("aria-current", "page");
+});
 
 const lines = receipt(props.title, props.result);
-async function copy() {
-  try {
-    await navigator.clipboard.writeText(lines.join("\n"));
-    status.value = "Copied";
-  } catch {
-    manual.value = true;
-    await nextTick();
-    fallback.value.select();
-  }
-}
 function printRecipe(narrow) {
   document.body.classList.toggle("receipt", narrow);
   window.print();
 }
 </script>
 <template>
+  <Teleport to=".navigation__trail">
+    <li aria-current="page">{{ title }}</li>
+  </Teleport>
   <template v-if="photo">
     <Teleport to=".hero">
       <img class="hero__photo" :src="photo.src" alt="" />
@@ -44,16 +38,6 @@ function printRecipe(narrow) {
       <a class="footer__credit" :href="photo.href" target="_blank" rel="noopener noreferrer">{{ photo.credit }}</a>
     </Teleport>
   </template>
-  <div class="recipe__controls">
-    <p class="recipe__status" role="status">{{ status }}</p>
-    <textarea
-      v-if="manual"
-      ref="fallback"
-      aria-label="Recipe to copy"
-      readonly
-      :value="lines.join('\n')"
-    ></textarea>
-  </div>
   <Tabs
     v-model="tab"
     panels
@@ -121,7 +105,6 @@ function printRecipe(narrow) {
     >
       <button class="button" @click="printRecipe(false)">Print A4</button>
       <button class="button" @click="printRecipe(true)">Print narrow</button>
-      <button class="button" @click="copy">Copy text</button>
       <button class="button" @click="download(recipeId, lines)">
         Export receipt image
       </button>

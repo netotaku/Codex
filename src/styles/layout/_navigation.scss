@@ -1,17 +1,45 @@
 .navigation {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   border-bottom: var(--keyline);
   padding-bottom: var(--space-small);
   gap: var(--space-small);
-  &__home,
+  &__folder,
   &__actions {
+    flex: none;
     display: inline-flex;
     align-items: center;
     gap: var(--space-small);
   }
-  &__home svg {
+  &__folder {
     color: var(--foreground);
+  }
+  &__trail {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    color: var(--link-color);
+
+    &--more {
+      mask-image: linear-gradient(to right, black calc(100% - 2rem), transparent);
+    }
+
+    li {
+      flex: none;
+      padding-inline-end: var(--space-small);
+    }
+    li::before {
+      content: "/" / "";
+      margin-inline-end: var(--space-small);
+    }
+    a:focus-visible {
+      outline-offset: -2px;
+    }
   }
 }

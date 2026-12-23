@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/BaseLayout.astro";
+---
+
+<Base title="Privacy and cookies">
+  <article>
+    <h2>Theme preference</h2>
+    <p>
+      Easy Listening uses a first-party preference cookie named{" "}
+      <code>easy-theme</code> when you choose light or dark mode. It lasts one
+      year, applies across easylisten.ing and remembers your choice. You can
+      remove it in your browser settings. Cookbook imports your previous
+      recipe-theme preference when available. Without a preference, Easy
+      Listening follows your device theme.
+    </p>
+    <h2>Visitor analytics</h2>
+    <p>
+      We use <a href="https://counter.dev/">Counter.dev</a> to count visits and
+      see which pages people use. Its script sends the page path on each page
+      load. The path excludes query strings and recipe names after the hash.
+      When you arrive from outside the site, it may also send your screen
+      dimensions and the referring address supplied by your browser.
+    </p>
+    <p>
+      Counter.dev uses no analytics cookies. Its script stores a flag called
+      <code>_swa</code> in your tab’s session storage to avoid counting a visit
+      twice. This flag normally clears when you close the tab. Requests to
+      Counter.dev also expose your IP address and browser information to the service.
+    </p>
+    <h2>Recipe photographs</h2>
+    <p>
+      Recipe photographs are requested from Wikimedia Commons, which may receive
+      your IP address and browser information. See{" "}
+      <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">
+        Wikimedia’s privacy policy
+      </a>{" "}
+      for details.
+    </p>
+    <p>
+      <a href="/">Return home</a>
+    </p>
+  </article>
+</Base>

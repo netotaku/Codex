@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/cookie-path.js",
+    "build": "astro build",
     "preview": "astro preview",
     "test": "vitest run",
     "test:browser": "node tests/browser.mjs"

@@ -8,7 +8,6 @@ try {
   try {
     const p = await b.newPage({
       reducedMotion: "reduce",
-      permissions: ["clipboard-read", "clipboard-write"],
     });
     const base = "http://127.0.0.1:" + server.port;
     p.setDefaultTimeout(3500);
@@ -44,6 +43,7 @@ try {
         },
       });
     });
+    await p.route("https://cdn.counter.dev/**", r => r.abort());
     await p.route("https://commons.wikimedia.org/**", (r) =>
       r.fulfill({
         json: {
@@ -116,6 +116,17 @@ try {
     assert.equal(await p.locator("main .recipe img").count(), 0);
     assert.match(await p.innerText("footer .footer__credit"), /Example/);
     assert.equal(await p.getAttribute("footer .footer__credit", "href"), "https://commons.wikimedia.org/");
+    const trail = p.locator(".navigation__trail");
+    assert.deepEqual(await trail.locator("li").allTextContents(), ["Home", "Cookbook", "Banana bread"]);
+    await p.waitForSelector(".navigation__trail--more");
+    assert.match(await trail.evaluate(el => getComputedStyle(el).maskImage), /linear-gradient/);
+    const folder = await p.locator(".navigation__folder").boundingBox();
+    assert(await trail.evaluate(el => {
+      el.scrollLeft = el.scrollWidth;
+      return el.scrollLeft > 0 && el.clientHeight < 44 && document.documentElement.scrollWidth <= innerWidth;
+    }));
+    await p.waitForSelector(".navigation__trail--more", { state: "detached" });
+    assert.deepEqual(await p.locator(".navigation__folder").boundingBox(), folder);
     assert(await p.isVisible("#info-panel .facts"));
     await checkControls();
     await p.click("#ingredients-tab");
@@ -127,7 +138,7 @@ try {
     await p.click("#method-tab");
     await p.waitForSelector("#method-panel:visible");
     await checkControls();
-    assert((await p.innerText("ol")).includes("450g plain flour"));
+    assert((await p.innerText("#method-panel ol")).includes("450g plain flour"));
     await p.click("#ingredients-tab");
     assert(await p.isChecked("input[type=checkbox] >> nth=0"));
     await p.click("[aria-controls=export-options]");
@@ -135,12 +146,9 @@ try {
     const exportRows = await p.locator(".recipe__controls--export button")
       .evaluateAll(buttons => buttons.map(button => button.offsetTop));
     assert.equal(new Set(exportRows).size, 1);
-    await p.click("text=Copy text");
-    assert(
-      (await p.evaluate(() => navigator.clipboard.readText())).includes(
-        "450g plain flour",
-      ),
-    );
+    assert.deepEqual(await p.locator("#export-options button").allInnerTexts(), [
+      "Print A4", "Print narrow", "Export receipt image",
+    ]);
     const [file] = await Promise.all([
       p.waitForEvent("download"),
       p.click("text=Export receipt image"),
@@ -158,7 +166,7 @@ try {
     assert(await p.isVisible("#info-panel .facts"));
     await p.emulateMedia({ media: "screen" });
     await p.emulateMedia({ reducedMotion: "no-preference" });
-    await p.click(".navigation__home");
+    await p.click(".navigation__index");
     await p.waitForSelector(".catalogue");
     await p.waitForFunction(() =>
       Math.abs(document.querySelector("#recipe-index").getBoundingClientRect().top) < 1,
@@ -174,12 +182,18 @@ try {
       null, { timeout: 250 },
     );
     assert.equal(await p.locator(".hero__photo, .footer__credit").count(), 0);
-    for (const path of ["/cookbook/cookies.html", "/"]) {
+    for (const path of ["/privacy/", "/"]) {
       const response = await p.goto(base + path);
       assert.equal(response.status(), 200);
+      if (path === "/privacy/") {
+        assert.deepEqual(await p.locator(".navigation__trail li").allTextContents(), ["Home", "Privacy and cookies"]);
+        assert.equal(await p.locator("h1").count(), 1);
+      }
       assert.equal(await p.getAttribute("html", "data-theme"), "light");
       assert.equal((await p.innerText("footer a:last-child")).length, 7);
     }
+    await p.goto(base + "/cookbook/cookies.html");
+    await p.waitForURL(base + "/privacy/");
     assert.deepEqual(errors, []);
     console.log("Browser interaction checks passed");
   } finally {

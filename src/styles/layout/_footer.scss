@@ -10,6 +10,10 @@
 
   padding-block: calc(2 * var(--space-section));
 
+  @include mixins.compact {
+    padding-block: var(--space-section);
+  }
+
   &__quote {
     color: var(--heading-color);
     max-width: 60%;

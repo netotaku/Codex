@@ -12,7 +12,7 @@ Fetch upstream with `git fetch --all`, then inspect `git status -sb` and diverge
 - Use `src/components` for shared Astro markup and Vue interactions. Hydrate only where reactive state benefits the interface. Small behaviours like theme switching can use native scripts.
 - Keep experiment data, calculations, components and styles under `src/experiments/<slug>`. Prefer independently testable functions. Place original static assets and licences in `public/<slug>`.
 - The cookbook uses a single Vue island. Preserve hash URLs, filter context, defaults, substitution and scaling rules, checklists, attribution, screen wake behaviour, printing and exports. Keep receipt output 384px wide and narrow print content 48mm wide. Keep the shared kitchen hero at 1200:573 with theme-specific chef overlays.
-- The policy page uses a legacy filename. Run the full npm build so the path compatibility step runs.
+- Privacy and cookies lives at /privacy/. Preserve the redirect from /cookbook/cookies.html.
 
 ## Registering an experiment
 
@@ -30,4 +30,4 @@ Create `src/experiments/<slug>/experiment.json` following the cookbook example. 
 
 Use npm ci, npm run dev, npm test, npm run build and npm run preview. After a build, npm run test:browser starts a temporary preview and uses locally installed Chrome. It mocks Wikimedia and Wake Lock. Check real devices where available. The recipe regression digest represents the original calculated outputs at commit 2a52035. Review individual recipe changes before updating that baseline.
 
-Compare screen and print at 390, 768 and 1200px, including index, questions, ingredients and method. Check narrow print, PNG dimensions and clipboard text separately. Netlify runs npm run build and publishes dist. The footer uses COMMIT_REF or local Git HEAD and displays the first seven characters linked to the full revision. Without Git metadata it shows Local.
+Compare screen and print at 390, 768 and 1200px, including index, questions, ingredients and method. Check narrow print and PNG dimensions separately. Netlify runs npm run build and publishes dist. The footer uses COMMIT_REF or local Git HEAD and displays the first seven characters linked to the full revision. Without Git metadata it shows Local.

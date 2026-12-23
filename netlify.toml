@@ -5,3 +5,9 @@
   for = "/cookbook/*"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[redirects]]
+  from = "/cookbook/cookies.html"
+  to = "/privacy/"
+  status = 301
+  force = true
