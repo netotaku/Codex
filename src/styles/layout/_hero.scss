@@ -38,8 +38,9 @@
   }
 
   @include mixins.compact {
+    aspect-ratio: 506 / 543;
+
     &--cookbook {
-      aspect-ratio: 506 / 543;
       background-size: 183% auto;
       background-position: 65% 88%;
 

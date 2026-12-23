@@ -11,7 +11,7 @@
   color: var(--control-text);
   &--primary,
   &[aria-pressed="true"],
-  &[aria-expanded="true"] {
+  &:where([aria-expanded="true"]) {
     background: var(--primary-color);
     color: var(--active-foreground);
     box-shadow: var(--active-shadow);
@@ -32,6 +32,33 @@
     display: inline-grid;
     place-items: center;
     padding: 0;
+  }
+  &--close {
+    background: transparent;
+    color: var(--heading-color);
+    box-shadow: none;
+
+    &:focus-visible {
+      outline-color: currentColor;
+    }
+
+    svg {
+      display: none;
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      grid-area: 1 / 1;
+      width: 17px;
+      height: 4px;
+      background: currentColor;
+      transform: rotate(45deg);
+    }
+
+    &::after {
+      transform: rotate(-45deg);
+    }
   }
   &--info {
     background: var(--info-color);

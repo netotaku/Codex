@@ -20,6 +20,13 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 h1,
+.heading-primary {
+  font-size: 2em;
+  font-weight: bold;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1,
 h2,
 h3,
 h4,

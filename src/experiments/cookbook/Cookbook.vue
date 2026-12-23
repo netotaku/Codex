@@ -48,10 +48,8 @@ function route(event) {
     requestAnimationFrame(() => {
       if (key.value) return;
       const index = document.getElementById("recipe-index");
-      window.scrollTo({
-        top: window.scrollY + index.getBoundingClientRect().top,
-        behavior: "instant",
-      });
+      index.scrollIntoView({ block: "start", behavior: "instant" });
+
     });
   }
 }

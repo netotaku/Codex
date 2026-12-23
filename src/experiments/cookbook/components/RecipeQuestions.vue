@@ -37,12 +37,10 @@ function submit(event) {
         <h2 id="question-title" class="questions__title">{{ recipe.title }}</h2>
         <button
           type="button"
-          class="button button--icon button--symbol button--subtle"
+          class="button button--icon button--close"
           aria-label="Close recipe questions"
           @click="emit('dismiss')"
-        >
-          ×
-        </button>
+        ></button>
       </div>
       <div class="questions__fields">
         <template v-for="[id, label, options, max] in recipe.fields" :key="id">

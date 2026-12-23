@@ -3,6 +3,7 @@
 A static Astro and Vue site for independent experiments.
 
 - `/` lists experiments from local metadata.
+- Würd (`/quote/`) ports [netotaku/quote](https://github.com/netotaku/quote) (eaf4aac). The static build requests a batch from ZenQuotes and uses local puzzles if unavailable. No player requests or Netlify function are needed for quotes.
 - `/cookbook/` contains the adaptive cookbook. Recipe times and profiles are approximate. The data includes reconstructed recipes.
 - `/privacy/` explains site preferences, analytics and Wikimedia requests.
 

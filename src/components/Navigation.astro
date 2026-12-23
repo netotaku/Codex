@@ -1,5 +1,5 @@
 ---
-const { cookbook, index } = Astro.props;
+const { cookbook, index, title } = Astro.props;
 ---
 
 <nav class="navigation" aria-label="Breadcrumb" id={index ? "recipe-index" : undefined}>
@@ -26,7 +26,7 @@ const { cookbook, index } = Astro.props;
           aria-current={index ? "page" : undefined}>Cookbook</a>
       </li>
     )}
-    {Astro.url.pathname === "/privacy/" && <li aria-current="page">Privacy and cookies</li>}
+    {!cookbook && Astro.url.pathname !== "/" && <li aria-current="page">{title}</li>}
   </ol>
   <div class="navigation__actions">
     {index && (

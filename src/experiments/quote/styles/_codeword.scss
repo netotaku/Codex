@@ -1,0 +1,89 @@
+.codeword {
+  &__board {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space) var(--space-section);
+    padding-block: var(--space-section);
+    border-bottom: var(--keyline);
+  }
+  &__word {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    max-width: 100%;
+  }
+  &__tile {
+    display: grid;
+    text-align: center;
+    font:
+      0.75rem/1.6 ui-monospace,
+      monospace;
+  }
+  &__letter,
+  &__mark {
+    height: var(--control-height);
+    font:
+      bold 1.3rem/var(--control-height) ui-monospace,
+      monospace;
+    color: var(--heading-color);
+  }
+  &__letter {
+    border: none;
+    border-bottom: 2px solid var(--link-color);
+    background: var(--icon-bg);
+    width: clamp(26px, 6vw, 40px);
+    padding: 0;
+    box-sizing: border-box;
+    text-align: center;
+    border-radius: 4px 4px 0 0;
+    &:disabled {
+      opacity: 1;
+      background: transparent;
+      border-color: transparent;
+      -webkit-text-fill-color: currentColor;
+    }
+    &:focus {
+      outline: 2px solid var(--link-color);
+      outline-offset: 0;
+    }
+    &[aria-invalid="true"] {
+      background: var(--primary-color);
+      border-color: transparent;
+      color: var(--active-foreground);
+    }
+  }
+  &__author {
+    width: 100%;
+    text-align: right;
+  }
+  &__score {
+    display: flex;
+    align-items: center;
+    gap: var(--space-small);
+    flex-wrap: wrap;
+  }
+  &__flash {
+    min-width: 10ch;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: var(--button-radius);
+    padding-inline: var(--space-small);
+    &:not(:empty) {
+      background: var(--primary-color);
+      color: var(--active-foreground);
+    }
+  }
+  &__actions {
+    margin-top: var(--space);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-small);
+    flex-wrap: wrap;
+    color: var(--heading-color);
+  }
+  &__note {
+    font-size: 0.85rem;
+  }
+}

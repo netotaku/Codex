@@ -1,9 +1,10 @@
 ---
-import ThemeToggle from "./ThemeToggle.astro";
+import wurd from "../experiments/quote/experiment.json";
+import cookbook from "../experiments/cookbook/experiment.json";
 ---
 
 <header class="header">
-  <a class="header__home" href="/" aria-label="Easy Listening home">
+  <a class="header__home" href="/" aria-label="Experiments — Easy Listening home">
     <!-- Lucide House -->
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
       stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -11,6 +12,49 @@ import ThemeToggle from "./ThemeToggle.astro";
       <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
       <path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
     </svg>
+    <strong>Experiments</strong>
   </a>
-  <ThemeToggle />
+  <button class="header__toggle button button--icon" type="button"
+    aria-label="Open menu" aria-controls="experiments" aria-expanded="false">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
 </header>
+<nav id="experiments" class="experiment-menu" aria-label="Experiments" hidden>
+    {[wurd, cookbook].map(({ title, route, description }) => (
+      <a class="experiment-menu__link" href={route} aria-current={Astro.url.pathname === route ? "page" : undefined}>
+        <span class="heading-primary">{title}</span>
+        <span class="experiment-menu__description">{description}</span>
+      </a>
+    ))}
+    <a class="experiment-menu__link experiment-menu__link--privacy" href="/privacy/"
+      aria-current={Astro.url.pathname === "/privacy/" ? "page" : undefined}>Privacy and cookies</a>
+</nav>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".header__toggle")!;
+  const menu = document.getElementById("experiments")!;
+  const content = document.querySelector<HTMLElement>(".container")!;
+
+  function setOpen(open: boolean) {
+    menu.hidden = !open;
+    toggle.classList.toggle("button--close", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    content.inert = open;
+    if (!open) toggle.focus({ preventScroll: true });
+  }
+
+  toggle.addEventListener("click", () => setOpen(menu.hidden));
+  document.addEventListener("keydown", (event) => {
+    if (!menu.hidden && event.key === "Escape") setOpen(false);
+  });
+  menu.addEventListener("click", (event) => {
+    if (event.target === menu) setOpen(false);
+  });
+  window.addEventListener("pagehide", () => {
+    if (!menu.hidden) setOpen(false);
+  });
+</script>

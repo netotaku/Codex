@@ -1,19 +1,23 @@
 ---
+import ThemeToggle from "./ThemeToggle.astro";
 import { commit } from "../lib/version.js";
 ---
 
 <footer class="footer">
   <blockquote class="footer__quote" id="daily-quote"></blockquote>
-  <p class="footer__links">
-    <a href="/privacy/">Privacy and cookies</a> ·{" "}
-    {commit ? (
-      <a href={"https://github.com/netotaku/Codex/commit/" + commit}>
-        {commit.slice(0, 7)}
-      </a>
-    ) : (
-      "Local"
-    )}
-  </p>
+  <div class="footer__row">
+    <ThemeToggle />
+    <p class="footer__links">
+      <a href="/privacy/">Privacy and cookies</a> ·{" "}
+      {commit ? (
+        <a href={"https://github.com/netotaku/Codex/commit/" + commit}>
+          {commit.slice(0, 7)}
+        </a>
+      ) : (
+        "Local"
+      )}
+    </p>
+  </div>
 </footer>
 <script>
   import "../lib/quote.js";

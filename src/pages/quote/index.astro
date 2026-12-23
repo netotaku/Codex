@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/BaseLayout.astro";
+import experiment from "../../experiments/quote/experiment.json";
+import Quote from "../../experiments/quote/Quote.vue";
+import { getQuotes } from "../../experiments/quote/quotes.js";
+import "../../experiments/quote/styles/_codeword.scss";
+const quotes = await getQuotes();
+---
+<Base title={experiment.title}>
+  <img slot="hero" class="hero__photo" src="/images/wurd.jpeg" alt="" fetchpriority="high" />
+  <Quote client:load quotes={quotes} />
+  <noscript>Enable JavaScript to play this codeword puzzle.</noscript>
+</Base>

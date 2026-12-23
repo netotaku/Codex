@@ -1,0 +1,8 @@
+{
+  "title": "Würd",
+  "description": "Decode a quotation one letter at a time. How many can you solve with four lives?",
+  "category": "Word game",
+  "route": "/quote/",
+  "status": "Active",
+  "created": "2025-07-03"
+}
