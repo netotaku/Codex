@@ -14,7 +14,6 @@
   &:where([aria-expanded="true"]) {
     background: var(--primary-color);
     color: var(--active-foreground);
-    box-shadow: var(--active-shadow);
   }
   &--primary:is(:hover, :active) {
     background: var(--primary-hover);
@@ -36,7 +35,6 @@
   &--close {
     background: transparent;
     color: var(--heading-color);
-    box-shadow: none;
 
     &:focus-visible {
       outline: none;

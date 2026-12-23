@@ -1,0 +1,14 @@
+@use "../settings/mixins";
+
+.daily-quote {
+  color: var(--heading-color);
+  max-width: 60%;
+  overflow-wrap: anywhere;
+  margin: 0 0 var(--space);
+  font: italic 2.4em/1.15 "Times New Roman", Times, serif;
+  text-wrap: balance;
+
+  @include mixins.compact {
+    max-width: 100%;
+  }
+}
