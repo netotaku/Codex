@@ -3,14 +3,26 @@
 .hero {
   // Preserve the supplied 1200 × 573 crop as the panel scales down.
   aspect-ratio: 1200 / 573;
-  background: url("/cookbook/kitchen.png") center 91.63% / cover no-repeat;
   position: relative;
   overflow: hidden;
   border-radius: inherit;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 
-  &::after {
+  &__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: var(--background);
+  }
+
+  &--cookbook {
+    background: url("/cookbook/kitchen.png") center 91.63% / cover no-repeat;
+  }
+
+  &--cookbook::after {
     content: "";
     position: absolute;
     left: 19.6667%;
@@ -21,22 +33,24 @@
     background-size: contain;
   }
 
-  [data-theme="dark"] &::after {
+  [data-theme="dark"] &--cookbook::after {
     background-image: url("/cookbook/face-dark.png");
   }
 
   @include mixins.compact {
-    aspect-ratio: 506 / 543;
-    background-size: 183% auto;
-    background-position: 65% 88%;
+    &--cookbook {
+      aspect-ratio: 506 / 543;
+      background-size: 183% auto;
+      background-position: 65% 88%;
 
-    &::after {
-      // Keep the crop offset within the clipped hero.
-      inset: -60px 0 0;
-      width: auto;
-      aspect-ratio: auto;
-      background-size: 171% auto;
-      background-position: 13% 32%;
+      &::after {
+        // Keep the crop offset within the clipped hero.
+        inset: -60px 0 0;
+        width: auto;
+        aspect-ratio: auto;
+        background-size: 171% auto;
+        background-position: 13% 32%;
+      }
     }
   }
 

@@ -1,14 +1,23 @@
 <script setup>
+import InfoIcon from "../../../components/InfoIcon.vue";
 import RecipeDisclosure from "./RecipeDisclosure.vue";
-import { ref, nextTick } from "vue";
+import { ref, nextTick, onMounted, onUnmounted } from "vue";
 import Tabs from "../../../components/Tabs.vue";
+import { loadPhoto } from "../lib/photography.js";
 import { receipt, download } from "../lib/export.js";
 import { highlightMeasurements } from "../lib/calculations.js";
 const props = defineProps({ recipeId: String, title: String, result: Object });
-const tab = ref("ingredients"),
+const tab = ref("info"),
   status = ref(""),
   fallback = ref(null),
   manual = ref(false);
+const photo = ref(null);
+const request = new AbortController();
+onMounted(async () => {
+  photo.value = await loadPhoto(props.recipeId, request.signal);
+});
+onUnmounted(() => request.abort());
+
 const lines = receipt(props.title, props.result);
 async function copy() {
   try {
@@ -26,6 +35,15 @@ function printRecipe(narrow) {
 }
 </script>
 <template>
+  <template v-if="photo">
+    <Teleport to=".hero">
+      <img class="hero__photo" :src="photo.src" alt="" />
+    </Teleport>
+    <Teleport to=".footer__links">
+      <span> · </span>
+      <a class="footer__credit" :href="photo.href" target="_blank" rel="noopener noreferrer">{{ photo.credit }}</a>
+    </Teleport>
+  </template>
   <div class="recipe__controls">
     <p class="recipe__status" role="status">{{ status }}</p>
     <textarea
@@ -44,8 +62,24 @@ function printRecipe(narrow) {
       ['ingredients', 'Ingredients'],
       ['method', 'Method'],
     ]"
-  />
+  >
+    <button
+      id="info-tab"
+      type="button"
+      class="button button--icon"
+      :class="{ 'button--info': tab !== 'info' }"
+      aria-label="Recipe information"
+      aria-controls="info-panel"
+      :aria-pressed="tab === 'info'"
+      @click="tab = 'info'"
+    >
+      <InfoIcon />
+    </button>
+  </Tabs>
   <div class="recipe__panels">
+    <section id="info-panel" aria-labelledby="info-tab" :hidden="tab !== 'info'">
+      <slot />
+    </section>
     <section
       id="ingredients-panel"
       aria-labelledby="ingredients-tab"
@@ -79,7 +113,7 @@ function printRecipe(narrow) {
       </ol>
     </section>
   </div>
-  <div class="recipe__controls">
+  <div class="recipe__controls recipe__controls--export">
     <RecipeDisclosure
       panel-id="export-options"
       label="Print &amp; export"

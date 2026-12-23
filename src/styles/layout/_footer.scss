@@ -1,34 +1,38 @@
+@use "../settings/mixins";
+
 .footer {
   background: var(--footer-background);
   border-radius: inherit;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
-  text-align: center;
-  padding-inline: var(--space);
+  text-align: left;
+  padding-inline: max(var(--content-gutter), (100% - 960px) / 2);
 
-  @media screen {
-    display: grid;
-    grid-template-rows: 1fr auto 1fr;
-    min-height: 212px;
-  }
+  padding-block: calc(2 * var(--space-section));
 
   &__quote {
-    grid-row: 2;
     color: var(--heading-color);
-    max-width: 48ch;
-    margin: var(--space) auto;
-    font: italic 1.2em/1.35 "Times New Roman", Times, serif;
+    max-width: 60%;
+    overflow-wrap: anywhere;
+    margin: 0 0 var(--space);
+    font: italic 2.4em/1.15 "Times New Roman", Times, serif;
     text-wrap: balance;
+
+    @include mixins.compact {
+      max-width: 100%;
+    }
   }
 
   &__links {
-    grid-row: 3;
-    align-self: end;
-    margin: 0 0 var(--space);
+    margin: 0;
     font-size: 0.85rem;
   }
 
-  &__links a {
+  &__credit {
+    overflow-wrap: anywhere;
+  }
+
+  &__links a:not(.footer__credit) {
     white-space: nowrap;
   }
 }

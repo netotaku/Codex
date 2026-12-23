@@ -3,7 +3,6 @@
 A static Astro and Vue site for independent experiments.
 
 - `/` lists experiments from local metadata.
-- `/patterns/` demonstrates the shared SCSS design system.
 - `/cookbook/` contains the adaptive cookbook. Recipe times and profiles are approximate. The data includes reconstructed recipes.
 - `/cookbook/cookies.html` explains preferences and Wikimedia requests.
 

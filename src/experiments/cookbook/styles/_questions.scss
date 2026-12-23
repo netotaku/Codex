@@ -2,7 +2,7 @@ html:has(.questions[open]) {
   overflow: hidden;
 }
 .questions {
-  --panel: var(--footer-background);
+  --panel: var(--panel-background);
   width: min(492px, 100% - 24px);
   max-width: none;
   max-height: calc(100dvh - 24px);

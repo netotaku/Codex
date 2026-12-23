@@ -1,5 +1,7 @@
 @use "../settings/mixins";
 
+$panel-width: 1200px;
+
 .container {
   &__content {
     max-width: 960px;
@@ -7,22 +9,23 @@
   }
 
   @media screen {
-    max-width: 1200px;
+    --content-gutter: clamp(16px, 7.25vw, 100px);
+    max-width: $panel-width;
     margin: clamp(16px, 4vw, 52px) auto;
     background: var(--background);
     border-radius: clamp(12px, 2vw, 22px);
 
     &__content {
-      padding: var(--space) clamp(16px, 7.25vw, 100px) var(--space-section);
+      padding: var(--space) var(--content-gutter) var(--space-section);
+    }
+
+    @media (max-width: $panel-width) {
+      margin: 0;
+      border-radius: 0;
     }
 
     @include mixins.compact {
-      margin: 0;
-      border-radius: 0;
-
-      &__content {
-        padding-inline: var(--space);
-      }
+      --content-gutter: var(--space);
     }
   }
 

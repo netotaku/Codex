@@ -1,11 +1,10 @@
 ---
-import ThemeToggle from "./ThemeToggle.astro";
 const { cookbook, index } = Astro.props;
 ---
 
-<nav class="navigation">
+<nav class="navigation" id={index ? "recipe-index" : undefined}>
   {cookbook ? (
-    <a class="navigation__home" href={index ? "#" : "/cookbook/"}>
+    <a class="navigation__home" href={index ? "#recipe-index" : "/cookbook/#recipe-index"}>
       <svg
         width="22"
         height="22"
@@ -18,7 +17,7 @@ const { cookbook, index } = Astro.props;
       >
         <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z" />
       </svg>
-      <span>Index</span>
+      <span>/Index</span>
     </a>
   ) : (
     <a href="/">Easy Listening</a>
@@ -96,6 +95,5 @@ const { cookbook, index } = Astro.props;
         </button>
       </>
     )}
-    <ThemeToggle />
   </div>
 </nav>

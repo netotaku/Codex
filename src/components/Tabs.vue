@@ -14,6 +14,7 @@ defineEmits(["update:modelValue"]);
     role="group"
     :aria-label="label"
   >
+    <slot />
     <button
       v-for="[id, text] in items"
       :key="id"

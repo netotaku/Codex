@@ -9,6 +9,7 @@ const experiments = Object.values(
 ---
 
 <Base title="Easy Listening">
+  <img slot="hero" class="hero__photo" src="/images/car.png" alt="" fetchpriority="high" />
   <p>Creative and technical experiments.</p>
   {experiments.map(
     ({ title, description, category, route, status, created, thumbnail }) => (

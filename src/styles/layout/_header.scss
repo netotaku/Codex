@@ -1,4 +1,8 @@
 .header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-end: var(--space-small);
   background: var(--background);
 
   &__home {

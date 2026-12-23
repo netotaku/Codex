@@ -1,7 +1,8 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --heading-color: #fdf6e3;
-  --footer-background: #002129;
+  --panel-background: #002129;
+  --footer-background: var(--panel-background);
   --foreground: #93a1a1;
   --background: #002b36;
   --link-color: #ed824f;

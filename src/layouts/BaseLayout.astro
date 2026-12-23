@@ -38,7 +38,9 @@ const { title, cookbook = false, index = false } = Astro.props;
   <body>
     <Header />
     <div class="container">
-      <div class="hero" aria-hidden="true"></div>
+      <div class:list={["hero", { "hero--cookbook": cookbook }]} aria-hidden="true">
+        <slot name="hero" />
+      </div>
       <main class="container__content">
         <Navigation {cookbook} {index} />
         {!cookbook && <h1>{title}</h1>}

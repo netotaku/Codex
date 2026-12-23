@@ -4,11 +4,17 @@
   }
   &__controls {
     margin: var(--space) 0;
-    > div:not([hidden]) {
+    &--export {
+      border-top: var(--keyline);
+      padding-top: var(--space);
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: var(--space-small);
-      margin-top: var(--space-small);
+
+      > div:not([hidden]) {
+        display: contents;
+      }
     }
   }
   &__status:empty {

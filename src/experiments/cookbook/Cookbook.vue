@@ -33,7 +33,7 @@ function top() {
       : "smooth",
   });
 }
-function route() {
+function route(event) {
   const hash = location.hash.slice(1);
   const wasChoosing = key.value && !result.value;
   result.value = null;
@@ -44,7 +44,16 @@ function route() {
     key.value = "";
     filter.value = ["healthy", "arfid"].includes(hash) ? hash : "all";
   }
-  if (!wasChoosing) top();
+  if (!wasChoosing && (event || hash)) {
+    requestAnimationFrame(() => {
+      if (key.value) return;
+      const index = document.getElementById("recipe-index");
+      window.scrollTo({
+        top: window.scrollY + index.getBoundingClientRect().top,
+        behavior: "instant",
+      });
+    });
+  }
 }
 function dismiss() {
   const hash = filter.value === "all" ? "" : "#" + filter.value;
@@ -89,7 +98,8 @@ onUnmounted(() => {
     >
       {{ recipe.title }}
     </h2>
-    <RecipeFacts :recipe-id="key" :facts="facts" />
-    <RecipeView :recipe-id="key" :title="recipe.title" :result="result" />
+    <RecipeView :recipe-id="key" :title="recipe.title" :result="result">
+      <RecipeFacts :facts="facts" />
+    </RecipeView>
   </section>
 </template>

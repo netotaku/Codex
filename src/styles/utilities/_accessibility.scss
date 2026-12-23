@@ -3,7 +3,7 @@
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html:not(:has(#recipe-index)) {
     scroll-behavior: smooth;
   }
 }

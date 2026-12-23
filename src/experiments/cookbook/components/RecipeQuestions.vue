@@ -1,4 +1,5 @@
 <script setup>
+import InfoIcon from "../../../components/InfoIcon.vue";
 import RecipeDisclosure from "./RecipeDisclosure.vue";
 import { ref, onMounted, onBeforeUnmount } from "vue";
 const props = defineProps({ recipe: Object });
@@ -108,11 +109,7 @@ function submit(event) {
           close-label="Close recipe details"
         >
           <template #label>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="3" stroke-linecap="round"
-              aria-hidden="true">
-              <path d="M12 11v7M12 6h.01" />
-            </svg>
+            <InfoIcon />
           </template>
           <template #action>
             <button type="submit" class="button button--primary">Continue</button>

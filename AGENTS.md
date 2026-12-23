@@ -22,9 +22,9 @@ Create `src/experiments/<slug>/experiment.json` following the cookbook example. 
 
 - Import shared SCSS via `src/styles/main.scss`. Keep settings, base, layout, components, themes and utilities separate. Use @use and @forward. Sass variables and mixins serve compile-time concerns. CSS custom properties own runtime tokens.
 - Use one partial per BEM block. Keep block__element, block--modifier, responsive rules and states together. Use low specificity, native attributes and semantic HTML. Avoid inline styles, styling IDs, deep nesting, framework-scoped shared styles and duplicated CSS.
-- Keep locally hosted Roboto with system sans fallbacks at 137.5%, 8/16/24px spacing, horizontal keylines, 44px pill controls, Solarized light and dark palettes, Solarized orange #cb4b16 with white active text, and theme-specific links. Retain Lucide attribution. Use the existing component markup and styles.
+- Keep locally hosted Roboto with system sans fallbacks at 131.25%, 8/16/24px spacing, horizontal keylines, 44px pill controls, Solarized light and dark palettes, Solarized orange #cb4b16 with white active text, and theme-specific links. Retain Lucide attribution. Use the existing component markup and styles.
 - BaseLayout resolves the easy-theme cookie before paint and migrates the legacy cookbook preference. Default to system appearance. Keep the policy accurate when changing storage or third-party requests.
-- Demonstrate every new shared pattern on /patterns/ using production components or their native BEM markup. Show applicable default, selected, disabled, hover and keyboard focus behaviour. Verify keyboard operation, visible focus, labels, accessible names, contrast, reduced motion and both themes. Preserve print access to both recipe panels.
+- Verify keyboard operation, visible focus, labels, accessible names, contrast, reduced motion and both themes. Preserve print access to both recipe panels.
 
 ## Validation and deployment
 

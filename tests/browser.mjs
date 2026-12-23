@@ -112,15 +112,29 @@ try {
     await p.fill("input[type=number]", "6");
     await p.check("input[value=plain]");
     await p.click("[type=submit]");
-    await p.waitForSelector(".recipe-hero__credits");
+    await p.waitForSelector(".hero > .hero__photo");
+    assert.equal(await p.locator("main .recipe img").count(), 0);
+    assert.match(await p.innerText("footer .footer__credit"), /Example/);
+    assert.equal(await p.getAttribute("footer .footer__credit", "href"), "https://commons.wikimedia.org/");
+    assert(await p.isVisible("#info-panel .facts"));
+    await checkControls();
+    await p.click("#ingredients-tab");
+    assert(await p.isHidden("#info-panel"));
     await p.setViewportSize({ width: 1280, height: 800 });
     await p.check("input[type=checkbox] >> nth=0");
+    await p.click("#info-tab");
+    assert(await p.isVisible("#info-panel .facts"));
     await p.click("#method-tab");
+    await p.waitForSelector("#method-panel:visible");
+    await checkControls();
     assert((await p.innerText("ol")).includes("450g plain flour"));
     await p.click("#ingredients-tab");
     assert(await p.isChecked("input[type=checkbox] >> nth=0"));
     await p.click("[aria-controls=export-options]");
     await checkControls();
+    const exportRows = await p.locator(".recipe__controls--export button")
+      .evaluateAll(buttons => buttons.map(button => button.offsetTop));
+    assert.equal(new Set(exportRows).size, 1);
     await p.click("text=Copy text");
     assert(
       (await p.evaluate(() => navigator.clipboard.readText())).includes(
@@ -141,17 +155,31 @@ try {
       ) < 1,
     );
     assert(await p.isVisible("#method-panel"));
+    assert(await p.isVisible("#info-panel .facts"));
     await p.emulateMedia({ media: "screen" });
-    for (const path of ["/cookbook/cookies.html", "/", "/patterns/"]) {
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await p.click(".navigation__home");
+    await p.waitForSelector(".catalogue");
+    await p.waitForFunction(() =>
+      Math.abs(document.querySelector("#recipe-index").getBoundingClientRect().top) < 1,
+      null, { timeout: 250 },
+    );
+    await p.click('a[href="#healthy-1"]');
+    await p.click('dialog [type="submit"]');
+    await p.waitForSelector("#info-panel");
+    await p.goBack();
+    await p.waitForSelector(".catalogue");
+    await p.waitForFunction(() =>
+      Math.abs(document.querySelector("#recipe-index").getBoundingClientRect().top) < 1,
+      null, { timeout: 250 },
+    );
+    assert.equal(await p.locator(".hero__photo, .footer__credit").count(), 0);
+    for (const path of ["/cookbook/cookies.html", "/"]) {
       const response = await p.goto(base + path);
       assert.equal(response.status(), 200);
       assert.equal(await p.getAttribute("html", "data-theme"), "light");
       assert.equal((await p.innerText("footer a:last-child")).length, 7);
     }
-    await p.waitForSelector("astro-island:not([ssr])");
-    await p.click("#method-tab");
-    await p.waitForSelector("#method-panel:visible");
-    await checkControls();
     assert.deepEqual(errors, []);
     console.log("Browser interaction checks passed");
   } finally {

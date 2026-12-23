@@ -14,7 +14,7 @@ const groups = computed(() => {
   return result;
 });
 function select(id) {
-  location.hash = id === "all" ? "" : id;
+  location.hash = id === "all" ? "recipe-index" : id;
 }
 </script>
 <template>
