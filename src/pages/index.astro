@@ -8,19 +8,18 @@ const experiments = Object.values(
 ).sort((a, b) => b.created.localeCompare(a.created));
 ---
 
-<Base title="Easy Listening">
+<Base title="Experiments">
   <img slot="hero" class="hero__photo" src="/images/car.png" alt="" fetchpriority="high" />
-  <p>Creative and technical experiments.</p>
   {experiments.map(
-    ({ title, description, category, route, status, created, thumbnail }) => (
+    ({ title, description, category, route, created, thumbnail }) => (
       <article class="experiment">
         {thumbnail && <img src={thumbnail} alt="" />}
-        <h2>
+        <h2 class="experiment__title">
           <a href={route}>{title}</a>
         </h2>
-        <p>{description}</p>
-        <small>
-          {category} · {status} · <time datetime={created}>{created}</time>
+        <p class="experiment__description">{description}</p>
+        <small class="experiment__meta">
+          {category} · <time datetime={created}>{created}</time>
         </small>
       </article>
     ),
