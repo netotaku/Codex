@@ -33,6 +33,9 @@ html:has(.questions[open]) {
     align-items: flex-start;
     justify-content: space-between;
   }
+  &__header .button--close {
+    margin-top: calc(-1 * var(--space-small));
+  }
   &__title {
     margin: 0;
     overflow-wrap: anywhere;

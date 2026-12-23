@@ -137,7 +137,7 @@ async function again() {
       </div>
       <button
         v-if="lives"
-        class="button"
+        class="button button--primary"
         @click="loseLife(true)"
         aria-describedby="skip-cost"
       >

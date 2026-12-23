@@ -39,7 +39,13 @@
     box-shadow: none;
 
     &:focus-visible {
-      outline-color: currentColor;
+      outline: none;
+      color: var(--link-color);
+
+      &::before,
+      &::after {
+        width: 22px;
+      }
     }
 
     svg {
